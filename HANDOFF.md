@@ -27,28 +27,43 @@ The owner is paying for taste and expertise, and said so: "do not give me what t
 - **One family.** The solar system, FREE!, the button and the form must look like they belong together. Today they do not.
 - **Always give the downsides** with the upsides. Do not filter what you think they want to hear.
 
-## LIVE NOW
-- First phone screen: planets, "First reading is FREE!" (white 3D image), first fact, Unlock button, last fact. All of it fits above the fold on every phone.
-- Form: left-aligned, shorter fields, all form text 16px or larger (avoids the iPhone auto-zoom). The four relationship buttons stay at their size, in one row.
-- Unlock button: looks for an existing unlock on the phone first, creates a new one only if none is found.
-- Removed on the owner's order: "Already unlocked on this phone?", the "Birth time and place are needed..." line, person two's "Time and city set..." note, the diamond above "Save or print...". "Save or print..." is in the clear bold typeface.
+## LIVE NOW (all on main)
+- First phone screen: planets, "First reading is FREE!", first fact, Unlock button, last fact. Fits above the fold.
+- Unlock: phone unlock (passkey) is the identity. Cancelling the "find existing" prompt never makes a new unlock; a second tap of Unlock does. A phone whose free reading is used is shown the prices (no Unlock button under them). Passes are not on sale. The browser sign-in lasts as long as the pass (one day with no pass).
+- Readings: every full and day reading is saved in the browser only. "New Reading" files the old one. The "Your readings" list opens a past reading with no new credit used.
+- Save / Print / Download: one document, each person's three charts then the reading, in page order (never a copy of the results page). Black and white by default, with a colour choice. No outline, no forced page breaks.
+- Timeline day reading: no "enter your email" message (a lapsed sign-in is renewed in the background). Date field 16px. Reading card headings wrap inside the frame.
+- Prompts (both approved by the owner): the day reading prompt is built around what is specific to the day (Moon, fast planets, Human Design gates in the sky, Personal Day and Month read inside the long cycles as one picture). Both the full and day prompts now carry one sentence-form line and have no "check your work after" line. The prompts keep "you".
+- Globe: English-only map drawn by the site from public-domain outlines (no outside map server), city search, and a panel listing the lines near a place (planet, line, what the line stands for, distance). The owner removed all explanation wording written by Claude: only sourced meaning of the four lines and the sources are shown. Ten different line colours. The screen is black like the rest. The map itself is light grey and the owner dislikes it (see below).
+- Privacy page lists everything the server keeps, including Cloudflare logs (up to 7 days, may include connection address) and the 5-minute unlock code.
+- Bot check (Cloudflare Turnstile) is built but OFF. To switch on: the owner creates a Turnstile widget in Cloudflare, gives the public Site Key (goes in `KYE_TURNSTILE_SITEKEY` in index.html) and sets the secret `TURNSTILE_SECRET` on the Worker. The privacy page line about Turnstile is on the working branch and must go live with it.
+
+## NOT LIVE (on branch claude/handoff-notes-open-items-hf002y, none approved to go live yet)
+- Timeline layout: the day reading shows first and fills a box that scrolls, the chart is smaller below it, no "Read today" button, the tabs only switch charts. Needs the owner's "go".
+- Two-person day reading: one reading about the relationship (server code is live, the page does not send two people yet).
+- Day reading requested as soon as the results page appears.
+- Full reading with the "right now" parts removed (deletions only) and the one-request prompt (full reading then the day part). The wording of the one-request section must be approved by the owner word by word. Open: plain words or technical names for cycles in the day part.
+- Human Design is switched OFF in the full reading (setting INCLUDE_HUMAN_DESIGN_IN_REPORT is false).
 
 ## DECIDED
-- The first reading is free, one per person, always.
-- The look is a placeholder. The owner is changing the theme (not just black and white) in a future thread. Do not polish the current look.
-- The energy ribbon: do not spend time on it now. It will change with the theme.
-- Taglines: the owner will give the words; the job is layout, type and scale. Never use "friction" or "wears at it" in a tagline.
-- The relationship buttons: do not change their size or put them on more than one row. They need a better look (jewelry-like, 3D), but not as ovals, pills, rectangles or circles.
+- First reading is free, one per person. Passes: 1 week $11, 1 month $22, 3 months $33. Payment processor comes when the site is good enough; processors have declined the site as it is.
+- Any prompt wording must be shown to the owner in full and approved before it goes live.
+- No email option for now. Do not ask visitors questions about email. Do not compare with other sites unless asked.
+- Globe: never write interpretations of the lines. Only wording that comes from at least three qualified sources, paraphrased, with the sources shown. Online I could find only partial coverage (Martin Davis on Skyscript; Continuum articles by Maya White on Jupiter and Topaz Weis on Neptune); the books by Jim Lewis and Martin Davis are needed.
+- Do not quote the owner's rules or privacy page back to them as reasons not to do something. They are the owner's to change.
 
 ## OPEN
-- The look itself (colours, materials, one family across planets, FREE!, button and form).
-- The "F" in "FULL charts and combined reading" is drawn differently from the other letters.
-- Motion (orbiting planets) was mentioned. It is a bigger build; ask before starting.
-- Desktop and tablet design.
+- The look: frame thickness, use of colour and lighting, flatness (the owner is unhappy with all of these), plus NO GREY.
+- The first screen's centred stack: the margins look like a mistake. Cause: every text block is a different width with no shared edge, line breaks fall mid-sentence, vertical gaps are uneven, and the gem dividers and spaced capitals repeat. Left-aligning does NOT fix it. Needs one column width, one spacing system and breaks that follow meaning.
+- Globe map look: the realistic free map (OpenFreeMap with English labels) was tried and showed a blank base in testing; not finished. The owner despises the classroom colours and will not accept a black map.
+- Daily reading ideas the owner floated: keep the last 7 in the browser, oldest dropped; and whether a day reading is written only when the person opens the site (current) or every day. Not decided.
+- Someone can still get a second free reading by clearing browser data (second tap). The owner will not cap numbers or add friction; the bot check is the answer.
+- The owner key (a private password for unlimited use): its old scrambled form is in git history. Not changing it now.
 - Before charging anyone: tap Unlock on a real phone with cleared browser data, and on a second phone.
 
 ## WHAT THE OWNER REACTED AGAINST (taste signals, not bans)
 - Grey as the main colour (grey is not silver); "dirty" beige pearl; flat poster looks; satin or fabric folds as a background; grain; generic blue/purple/pink "esoteric" looks; round, pill, oval or rectangular buttons; colour blocks behind text; huge headlines; many near-identical options.
+- Being talked down to: quoting their own rules or privacy page back at them, explaining instead of fixing, and long answers when a short one will do.
 - What they want: striking, cohesive, premium, lit and three-dimensional, cool metallic colour that is not grey, not dark-only, and a first screen that stops a scroll.
 
 ## HOW TO CHECK THE LIVE SITE
