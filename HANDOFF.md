@@ -35,15 +35,16 @@ The owner is paying for taste and expertise, and said so: "do not give me what t
 - Timeline day reading: no "enter your email" message (a lapsed sign-in is renewed in the background). Date field 16px. Reading card headings wrap inside the frame.
 - Prompts (both approved by the owner): the day reading prompt is built around what is specific to the day (Moon, fast planets, Human Design gates in the sky, Personal Day and Month read inside the long cycles as one picture). Both the full and day prompts now carry one sentence-form line and have no "check your work after" line. The prompts keep "you".
 - Globe: English-only map drawn by the site from public-domain outlines (no outside map server), city search, and a panel listing the lines near a place (planet, line, what the line stands for, distance). The owner removed all explanation wording written by Claude: only sourced meaning of the four lines and the sources are shown. Ten different line colours. The screen is black like the rest. The map itself is light grey and the owner dislikes it (see below).
-- Privacy page lists everything the server keeps, including Cloudflare logs (up to 7 days, may include connection address) and the 5-minute unlock code.
-- Bot check (Cloudflare Turnstile) is built but OFF. To switch on: the owner creates a Turnstile widget in Cloudflare, gives the public Site Key (goes in `KYE_TURNSTILE_SITEKEY` in index.html) and sets the secret `TURNSTILE_SECRET` on the Worker. The privacy page line about Turnstile is on the working branch and must go live with it.
+- Timeline: the day reading shows first in a scrolling box, the chart is smaller below it, no "Read today" button, the tabs only switch charts. The day reading is requested as soon as the results page appears. For two people it is ONE reading about the relationship. The full reading no longer contains the "right now" material (Personal Year/Month/Day, current stage, returns by age); that all lives in the day reading.
 
-## NOT LIVE (on branch claude/handoff-notes-open-items-hf002y, none approved to go live yet)
-- Timeline layout: the day reading shows first and fills a box that scrolls, the chart is smaller below it, no "Read today" button, the tabs only switch charts. Needs the owner's "go".
-- Two-person day reading: one reading about the relationship (server code is live, the page does not send two people yet).
-- Day reading requested as soon as the results page appears.
-- Full reading with the "right now" parts removed (deletions only) and the one-request prompt (full reading then the day part). The wording of the one-request section must be approved by the owner word by word. Open: plain words or technical names for cycles in the day part.
+- Privacy page lists everything the server keeps, including Cloudflare logs (up to 7 days, may include connection address) and the 5-minute unlock code.
+- Bot check (Cloudflare Turnstile): the Site Key is on the site and the privacy page says so. It is NOT enforced until the owner adds the Secret Key as a Worker secret named `TURNSTILE_SECRET` (Cloudflare, Workers & Pages, know-your-energy, Settings, Variables and Secrets). Check with the owner that this is done.
+
+## NOT LIVE
+- The one-request prompt (full reading then the day part in one answer): drafted, not built. The wording must be approved by the owner word by word. Open: plain words or technical names for cycles in the day part.
 - Human Design is switched OFF in the full reading (setting INCLUDE_HUMAN_DESIGN_IN_REPORT is false).
+- Keeping only the last 7 day readings in the browser: floated by the owner, not decided.
+- The globe's realistic map: tried (OpenFreeMap, free, English labels), blank in testing, not finished.
 
 ## DECIDED
 - First reading is free, one per person. Passes: 1 week $11, 1 month $22, 3 months $33. Payment processor comes when the site is good enough; processors have declined the site as it is.
