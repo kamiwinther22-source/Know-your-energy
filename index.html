@@ -4173,7 +4173,7 @@ function kyeFromB64u(s) {
 }
 
 // Bot check (Cloudflare Turnstile). Paste the public site key here to switch it on; empty means off. Shows nothing to real visitors unless Cloudflare needs a tap.
-const KYE_TURNSTILE_SITEKEY = "";
+const KYE_TURNSTILE_SITEKEY = "0x4AAAAAAGYMNxM40PGvPYVB";
 let kyeTsPending = null;
 function kyeTurnstileToken() {
   if (!KYE_TURNSTILE_SITEKEY) return Promise.resolve(null);
