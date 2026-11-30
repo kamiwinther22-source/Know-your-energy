@@ -22,7 +22,7 @@ The owner said: "the only one that's ok is the green one... the original". Start
 
 ## What is wrong with this draft (the owner has said so, or I can see it)
 - **FREE! is "not right".** It is a chunky gold made by recolouring a finished render, and it is dark and cheap-looking. This is the main thing to fix.
-- **The layout of this draft is fine.** The owner says it is NOT the thin centred stack; that problem appeared only in the later options. Keep this draft's layout exactly as the screenshot shows.
+- **The layout of this draft is fine.** The owner says it is NOT the thin centred stack; that problem appeared only in the later options. This draft's layout is option A: one shared 304px column, gem dividers removed, even gaps. Keep it exactly as the screenshot shows.
   - One caution: `common.js` rewrites the facts into two lines and drops the dashes without the owner's approval. Check the wording against the live page before using it.
 - **The headline and button use CSS "chrome" gradients with a dark band through them.** The owner calls this faking metal. The button also still has a black face and a drop shadow, both of which the owner hates.
 - **The engraved rings are flat lines with gradient strokes.**
