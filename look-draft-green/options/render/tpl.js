@@ -1,0 +1,9 @@
+(function(){
+var f1=document.querySelector('.r-b22-1 li'),f2=document.querySelector('.r-b22-2 li');
+f1.innerHTML='<span class="ln">No Credit Card</span><span class="ln">Try before you buy</span><span class="ln">Your results will be saved in your browser</span>';
+f2.innerHTML='<span class="ln">Your device unlock method will unlock your free reading.</span><span class="ln">This allows us to not save your personal data</span>';
+var hs=document.getElementById('hookStep');
+var s=document.createElement('img');s.className='deco';s.src='http://kye.test/__m/rings.svg';hs.insertBefore(s,hs.firstChild);
+document.querySelector('#hookStep .free3d').src='http://kye.test/__m/free.png';
+document.querySelector('#hookStep .jewel').src='http://kye.test/__m/hero.png';
+})();
