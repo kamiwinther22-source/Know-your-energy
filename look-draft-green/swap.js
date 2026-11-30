@@ -1,0 +1,1 @@
+(function(){var f=document.querySelector('#hookStep .free3d');f.src='http://kye.test/__m/free_gold.png';var h=document.querySelector('#hookStep .jewel');h.src='http://kye.test/__m/hero_colour.webp';})();

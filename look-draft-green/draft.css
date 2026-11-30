@@ -1,0 +1,32 @@
+/* chrome type: hard reflection bands like polished metal (sky / horizon / ground), crisp vector edges */
+html.red #hookStep .chrome,html.red #hookStep .r-fcr{
+ background:linear-gradient(180deg,#ffffff 0%,#f4f8ff 30%,#aebdd0 47%,#0b0f16 50%,#0b0f16 53%,#c9d6e8 56%,#ffffff 74%,#ffffff 100%) !important;
+ -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;
+ -webkit-text-stroke:.6px rgba(255,255,255,.9);filter:drop-shadow(0 1px 0 #000) drop-shadow(0 -.5px 0 rgba(255,255,255,.55))}
+html.red #hookStep>*:not(.hero-illustration){width:304px !important;max-width:304px !important;margin-left:auto !important;margin-right:auto !important}
+html.red #hookStep .r-sys{width:100% !important;max-width:340px !important;font-size:11px !important;letter-spacing:.13em !important;white-space:nowrap !important}
+html.red #hookStep .r-fcr{font-size:30px !important}
+html.red #hookStep .r-b22 li:before,html.red #hookStep .r-b22:after{display:none !important}
+html.red #hookStep .r-b22 li{font-size:16px !important;text-transform:none !important;letter-spacing:.01em !important;line-height:1.4 !important}
+html.red #hookStep .r-b22 li .ln{display:block}
+html.red #hookStep .r-b22{margin-top:22px !important}
+html.red #hookStep .r-b22.r-b22-2{margin-top:22px !important}
+html.red #hookStep .r-free{margin-top:22px !important}
+html.red #hookStep .r-free .r-free-lead{font-size:14px !important;letter-spacing:.3em !important}
+html.red #hookStep .r-free .r-free-word .free3d{width:304px !important}
+/* the button: an elongated six-sided plate, cut from three layers (silver edge, black field, bright inner edge) */
+html.red #hookStep .rb-wrap{display:flex;justify-content:center}
+html.red #hookStep .hero-continue-btn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:260px;height:64px;
+ background:linear-gradient(180deg,#fff 0%,#dfe8f4 38%,#7e8da3 49%,#0a0e15 51%,#cfdbec 60%,#fff 100%);
+ clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,24px 100%,0 50%)}
+html.red #hookStep .hero-continue-btn:before{content:"";position:absolute;inset:3px;background:#000;clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%,0 50%)}
+html.red #hookStep .hero-continue-btn:after{content:"";position:absolute;inset:5px;background:linear-gradient(180deg,#0f141c,#000 55%);clip-path:polygon(21px 0,calc(100% - 21px) 0,100% 50%,calc(100% - 21px) 100%,21px 100%,0 50%)}
+html.red #hookStep .hero-continue-btn .hero-continue-label{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;height:100%;font-family:'Fraunces',serif !important;font-weight:700 !important;font-size:26px !important;letter-spacing:.02em !important;
+ background:linear-gradient(180deg,#fff 0%,#f1f6ff 35%,#9fb0c6 49%,#0b0f16 51%,#c9d6e8 58%,#fff 80%);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent !important}
+html.red #hookStep .hero-continue-btn .hero-continue-label{width:100% !important;box-sizing:border-box;
+ background:linear-gradient(180deg,#fff 0%,#fff 45%,#aebdd2 52%,#e9f0fa 58%,#fff 100%) !important;-webkit-background-clip:text !important;background-clip:text !important}
+html.red,html.red body{background:radial-gradient(ellipse 100% 70% at 55% 30%,#0a4a47 0%,#053333 45%,#021b1d 100%) !important;background-attachment:fixed !important}
+html.red #hookStep,html.red .content{background:transparent !important}
+html.red #hookStep .deco{position:absolute !important;left:50%;top:0;width:412px !important;max-width:none !important;height:auto;transform:translateX(-50%);z-index:-1;pointer-events:none;margin:0 !important}
+html.red #hookStep .r-sys,html.red #hookStep .r-free-lead,html.red #hookStep .r-b22 li{text-shadow:0 0 2px #032525,0 0 4px #032525,0 0 6px #032525,0 0 8px #032525,0 0 10px #032525}
+html.red #hookStep .r-fcr{filter:drop-shadow(0 0 3px #032525) drop-shadow(0 0 5px #032525) drop-shadow(0 1px 0 #021515) !important}
