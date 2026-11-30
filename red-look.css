@@ -425,3 +425,11 @@ html.red .site-foot a{display:inline-block;padding:11px 8px;margin:-11px -8px}
 html.red #formStep .tz-toggle{position:relative}
 html.red #formStep .tz-toggle::after{content:'';position:absolute;left:0;right:0;top:-11px;bottom:-11px}
 }
+
+/* ---- front page, PHONE ONLY: the four sentences around the button span the screen (sentence case, one sentence per line, 17-18px) instead of a narrow centred stack ---- */
+@media (max-width:600px){
+html.red #hookStep .r-b22{width:calc(100vw - 24px) !important;max-width:none !important;margin-left:calc((100% - 100vw)/2 + 12px) !important;margin-right:0 !important}
+html.red #hookStep .r-b22 li{text-transform:none !important;letter-spacing:.01em !important;font-size:18px !important;line-height:1.4 !important;text-wrap:initial !important}
+html.red #hookStep .r-b22 li .ln{display:block;white-space:nowrap}
+html.red #hookStep .r-b22 li .ln.s2{margin-top:8px}
+}
