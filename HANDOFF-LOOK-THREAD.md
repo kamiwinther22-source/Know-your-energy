@@ -1,4 +1,5 @@
 # START HERE: the baseline is the very first dark-green draft
+DECIDED by the owner: margins are settled with option A's layout (one 304px column, no gem dividers, facts in two lines). Dropping the two dashes in the facts is approved. None of this is live yet; the owner has not said "go".
 The owner chose it: "the only one that's ok is the green one... the original", and asked for it to be handed to the next thread.
 Everything needed to rebuild and see it is in `look-draft-green/` (open `look-draft-green/README.md` first).
 It still has one problem the owner has named: FREE! is not right. Its layout is option A (one 304px column, no gem dividers). The owner is happy with it, and margins are effectively settled by it. The thin stack appeared only in the later options, which used the live layout.
