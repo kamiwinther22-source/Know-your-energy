@@ -1,0 +1,98 @@
+html.red,html.red body{background:radial-gradient(ellipse 100% 70% at 55% 30%,#0a4a47 0%,#053333 45%,#021b1d 100%) !important;background-attachment:fixed !important}
+html.red #hookStep,html.red .content{background:transparent !important}
+html.red #hookStep>*:not(.hero-illustration):not(.deco){width:304px !important;max-width:304px !important;margin-left:auto !important;margin-right:auto !important}
+html.red #hookStep .r-sys{width:100% !important;max-width:340px !important;font-size:11px !important;letter-spacing:.13em !important;white-space:nowrap !important}
+html.red #hookStep .r-fcr{font-size:30px !important}
+html.red #hookStep .r-b22 li:before,html.red #hookStep .r-b22:after{display:none !important}
+html.red #hookStep .r-b22 li{font-size:16px !important;text-transform:none !important;letter-spacing:.01em !important;line-height:1.4 !important}
+html.red #hookStep .r-b22 li .ln{display:block}
+html.red #hookStep .r-b22{margin-top:22px !important}
+html.red #hookStep .r-b22.r-b22-2{margin-top:22px !important}
+html.red #hookStep .r-free{margin-top:22px !important}
+html.red #hookStep .r-free .r-free-lead{font-size:14px !important;letter-spacing:.3em !important}
+html.red #hookStep .r-free .r-free-word .free3d{width:304px !important}
+/* one plain solid colour, no shadow, no gradient */
+html.red #hookStep .r-h1,html.red .r-h1,html.red #hookStep .chrome,html.red #hookStep .r-fcr,html.red #hookStep .r-sys,html.red #hookStep .r-free-lead,html.red #hookStep .r-b22 li{
+ background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;-webkit-text-stroke:0 !important;text-shadow:none !important;filter:none !important}
+html.red #hookStep .deco{position:absolute !important;left:50%;top:0;width:412px !important;max-width:none !important;height:auto;transform:translateX(-50%);z-index:-1;pointer-events:none;margin:0 !important}
+html.red #hookStep>*:not(.hero-illustration):not(.deco){width:388px !important;max-width:388px !important;margin-left:auto !important;margin-right:auto !important;margin-top:0 !important;margin-bottom:0 !important}
+html.red #hookStep .r-sys{max-width:388px !important;font-size:13px !important;letter-spacing:.14em !important}
+html.red #hookStep .r-fcr{font-size:40px !important;line-height:1.05 !important}
+html.red #hookStep .r-free{width:412px !important;max-width:412px !important;margin-left:0 !important}
+html.red #hookStep .r-free .r-free-lead{font-size:15px !important;letter-spacing:.34em !important}
+html.red #hookStep .r-free .r-free-word .free3d{width:412px !important;margin-left:0 !important}
+html.red #hookStep .r-b22 li{font-size:20px !important;line-height:1.35 !important}
+html.red #hookStep .r-b22 li{display:block !important;font-size:18px !important;text-align:left !important;line-height:1.25 !important;padding:0 !important}
+html.red #hookStep .r-b22 li .fl{display:flex;justify-content:space-between;white-space:nowrap;width:388px;margin:0 auto;font-weight:700}
+html.red #hookStep .r-b22 li .fl+.fl{margin-top:8px}
+html.red #hookStep .r-b22 li .fl.l1{gap:16px}
+html.red #hookStep .r-b22{width:388px !important}
+html.red #hookStep .r-b22,html.red #hookStep .r-b22 ul,html.red #hookStep .r-b22 li{padding:0 !important;margin-left:auto !important;margin-right:auto !important;list-style:none !important;text-indent:0 !important}
+html.red #hookStep .r-b22 li .fl+.fl{margin-top:4px !important}
+html.red #hookStep .r-fcr{font-size:35px !important}
+html.red #hookStep{padding-bottom:0 !important}
+html.red #hookStep{display:flex !important;flex-direction:column !important;min-height:0 !important;padding:0 !important;margin-top:0 !important}
+html.red #hookStep .r-sys{margin-top:10px !important}
+html.red #hookStep .r-fcr{margin-top:10px !important}
+html.red #hookStep .r-free{margin-top:6px !important}
+html.red #hookStep .r-b22-1{margin-top:14px !important}
+html.red #hookStep .hero-email-wrap{margin-top:16px !important}
+html.red #hookStep .r-b22-2{margin-top:16px !important}
+html.red #hookStep{width:412px !important;max-width:412px !important;margin-left:-10px !important;margin-right:0 !important}
+html.red #hookStep>*:not(.hero-illustration):not(.deco){width:364px !important;max-width:364px !important;margin-left:auto !important;margin-right:auto !important}
+html.red #hookStep .r-sys{max-width:364px !important;font-size:12px !important}
+html.red #hookStep .r-b22,html.red #hookStep .r-b22 li .fl{width:364px !important}
+html.red #hookStep .r-b22 li .fl>span{flex-shrink:0}
+html.red #hookStep .r-free .r-free-word .free3d{width:304px !important;margin-left:auto !important;margin-right:auto !important;margin-bottom:0 !important}
+html.red #hookStep .r-fcr{font-size:34px !important}
+html.red #hookStep .r-b22,html.red #hookStep .r-b22 li{padding:0 !important;list-style:none !important;text-indent:0 !important;width:364px !important}
+html.red #hookStep .r-b22 li{display:block !important;text-align:center !important;line-height:1.3 !important}
+html.red #hookStep .r-b22-1 li{font-size:18px !important}
+html.red #hookStep .r-b22-1 .fl{display:flex;justify-content:space-between;white-space:nowrap;width:364px;margin:0 0 6px}
+html.red #hookStep .r-b22-1 .fl:last-child{margin-bottom:0;justify-content:center}
+html.red #hookStep .r-b22-2 li{font-size:17px !important;text-wrap:balance}
+html.red #hookStep .r-b22-2 li .ln{display:block;margin:0 0 6px}
+html.red #formStep{margin-top:110px !important}
+html.red #hookStep .deco{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 250px,transparent 312px);mask-image:linear-gradient(to bottom,#000 0,#000 250px,transparent 312px)}
+html.red #hookStep>*{zoom:1 !important}
+html.red #hookStep .r-b22-1 .fl{justify-content:center !important;gap:.35em}
+html.red #hookStep .r-free{margin-top:22px !important}
+html.red #hookStep .r-b22-1{margin-top:28px !important}
+html.red #hookStep .hero-email-wrap{margin-top:30px !important}
+html.red #hookStep .r-b22-2{margin-top:30px !important}
+html.red #hookStep .deco{
+ -webkit-mask-image:radial-gradient(ellipse 300px 98px at 50% 112px,transparent 0,transparent 50%,#000 100%),linear-gradient(to bottom,#000 0,#000 250px,transparent 312px);
+ -webkit-mask-composite:source-in;
+ mask-image:radial-gradient(ellipse 300px 98px at 50% 112px,transparent 0,transparent 50%,#000 100%),linear-gradient(to bottom,#000 0,#000 250px,transparent 312px);
+ mask-composite:intersect}
+html.red #hookStep>.r-free:not(.q1):not(.q2){margin-top:8px !important}
+html.red #hookStep>.r-b22-1:not(.q1):not(.q2){margin-top:10px !important}
+html.red #hookStep>.hero-email-wrap:not(.q1):not(.q2){margin-top:8px !important}
+html.red #hookStep>.r-b22-2:not(.q1):not(.q2){margin-top:8px !important}
+html.red #hookStep .r-b22-2 li{text-wrap:nowrap !important;white-space:nowrap !important;line-height:1.35 !important;font-size:18px !important}
+html.red #hookStep .r-b22-2 li .ln{margin:0 !important}
+html.red #hookStep .r-b22-2 li .ln.s2{margin-top:10px !important}
+
+html.red,html.red body{background:radial-gradient(ellipse 100% 70% at 55% 30%,#0a4a47 0%,#053333 45%,#021b1d 100%) !important;background-attachment:fixed !important}
+html.red #hookStep .r-h1,html.red #hookStep .r-sys,html.red #hookStep .r-fcr,html.red #hookStep .r-free-lead,html.red #hookStep .r-b22 li,html.red #hookStep .r-b22 li .ln,html.red #hookStep .r-b22 li .fl{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}
+/* hierarchy: FREE! and the button lead; headline second; facts quiet; fine print quietest. Solar system untouched. */
+html.red #hookStep .deco{opacity:.7}
+html.red #hookStep .r-h1:not(.z1):not(.z2){text-align:left !important}
+html.red #hookStep .r-sys:not(.z1):not(.z2){text-align:left !important;opacity:.62;font-size:11px !important}
+html.red #hookStep .r-fcr:not(.z1):not(.z2){text-align:left !important;max-width:364px !important;margin-left:auto !important}
+html.red #hookStep .r-free:not(.z1):not(.z2){text-align:left !important}
+html.red #hookStep .r-free .r-free-lead:not(.z1):not(.z2){text-align:left !important;opacity:.8;font-size:13px !important}
+html.red #hookStep .r-free .r-free-word:not(.z1):not(.z2){text-align:left !important}
+html.red #hookStep .r-free .r-free-word .free3d{margin-left:-6px !important;margin-right:0 !important}
+/* facts: a sans voice, lighter, so they read as support */
+html.red #hookStep .r-b22 li,html.red #hookStep .r-b22 li *{font-family:'Jost',sans-serif !important;font-weight:500 !important}
+html.red #hookStep .r-b22-1 li:not(.z1):not(.z2){text-align:left !important;font-size:19px !important}
+html.red #hookStep .r-b22-1 .fl:not(.z1){justify-content:flex-start !important;gap:.4em !important;width:auto !important}
+html.red #hookStep .r-b22-1 .fl+.fl{opacity:.72;font-size:15px !important;margin-top:2px !important}
+/* button on the right edge, pulling the eye down and across from the left-hand text */
+html.red #hookStep .rb-wrap{display:flex !important;justify-content:flex-end !important}
+/* fine print: smallest and quietest, back on the left edge */
+html.red #hookStep .r-b22-2 li:not(.z1):not(.z2){text-align:left !important;font-size:14px !important;font-weight:400 !important;opacity:.7;line-height:1.4 !important}
+html.red #hookStep .r-b22-2 li .ln{font-weight:400 !important}
+html.red #hookStep .r-b22-2 li .ln.s2{margin-top:6px !important}
+html.red #hookStep .rb-wrap{margin-left:auto !important;margin-right:0 !important}
