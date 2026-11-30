@@ -1,7 +1,7 @@
 # START HERE: the baseline is the very first dark-green draft
 The owner chose it: "the only one that's ok is the green one... the original", and asked for it to be handed to the next thread.
 Everything needed to rebuild and see it is in `look-draft-green/` (open `look-draft-green/README.md` first).
-It still has problems the owner has named. FREE! is not right, and the layout is a thin centred stack.
+It still has one problem the owner has named: FREE! is not right. Its layout is NOT the thin centred stack. That problem appeared only in the later options.
 The owner's last words on colour: they expected me to read the two palette cards, recognise how to create those looks, use sound judgement about which colours are strongest together, and try combinations. Do that.
 The base colour is not blue and not brown. Blues are accents. Only the metals on the metallic card count.
 
