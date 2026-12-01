@@ -581,10 +581,11 @@
       g.appendChild(printRow);
       g.appendChild(ps);
       g.appendChild(links);
-      ps.style.display = "none";
+      ps.style.display = "none"; links.style.display = "none";
       (function () {
         var shown = false;
-        function reveal(active) { if (shown) return; shown = true; if (active) { if (ps.parentNode) ps.parentNode.removeChild(ps); } else { ps.style.display = ""; } }
+        /* active pass: no pass options, New reading shown. No pass: pass options shown, no New reading (they cannot run another reading). */
+        function reveal(active) { if (shown) return; shown = true; if (active) { if (ps.parentNode) ps.parentNode.removeChild(ps); links.style.display = ""; } else { ps.style.display = ""; if (links.parentNode) links.parentNode.removeChild(links); } }
         var em = ""; try { em = localStorage.getItem("kye_passEmail") || ""; } catch (e) {}
         if (!em || typeof window.checkPassStatus !== "function") { reveal(false); return; }
         setTimeout(function () { reveal(false); }, 6000);
