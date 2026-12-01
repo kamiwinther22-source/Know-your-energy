@@ -57,6 +57,10 @@ Everything below is the owner's own words, gathered from one long thread. The ow
 - The site must be bold, high contrast, alive, and must pop off the screen. REAL sparkle is wanted: glints that come from real light on polished facets and edges (path-traced highlights, bright point/strip lights on cut metal and stones), never a drawn cartoon glint, CSS star, or a blur filter faking it.
 - Whether something counts as "glow" does not matter. What matters is whether it is physically produced light (acceptable) or a cheap shortcut (not acceptable). Judge by the result and by the method.
 
+## No haze, no fade, no blur (owner)
+- Nothing may look faded, hazy, soft or blurry. Depth must come from CRISP means: sharp mirror reflections on a polished surface, tight hard contact shadows where objects touch it, strong light/dark contrast, clean overlap, small sharp real highlights. No atmospheric fog, no distance fade, no soft-focus layers, no lightening a flat colour (lighter green looked like construction paper), no stripes or beams over a flat colour (that read as busy and flat).
+- Do not take one or two swatches from a palette card and fill the page with them. Use the whole range of both palettes as lit, shaded material.
+
 ## How the owner wants to work
 - Show before live, ON THE REAL PAGE. Two or three truly different options, whole page, never a pile of renders ("9 renders is ridiculous"). One decision at a time.
 - A specific change they state (wording, size) is live IMMEDIATELY. Look decisions are shown first.
