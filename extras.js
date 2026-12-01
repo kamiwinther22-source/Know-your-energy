@@ -544,7 +544,7 @@
     addStyles();
     var ps = document.createElement("div"); ps.className = "xpass";
     var P = [["$11", "A week", "7 days"], ["$22", "A month", "30 days"], ["$33", "3 months", "90 days"]];
-    ps.innerHTML = '<div class="h">Know Your Energy Daily!</div><div class="s">Get readings to understand relationship dynamics and how underlying cycles flow together or apart</div><div class="cols">' + P.map(function (x, i) { return '<div class="pw"><button type="button" class="p" data-pass="' + i + '"><div class="n">' + x[0] + '</div></button><div class="pl">' + x[2] + '</div></div>'; }).join("") + '</div><div class="note" id="passNote"></div><div class="pol">Never automatically charged. All sales final, no refunds. By choosing a pass you agree to the <a href="/terms.html">Terms</a>.</div>';
+    ps.innerHTML = '<div class="h">Know Your Energy Daily!</div><div class="s">A fresh reading each day, showing how your cycles and your relationships move together, and where they pull apart.</div><div class="cols">' + P.map(function (x, i) { return '<div class="pw"><button type="button" class="p" data-pass="' + i + '"><div class="n">' + x[0] + '</div></button><div class="pl">' + x[2] + '</div></div>'; }).join("") + '</div><div class="note" id="passNote"></div><div class="pol">A pass never renews on its own. All sales are final, with no refunds, and choosing a pass means you agree to the <a href="/terms.html">Terms</a>.</div>';
     [].forEach.call(ps.querySelectorAll(".p"), function (b) { b.onclick = function () { var n = ps.querySelector(".note"); n.textContent = "Passes are not on sale yet."; }; });
     return ps;
   };
