@@ -867,7 +867,7 @@ html,body{overflow-x:clip !important;}
 .row-birth .row-time>div:first-child label{white-space:nowrap;}
 
 </style>
-<link rel="stylesheet" href="red-look.css?v=20261201">
+<link rel="stylesheet" href="red-look.css?v=20261202">
 <link rel="stylesheet" href="obsidian-look.css?v=8">
 <style id="btn3d">
 /* Buttons: same shapes; speckle-free copies of the button images (img/k3), real depth, words engraved into the face. */
@@ -1030,7 +1030,7 @@ html.red:has(#resultsWrap[style*="block"]) body{background:#000 !important}
 .fan-reading>.panel-auto,.fan-reading>.panel-error{padding:18px 20px !important}
 .fan-reading .dph{background:transparent !important;color:#0b0b10 !important;border-bottom:1px solid #0b0b10 !important}
 </style>
-<link rel="preload" href="img/jewel/hero.webp?v=4" as="image" type="image/webp">
+<link rel="preload" href="img/green/hero.webp?v=1" as="image" type="image/webp">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1058,10 +1058,10 @@ html.red:has(#resultsWrap[style*="block"]) body{background:#000 !important}
   <div class="r-fcr">FULL charts and combined reading</div>
 
   <div class="hero-illustration" aria-hidden="true">
-    <img class="jewel" src="img/jewel/hero.webp?v=4" width="470" height="250" alt="" decoding="async" fetchpriority="high">
+    <img class="jewel" src="img/green/hero.webp?v=1" width="470" height="250" alt="" decoding="async" fetchpriority="high">
   </div>
 
-  <div class="r-free"><span class="r-free-lead">First reading is</span> <span class="r-free-word">FREE!<img class="free3d" src="img/free3d.webp?v=1" width="1327" height="395" alt="" decoding="async"></span></div>
+  <div class="r-free"><span class="r-free-lead">First reading is</span> <span class="r-free-word">FREE!<img class="free3d" src="img/green/free.webp?v=1" width="1103" height="393" alt="" decoding="async"></span></div>
   <ul class="r-b22 r-b22-1"><li><span class="ln">No Credit Card. Try before you buy</span><span class="ln">Your results will be saved in your browser</span></li></ul>
   <ul class="r-b22 r-b22-2"><li><span class="ln">Your device unlock method will unlock</span><span class="ln">your free reading.</span><span class="ln s2">This allows us to not save your</span><span class="ln">personal data</span></li></ul>
 
@@ -1072,6 +1072,23 @@ html.red:has(#resultsWrap[style*="block"]) body{background:#000 !important}
   </div>
 </div>
 <script>
+/* green look: engraved rings behind the first screen, faded softly round the headline, the "FIRST READING IS" line and the line above it */
+(function(){
+  var hs=document.getElementById('hookStep');if(!hs)return;
+  var d=document.createElement('img');d.className='deco';d.alt='';d.setAttribute('aria-hidden','true');d.src='img/green/rings.svg?v=1';hs.insertBefore(d,hs.firstChild);
+  function mask(){
+    var D=d.getBoundingClientRect(),m=[];if(!D.width)return;
+    ['.r-sys','.r-fcr','.r-free-lead'].forEach(function(q){var e=hs.querySelector(q);if(!e)return;var r=e.getBoundingClientRect();if(!r.width)return;
+      var cx=r.left+r.width/2-D.left,cy=r.top+r.height/2-D.top,rx=(r.width/2+34)*1.3,ry=(r.height/2+12)*1.45;
+      m.push('radial-gradient(ellipse '+rx+'px '+ry+'px at '+cx+'px '+cy+'px,transparent 68%,#000 100%)');});
+    var v=m.join(',');d.style.webkitMaskImage=v;d.style.maskImage=v;d.style.webkitMaskComposite='source-in';d.style.maskComposite='intersect';
+  }
+  [0,500,1200].forEach(function(t){setTimeout(mask,t)});
+  window.addEventListener('resize',function(){setTimeout(mask,300)});window.addEventListener('load',function(){setTimeout(mask,300)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(mask,200)});
+})();
+</script>
+<script>
 /* phones only: scale the first screen down just enough that all of it (planets, button, FREE!, the two facts) is above the fold. Measured from the real layout, so it is exact on any screen; on screens that already fit, nothing changes. */
 (function(){
   var mq=window.matchMedia('(max-width:600px)');
@@ -1079,7 +1096,7 @@ html.red:has(#resultsWrap[style*="block"]) body{background:#000 !important}
   function fit(){
     var hs=document.getElementById('hookStep');
     if(!hs||!window.CSS||!CSS.supports||!CSS.supports('zoom','0.5'))return;
-    var kids=[].slice.call(hs.children),last=hs.querySelector('.r-b22-2'),ill=hs.querySelector('.hero-illustration');
+    var kids=[].slice.call(hs.children).filter(function(k){return !k.classList.contains('deco')}),last=hs.querySelector('.r-b22-2'),ill=hs.querySelector('.hero-illustration');
     function setZ(z){kids.forEach(function(k){k.style.zoom=z<1?z:''});if(ill)ill.style.marginLeft=z<1?'auto':''}
     setZ(1);
     if(!mq.matches||!last||hs.offsetParent===null)return;

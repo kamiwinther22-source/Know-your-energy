@@ -433,3 +433,26 @@ html.red #hookStep .r-b22 li{text-transform:none !important;letter-spacing:.01em
 html.red #hookStep .r-b22 li .ln{display:block;white-space:nowrap}
 html.red #hookStep .r-b22 li .ln.s2{margin-top:8px}
 }
+
+
+/* ---- GREEN LOOK, phone only: petrol-green ground, coloured rings on the solar system, rendered gold FREE!, engraved rings across the page (faded round the words by a script in index.html), plain white headline, no glow or shadow behind any text, the four sentences around the button spanning the screen. ---- */
+@media (max-width:600px){
+html.red{background:#021b1d !important}
+html.red body{background:radial-gradient(ellipse 100% 70% at 55% 30%,#0a4a47 0%,#053333 45%,#021b1d 100%) fixed,#021b1d !important}
+html.red #hookStep,html.red .content{background:transparent !important}
+html.red #hookStep>*:not(.hero-illustration):not(.deco){width:304px !important;max-width:304px !important;margin-left:auto !important;margin-right:auto !important}
+html.red #hookStep .r-sys{width:100% !important;max-width:340px !important;font-size:11px !important;letter-spacing:.13em !important;white-space:nowrap !important}
+html.red #hookStep .r-fcr{font-size:30px !important;background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#fff !important;-webkit-text-fill-color:#fff !important;-webkit-text-stroke:0 !important;filter:none !important;text-shadow:none !important}
+html.red #hookStep .r-sys,html.red #hookStep .r-free-lead,html.red #hookStep .r-b22 li{text-shadow:none !important;filter:none !important}
+html.red #hookStep .r-b22 li:before,html.red #hookStep .r-b22:after{display:none !important}
+html.red #hookStep .r-b22{margin-top:22px !important}
+html.red #hookStep .r-b22.r-b22-2{margin-top:22px !important}
+html.red #hookStep .r-free{margin-top:22px !important}
+html.red #hookStep .r-free .r-free-lead{font-size:14px !important;letter-spacing:.3em !important}
+html.red #hookStep .r-free .r-free-word .free3d{width:304px !important}
+html.red #hookStep>.r-b22:not(.a):not(.b):not(.c){width:388px !important;max-width:388px !important;margin-left:calc((100% - 388px)/2) !important;margin-right:0 !important}
+html.red #hookStep .r-b22 li{font-size:18px !important;line-height:1.4 !important;text-transform:none !important;letter-spacing:.01em !important;white-space:nowrap;text-align:center}
+html.red #hookStep .r-b22 li .ln{display:block}
+html.red #hookStep .r-b22 li .ln.s2{margin-top:8px}
+html.red #hookStep .deco{position:absolute !important;left:50%;top:0;width:100vw !important;max-width:none !important;height:auto;transform:translateX(-50%);z-index:-1;pointer-events:none;margin:0 !important}
+}
