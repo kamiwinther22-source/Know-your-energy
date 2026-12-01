@@ -437,8 +437,8 @@ html.red #hookStep .r-b22 li .ln.s2{margin-top:8px}
 
 /* ---- GREEN LOOK, phone only: petrol-green ground, coloured rings on the solar system, rendered gold FREE!, engraved rings across the page (faded round the words by a script in index.html), plain white headline, no glow or shadow behind any text, the four sentences around the button spanning the screen. ---- */
 @media (max-width:600px){
-html.red:has(#hookStep:not([style*="none"])){background:#021b1d !important}
-html.red:has(#hookStep:not([style*="none"])) body{background:radial-gradient(ellipse 100% 70% at 55% 30%,#0a4a47 0%,#053333 45%,#021b1d 100%) fixed,#021b1d !important}
+html.red{background:#021b1d !important}
+html.red body{background:radial-gradient(ellipse 100% 70% at 55% 30%,#0a4a47 0%,#053333 45%,#021b1d 100%) fixed,#021b1d !important}
 html.red #hookStep,html.red .content{background:transparent !important}
 html.red #hookStep>*:not(.hero-illustration):not(.deco){width:304px !important;max-width:304px !important;margin-left:auto !important;margin-right:auto !important}
 html.red #hookStep .r-sys{width:100% !important;max-width:340px !important;font-size:11px !important;letter-spacing:.13em !important;white-space:nowrap !important}
