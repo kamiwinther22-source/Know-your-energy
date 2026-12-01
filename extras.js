@@ -559,10 +559,12 @@
       var tl = document.createElement("div"); tl.className = "xtlwrap";
       tl.innerHTML = frameCard("xtl", '<div class="cap">TIMELINE</div><div class="sc">' + nowLab + '</div><div class="rl"></div><div class="ln">NUMEROLOGY</div><div class="rl"></div><div class="ln">ASTROLOGY</div><div class="rl"></div><div class="ln">HUMAN DESIGN</div><div class="nm">' + esc(names) + "</div>");
       tl.firstChild.onclick = function () { openTimeline(people); };
-      var links = document.createElement("div"); links.className = "xlinks";
-      links.innerHTML = '<a href="#" id="xRun">New reading</a><a href="#" id="xSave">Save / Print reading</a>';
+      var printRow = document.createElement("div"); printRow.className = "xlinks xprint";
+      printRow.innerHTML = '<a href="#" id="xSave">Print reading</a>';
+      printRow.querySelector("#xSave").onclick = function (e) { e.preventDefault(); savePrintReading(); };
+      var links = document.createElement("div"); links.className = "xlinks xnew";
+      links.innerHTML = '<a href="#" id="xRun">New reading</a>';
       links.querySelector("#xRun").onclick = function (e) { e.preventDefault(); resetToForm(); };
-      links.querySelector("#xSave").onclick = function (e) { e.preventDefault(); savePrintReading(); };
       if (acts) {
         [].forEach.call(acts.querySelectorAll(".side-btn"), function (x) { x.remove(); });
         acts.classList.add("xacts");
@@ -575,7 +577,8 @@
         acts.appendChild(tl);
       } else { g.appendChild(tl); }
       var ps = window.kyeBuildPass();
-      /* order: no pass -> the pass options come first, then New reading / Save. Active pass -> no pass options at all until the pass runs out. */
+      /* order: Print reading (about what they are looking at, so it comes first and does not depend on buying), then the pass options (only without an active pass), then New reading last. */
+      g.appendChild(printRow);
       g.appendChild(ps);
       g.appendChild(links);
       ps.style.display = "none";

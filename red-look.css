@@ -468,3 +468,6 @@ html.red #resultsWrap .xlinks a{font-size:15px !important;letter-spacing:.06em !
 html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .device-note p{text-wrap:balance}
 html.red #resultsWrap .tiny-contact a{display:inline;white-space:nowrap;margin-top:0}
 html.red .site-foot a{font-size:18px !important}
+html.red #resultsWrap .xlinks.xprint,html.red #resultsWrap .xlinks.xnew{justify-content:center}
+html.red #resultsWrap .xlinks.xprint a,html.red #resultsWrap .xlinks.xnew a{flex:0 1 230px}
+html.red #resultsWrap .xlinks.xnew{margin-top:34px !important}
