@@ -61,6 +61,9 @@ Everything below is the owner's own words, gathered from one long thread. The ow
 - Nothing may look faded, hazy, soft or blurry. Depth must come from CRISP means: sharp mirror reflections on a polished surface, tight hard contact shadows where objects touch it, strong light/dark contrast, clean overlap, small sharp real highlights. No atmospheric fog, no distance fade, no soft-focus layers, no lightening a flat colour (lighter green looked like construction paper), no stripes or beams over a flat colour (that read as busy and flat).
 - Do not take one or two swatches from a palette card and fill the page with them. Use the whole range of both palettes as lit, shaded material.
 
+## Saturation (owner, absolute)
+- Desaturated is ALWAYS wrong. Every colour, fill, light and metal must be fully saturated and rich. Muted palette swatches (Silver Mist, Galactic, Chromo Frost, champagne, pale rose gold, pale pearl) must not be used as flat fills; use the rich version of the hue. Grey is the result of low saturation, so NO GREY is a saturation rule first.
+
 ## How the owner wants to work
 - Show before live, ON THE REAL PAGE. Two or three truly different options, whole page, never a pile of renders ("9 renders is ridiculous"). One decision at a time.
 - A specific change they state (wording, size) is live IMMEDIATELY. Look decisions are shown first.
