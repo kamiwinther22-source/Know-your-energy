@@ -41,9 +41,15 @@ Everything below is the owner's own words, gathered from one long thread. The ow
 - The page must not be dark ("I hate how dark the page is") and must not be a blue page. Green is better than black but the ground is NOT chosen. Use the two palettes (blue cosmic dust, metals). Blue as an accent only, and as a real METAL (silver frame with a blue metal inlay was OK), never glowing blue text.
 - No gold or yellow (reads yellow, olive on green). No orange or copper (flat orange "doesn't look metallic"). No pink/pale rose gold that looks flat.
 - Silver frames in "Look A" (Cyan Flow ground, silver frames) were the frames they liked best. Blue palette "last one" (Stellar Core) was the blue they liked best, as an accent.
-- NO GREY: run `tools/test/grey_check.py` on every picture. Show only passes.
+- NO GREY means MORE colour, never less. A grey result is the signal to add hue and contrast (richer metals, coloured light, saturated accents). It is never a reason to go dark, muted or plain. Run `tools/test/grey_check.py` on every picture and show only passes.
 - The three-card fans stay a plain card fan. Chart cards are one size. The Reading and Timeline cards are smaller and one size. The placement of fans, globe, Reading and Timeline cards is NOT to change. The look (colour and lighting) must be about 100 times better.
 - Frames: not thick, not wiry, no sharp points, no flat corners, no black inner line, nothing "awkwardly fat". The inner window of the frame must stay a clean tall shape; the flow belongs on the outer edge. Not oval. Waves, one or two crossings at most.
+
+## Quality gate (owner's standing rule)
+- If a change would come out LOWER in quality than the live site, or lower than the version being worked on, do NOT show it and do not waste the owner's time. Instead work out what has to change to raise the quality, then act with specific, intentional, measured choices (sizes in px, exact colours, exact light positions, reasons). Random design with no purpose is not acceptable.
+
+## Ignore these old lines
+- "No shadows anywhere" (in `HANDOFF-LOOK-THREAD-2.md`, `HANDOFF-LOOK-THREAD.md` and `look-draft-green/README.md` on branch `ccr-8418c36a-7ewsbj`) is out of context. The owner says it must be deleted. Depth, shading and cast shadow are wanted; the page must not be flat. Also ignore "no boxes around words" and "huge headlines are a reaction against": a huge headline is wanted.
 
 ## How the owner wants to work
 - Show before live, ON THE REAL PAGE. Two or three truly different options, whole page, never a pile of renders ("9 renders is ridiculous"). One decision at a time.
