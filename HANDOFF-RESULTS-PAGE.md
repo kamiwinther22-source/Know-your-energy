@@ -53,6 +53,10 @@ Everything below is the owner's own words, gathered from one long thread. The ow
 - It does NOT mean "no shadows at all". Shadow used to make something 3D (a button standing off the page, a card floating, a pearl with a cast shadow under it, depth between layers) is wanted. The page must not be flat.
 - The old line "No shadows anywhere" (in `HANDOFF-LOOK-THREAD-2.md`, `HANDOFF-LOOK-THREAD.md` and `look-draft-green/README.md` on branch `ccr-8418c36a-7ewsbj`) is out of context as written and the owner wants it deleted from those notes. Also: "no boxes around words" and "huge headlines are a reaction against" do not apply; a huge headline is wanted.
 
+## Sparkle and glow (owner's position)
+- The site must be bold, high contrast, alive, and must pop off the screen. REAL sparkle is wanted: glints that come from real light on polished facets and edges (path-traced highlights, bright point/strip lights on cut metal and stones), never a drawn cartoon glint, CSS star, or a blur filter faking it.
+- Whether something counts as "glow" does not matter. What matters is whether it is physically produced light (acceptable) or a cheap shortcut (not acceptable). Judge by the result and by the method.
+
 ## How the owner wants to work
 - Show before live, ON THE REAL PAGE. Two or three truly different options, whole page, never a pile of renders ("9 renders is ridiculous"). One decision at a time.
 - A specific change they state (wording, size) is live IMMEDIATELY. Look decisions are shown first.
