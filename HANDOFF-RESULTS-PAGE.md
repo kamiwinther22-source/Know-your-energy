@@ -49,7 +49,7 @@ Everything below is the owner's own words, gathered from one long thread. The ow
 - If a change would come out LOWER in quality than the live site, or lower than the version being worked on, do NOT show it and do not waste the owner's time. Instead work out what has to change to raise the quality, then act with specific, intentional, measured choices (sizes in px, exact colours, exact light positions, reasons). Random design with no purpose is not acceptable.
 
 ## Shadows: the exact meaning
-- "No shadows" means ONLY this: never cast a shadow, dark glow or dark band over words or over anything important (headlines, prices, labels, charts). Text and key content stay clean and unshadowed.
+- "No shadows" means ONLY this: never cast a SHADOW or dark band over words or over anything important (headlines, prices, labels, charts). Glow is a separate thing: the owner has not ruled on glow as a rule. Keep text crisp and clear, but do not treat glow as a shadow.
 - It does NOT mean "no shadows at all". Shadow used to make something 3D (a button standing off the page, a card floating, a pearl with a cast shadow under it, depth between layers) is wanted. The page must not be flat.
 - The old line "No shadows anywhere" (in `HANDOFF-LOOK-THREAD-2.md`, `HANDOFF-LOOK-THREAD.md` and `look-draft-green/README.md` on branch `ccr-8418c36a-7ewsbj`) is out of context as written and the owner wants it deleted from those notes. Also: "no boxes around words" and "huge headlines are a reaction against" do not apply; a huge headline is wanted.
 
