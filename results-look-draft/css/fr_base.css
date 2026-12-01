@@ -1,0 +1,9 @@
+html.red .content,html.red #resultsWrap,html.red #mainGrid{background:transparent !important}
+html.red .fan-card>.quad-item,html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:transparent !important;clip-path:none !important;-webkit-mask:none !important;mask:none !important;overflow:visible !important;box-shadow:none !important}
+html.red .fan-card>.quad-item::before,html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{content:"";position:absolute;inset:0 !important;background:linear-gradient(160deg,#ffffff 0%,#f4f1ea 100%) !important;-webkit-mask:var(--fmask) 0 0/100% 100% no-repeat !important;mask:var(--fmask) 0 0/100% 100% no-repeat !important;clip-path:none !important;box-shadow:none !important;border:0 !important;z-index:0 !important}
+html.red .fan-card>.quad-item::after,html.red .fan-reading>.panel-auto::after,html.red .fan-reading>.panel-error::after{content:"";position:absolute;inset:0;background:var(--fimg) 0 0/100% 100% no-repeat !important;animation:none !important;clip-path:none !important;mix-blend-mode:normal !important;opacity:1 !important;pointer-events:none;z-index:2 !important}
+html.red .xcard{filter:none !important;height:210px !important}
+html.red .xcard>i{background:linear-gradient(160deg,#fff,#f4f1ea) !important;clip-path:none !important;-webkit-mask:var(--fmask) 0 0/100% 100% no-repeat !important;mask:var(--fmask) 0 0/100% 100% no-repeat !important}
+html.red .xcard>b{background:transparent !important;box-shadow:none !important;clip-path:none !important;height:192px !important}
+html.red .xcard::before{content:"";position:absolute;inset:0;background:var(--fimg) 0 0/100% 100% no-repeat;z-index:3;pointer-events:none}
+html.red .xcard::after{display:none !important}
