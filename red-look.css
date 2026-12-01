@@ -433,3 +433,30 @@ html.red #hookStep .r-b22 li{text-transform:none !important;letter-spacing:.01em
 html.red #hookStep .r-b22 li .ln{display:block;white-space:nowrap}
 html.red #hookStep .r-b22 li .ln.s2{margin-top:8px}
 }
+
+
+/* ---- results page, everything below the charts (phone): same buttons and shapes, thinner (no thick wall, no drop shadow), and every line of text plain and sharp (no glow, outline or shadow, readable sizes). In layer base so it outranks the older layered button rules. ---- */
+@media (max-width:600px){
+@layer base{
+html.red #resultsWrap .xpass .h{font:400 38px/1.05 'Alex Brush',cursive !important;-webkit-text-stroke:0 !important;text-shadow:none !important;filter:none !important;margin-bottom:10px !important}
+html.red #resultsWrap .xpass .s{font:500 17px/1.5 'Fraunces',Georgia,serif !important;text-shadow:none !important;filter:none !important;margin:0 4px 22px !important;text-wrap:balance !important}
+html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note{font:500 14.5px/1.55 'Fraunces',Georgia,serif !important;text-shadow:none !important;text-wrap:balance !important}
+html.red #resultsWrap .device-note,html.red #resultsWrap .device-note *,html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact *{text-shadow:none !important;filter:none !important}
+html.red #resultsWrap .device-note p{font:500 15px/1.5 'Jost',sans-serif !important;margin:0 0 6px !important}
+html.red #resultsWrap .device-note .util-link{font:500 16px/1.4 'Jost',sans-serif !important;text-decoration:underline !important;text-underline-offset:4px !important;text-decoration-thickness:1px !important;margin:0 14px !important}
+html.red #resultsWrap .tiny-contact{font:500 14px/1.5 'Jost',sans-serif !important;margin-top:22px !important}
+html.red .site-foot{font:500 14px/1.5 'Jost',sans-serif !important;text-align:center !important;padding:22px 12px 30px !important}
+html.red .site-foot a{font-weight:500 !important}
+html.red #resultsWrap .fan-actions>.side-btn{filter:none !important;margin:0 !important;height:46px !important;text-shadow:none !important}
+html.red #resultsWrap .fan-actions>.side-btn::before{display:none !important}
+html.red #resultsWrap .fan-actions>.side-btn::after{background-size:100% 128% !important;background-position:center top !important}
+html.red #resultsWrap .fan-actions>.side-btn span{text-shadow:none !important;font:700 13px/1.2 'Barlow Condensed',sans-serif !important;letter-spacing:.14em !important;text-transform:uppercase !important}
+html.red #resultsWrap .fan-actions{gap:14px !important;padding:6px 14px 4px !important;margin-bottom:30px !important}
+html.red #resultsWrap .xpass .cols{filter:none !important}
+html.red #resultsWrap .xpass .p{height:40px !important;background-size:100% 128% !important;background-position:center top !important;text-shadow:none !important}
+html.red #resultsWrap .xpass .p .n{text-shadow:none !important;font:800 22px/1 'Fraunces',Georgia,serif !important}
+html.red #resultsWrap .xpass .p::after{animation:none !important;display:none !important}
+html.red #resultsWrap .xpass .pw{gap:10px !important}
+html.red #resultsWrap .xpass .pl{font:600 17px/1.2 'Fraunces',Georgia,serif !important;text-shadow:none !important}
+}
+}
