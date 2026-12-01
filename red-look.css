@@ -457,10 +457,14 @@ html.red #hookStep .r-b22 li .ln.s2{margin-top:8px}
 html.red #hookStep .deco{position:absolute !important;left:50%;top:0;width:100vw !important;max-width:none !important;height:auto;transform:translateX(-50%);z-index:-1;pointer-events:none;margin:0 !important}
 }
 
-/* ---- results page, below the charts: the text is never small. Sizes only (nothing else about the look changes). ---- */
-html.red #resultsWrap .xpass .s{font-size:17px !important;line-height:1.45 !important}
-html.red #resultsWrap .xpass .pl{font-size:16px !important}
-html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note{font-size:15.5px !important;line-height:1.5 !important}
-html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link{font-size:16px !important}
-html.red #resultsWrap .tiny-contact{font-size:15px !important}
-html.red .site-foot{font-size:15px !important}
+/* ---- results page, below the charts: the text is large and easy to read (the owner called 15-17px unacceptably small). Sizes only. ---- */
+html.red #resultsWrap .xpass .s{font-size:21px !important;line-height:1.4 !important}
+html.red #resultsWrap .xpass .pl{font-size:20px !important}
+html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note{font-size:19px !important;line-height:1.45 !important}
+html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link{font-size:20px !important}
+html.red #resultsWrap .tiny-contact{font-size:19px !important}
+html.red .site-foot{font-size:18px !important}
+html.red #resultsWrap .xlinks a{font-size:15px !important;letter-spacing:.06em !important}
+html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .device-note p{text-wrap:balance}
+html.red #resultsWrap .tiny-contact a{display:block;white-space:nowrap;margin-top:4px}
+html.red .site-foot a{font-size:18px !important}
