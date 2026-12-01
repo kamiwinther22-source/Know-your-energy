@@ -26,7 +26,7 @@ Everything below is the owner's own words, gathered from one long thread. The ow
 - They must look obviously touchable and pushable, 3D, coming off the page. "I have no idea how I'm supposed to go about paying."
 - Prices must be ENGRAVED into a real material (carved metal), not text slapped on top. "Make it a material."
 - No flat blue stickers, no colour blocks behind text, no "chunky" buttons, no soft/blurry edges, no cropping button images, no fake gradient chrome.
-- All buttons are the same shape (the existing hexagon). The shape is fine. The problem is that it is flat and not pushable.
+- The EXISTING buttons stay (owner: "the ones that exist will do"). Do NOT build a near-copy (same hexagon silver slab, engraved or not): if a new button is even slightly similar to the existing ones, stop. Only build something genuinely different, or leave them. The engraved-plate experiment was stopped for this reason.
 - No colour on the buttons.
 
 **Type**
