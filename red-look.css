@@ -462,9 +462,9 @@ html.red #resultsWrap .xpass .s{font-size:21px !important;line-height:1.4 !impor
 html.red #resultsWrap .xpass .pl{font-size:20px !important}
 html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note{font-size:19px !important;line-height:1.45 !important}
 html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link{font-size:20px !important}
-html.red #resultsWrap .tiny-contact{font-size:19px !important}
+html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a{font-size:12px !important;line-height:1.4 !important}
 html.red .site-foot{font-size:18px !important}
 html.red #resultsWrap .xlinks a{font-size:15px !important;letter-spacing:.06em !important}
 html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .device-note p{text-wrap:balance}
-html.red #resultsWrap .tiny-contact a{display:block;white-space:nowrap;margin-top:4px}
+html.red #resultsWrap .tiny-contact a{display:inline;white-space:nowrap;margin-top:0}
 html.red .site-foot a{font-size:18px !important}
