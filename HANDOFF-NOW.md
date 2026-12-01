@@ -4,6 +4,7 @@
 
 ## Know Your Energy Daily (the headline under the charts)
 - It needs COLOUR.
+- They also said: do not make it take 3 lines of space; "use some logic".
 - Larger and thicker than it was. Keep the cursive.
 - Bigger than the rest of the text.
 - NOT 3D. NOT flat white.
@@ -30,6 +31,9 @@
 
 ## Live on main now
 First screen in green; Download link removed; "Get" removed from the sentence; larger text; Libre Baskerville; no glow/shadow behind text; the pass logic and order above.
+
+## Rejected grounds so far (the owner's reactions)
+- Flat colour, lighter green, dark green, light blue, blue gradients with a lighter patch, stripes/beams (busy), haze/fade, tiled floor, low-poly faceted crystal ("absolutely not"), flat gradients called "ugly, no depth". A real depth method has not been found. The owner has not given a reference. Ask for ONE reference image or object that shows the depth they mean, then match it.
 
 ## How they work
 - Show on the real page before live. Two or three options, whole page. A specific change they state (a word, a size) goes live at once.
