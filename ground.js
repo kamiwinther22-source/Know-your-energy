@@ -1,0 +1,103 @@
+/* ?ground=a|b|c — the page ground as a real sculpted metal surface.
+   The surface is a height field (machined or hammered metal), lit by the same jewelry-studio light as the solar system (studio-env.js) plus
+   two hard key lights, rendered ONCE at load as physically based metal, and handed to the page as a picture. Nothing keeps running. */
+import * as THREE from 'three';
+import {studio} from './studio-env.js';
+
+/* GLSL: each ground defines  float H(vec2 p, out vec2 g)  — height in px and its slope, p in css px from the page's top-left. */
+const SURF = {
+/* A: engine-turned guilloché. Overlapping ring-grooves cut from rosette centres, the way a watch dial or a Bentley fascia is machined. */
+a:{color:'#0b46d0',rough:.14,env:1.0,key:[1.1,.8],fn:`
+float H(vec2 p,out vec2 g){
+  float h=0.;g=vec2(0.);
+  vec2 cell=vec2(150.,150.);vec2 ci=floor(p/cell);
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+    vec2 c=(ci+vec2(float(i),float(j))+.5)*cell;
+    for(int k=0;k<30;k++){
+      float a=float(k)*6.2831853/30.;
+      vec2 o=c+22.*vec2(cos(a),sin(a));
+      vec2 d=p-o;float L=length(d);float r=L-62.;
+      float w=.85;float e=exp(-r*r/(2.*w*w));
+      h-=.8*e;g+=.8*e*(r/(w*w))*d/max(L,.001);
+    }
+  }
+  return h;
+}`},
+/* B: hand-hammered (planished) metal. Every hammer blow is a separate bowl with its own size and depth. */
+b:{color:'#047a52',rough:.1,env:1.0,key:[1.2,.8],fn:`
+vec2 hash2(vec2 q){q=vec2(dot(q,vec2(127.1,311.7)),dot(q,vec2(269.5,183.3)));return fract(sin(q)*43758.5453);}
+float H(vec2 p,out vec2 g){
+  float h=0.;g=vec2(0.);
+  float S=38.;vec2 ci=floor(p/S);
+  for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){
+    vec2 id=ci+vec2(float(i),float(j));vec2 r=hash2(id);vec2 r2=hash2(id+17.3);
+    vec2 c=(id+.2+.6*r)*S;float R=S*(.5+.38*r2.x);
+    vec2 d=p-c;float L=length(d);
+    if(L<R){float t=L/R;float depth=3.2*(.55+.45*r2.y);
+      float s=1.-t*t;h-=depth*s*s;g+=depth*2.*s*2.*t/R*d/max(L,.001);
+      /* raised rim where the hammer face stops */
+      float rim=exp(-pow((t-.94)*16.,2.));h+=.9*rim;g+=.9*rim*(-2.*(t-.94)*16.*16.)/R*d/max(L,.001);}
+  }
+  return h;
+}`},
+/* C: stepped, fluted Art-Deco sunburst on polished platinum: terraces stepped down from the top of the page, cut by radial flutes. */
+c:{color:'#8fb8f0',rough:.06,env:1.5,key:[1.4,1.0],fn:`
+float H(vec2 p,out vec2 g){
+  vec2 o=vec2(uCenter);vec2 d=p-o;float L=length(d);float th=atan(d.y,d.x);
+  float N=70.;
+  float fl=cos(th*N);                       /* flutes */
+  float dfl=-sin(th*N)*N;
+  float ring=L/26.;float fr=fract(ring);   /* terraces */
+  float step_=floor(ring);
+  float bev=smoothstep(.0,.16,fr)*(1.-smoothstep(.84,1.,fr));
+  float h=-step_*2.4+bev*2.4;                /* each terrace is a raised, chamfered band */
+  float dh_dL=((fr>.0&&fr<.16)?(2.4/.16):0.)/26.+((fr>.84)?(-2.4/.16):0.)/26.;
+  float flute=1.0*fl*(.4+.6*bev);
+  vec2 er=d/max(L,.001);vec2 et=vec2(-er.y,er.x);
+  g=er*dh_dL+et*(1.0*dfl*(.4+.6*bev)/max(L,1.));
+  return h+flute;
+}`}
+};
+
+export async function renderGround(kind,W,H,PR){
+  const S=SURF[kind];if(!S)return null;
+  const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.setPixelRatio(1);renderer.setSize(Math.round(W*PR),Math.round(H*PR),false);
+  const eq=studio();eq.mapping=THREE.EquirectangularReflectionMapping;
+  const pm=new THREE.PMREMGenerator(renderer);
+  const scene=new THREE.Scene();scene.environment=pm.fromEquirectangular(eq).texture;scene.environmentIntensity=S.env;
+  const D=H*.9,fov=THREE.MathUtils.radToDeg(2*Math.atan(H/2/D));
+  const cam=new THREE.PerspectiveCamera(fov,W/H,10,5000);cam.position.set(W/2,-H/2,D);cam.lookAt(W/2,-H/2,0);
+  const mat=new THREE.MeshPhysicalMaterial({color:S.color,metalness:1,roughness:S.rough,clearcoat:.4,clearcoatRoughness:.05});
+  const uni={uCenter:{value:new THREE.Vector2(W*.72,H*.14)},uPR:{value:PR}};
+  mat.onBeforeCompile=sh=>{
+    sh.uniforms.uCenter=uni.uCenter;
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=vec2(position.x,-position.y);');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP;uniform vec2 uCenter;\n'+S.fn.replace('float H(vec2 p,out vec2 g){','float H0(vec2 p,out vec2 g){')+'\nfloat H(vec2 p,out vec2 g){float h=H0(p,g);g+=vec2(.30*sin(p.y/430.+1.)+.12*sin(p.x/120.),.26*cos(p.x/210.+p.y/700.));return h;}\n')
+      .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{vec2 g;H(vP,g);normal=normalize(vec3(-g.x,g.y,1.));}');
+  };
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(W,H),mat);plane.position.set(W/2,-H/2,0);scene.add(plane);
+  /* two hard key lights: the glints on the edges of the cut */
+  const k1=new THREE.PointLight('#ffffff',S.key[0]*4e5,0,2);k1.position.set(W*-.2,H*.05,420);scene.add(k1);
+  const k2=new THREE.PointLight('#bfe4ff',S.key[1]*4e5,0,2);k2.position.set(W*1.2,-H*.7,380);scene.add(k2);
+  renderer.render(scene,cam);
+  const url=renderer.domElement.toDataURL('image/jpeg',.9);
+  pm.dispose();renderer.dispose();renderer.forceContextLoss();
+  return url;
+}
+
+/* preview: load the real page with ?ground=a|b|c and the ground replaces the page's background */
+const m=location.search.match(/[?&]ground=([abc])\b/);
+if(m){
+  const go=async()=>{
+    try{
+      const W=document.documentElement.clientWidth,H=Math.max(document.documentElement.scrollHeight,innerHeight);
+      const url=await renderGround(m[1],W,H,Math.min(2,Math.max(1,devicePixelRatio)));
+      const st=document.createElement('style');
+      st.textContent=`html.red,html.red body,html.red:not(:has(#resultsWrap[style*="block"])) body{background:#05122e url(${url}) 0 0/100% 100% no-repeat !important}`+(m[1]==='c'?`html.red #hookStep *,html.red #formStep *,html.red body{color:#04132f !important}`:'');
+      document.head.appendChild(st);
+    }catch(e){console.error('ground failed',e);}
+  };
+  if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',()=>setTimeout(go,300));
+}
