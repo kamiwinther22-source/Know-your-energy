@@ -574,9 +574,19 @@
         else { drawGlobe(gl.querySelector("canvas"), null, null).catch(function () {}); }
         acts.appendChild(tl);
       } else { g.appendChild(tl); }
-      g.appendChild(links);
       var ps = window.kyeBuildPass();
+      /* order: no pass -> the pass options come first, then New reading / Save. Active pass -> no pass options at all until the pass runs out. */
       g.appendChild(ps);
+      g.appendChild(links);
+      ps.style.display = "none";
+      (function () {
+        var shown = false;
+        function reveal(active) { if (shown) return; shown = true; if (active) { if (ps.parentNode) ps.parentNode.removeChild(ps); } else { ps.style.display = ""; } }
+        var em = ""; try { em = localStorage.getItem("kye_passEmail") || ""; } catch (e) {}
+        if (!em || typeof window.checkPassStatus !== "function") { reveal(false); return; }
+        setTimeout(function () { reveal(false); }, 6000);
+        window.checkPassStatus(em).then(function (st) { reveal(!!(st && st.active)); }, function () { reveal(false); });
+      })();
     } catch (e) { if (window.console) console.error("extras", e); }
   };
   if (window.__lastP) window.addExtras(window.__lastP[0], window.__lastP[1]);
