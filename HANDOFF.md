@@ -3,7 +3,7 @@
 The owner does not code. Do not explain how you did things. Say what happened and what you need from them.
 
 ## NO GREY (rule, not a taste signal)
-Never use flat grey as a main, background or large-area colour anywhere (maps, panels, frames, text blocks). Grey is not silver: silver is metallic with real light and depth, flat grey is not. Before showing any picture, run `python3 tools/test/grey_check.py <pictures>`; if it says FAIL, redo it first. The line under "What the owner reacted against" is this same rule.
+Never use flat grey as a main, background or large-area colour anywhere (maps, panels, frames, text blocks). Grey is not silver: silver is metallic with real light and depth, flat grey is not. The owner judges grey by eye. Do not run, use or quote any automatic grey score; the owner never asked for one. The line under "What the owner reacted against" is this same rule.
 
 ## WORKING RULES
 1. **"Do it", "make it live", "push it", "go" or "yes I want that" means: do it and put it live NOW.** Merge to `main`, check the live site, send a picture. Never ask again. This is the most important rule. If they have not said go, show before live.
@@ -29,6 +29,7 @@ The owner is paying for taste and expertise, and said so: "do not give me what t
 
 ## STANDING RULE: BRIGHT, NOT DULL (owner, this thread)
 - Owner: "I would much rather things on the page be bright than that dull gray." The glowing pressed key "is what I've been requesting the whole time." Default to bright, lit, glowing things. Do not use dark or grey walls/bases to make depth; make depth with bright polished metal and real light.
+- OWNER'S YES (results page): the champagne ribbon frames on the cards (img/results/cord-champ-*.webp) are the colour and shape the owner chose. Do not recolour, reshape or re-shade them. The owner dislikes thin/wiry frames and shading that removes the soft, smooth, flowing look. A silver version and the two-ribbon version were tried and rejected.
 - Owner: "When I make a comment, stop what you're doing and read it." Show changes ON THE REAL PAGE (never sketches or test pages), whole screen, then wait for "go". Keep the whole first screen above the fold. Never invent colours the owner did not ask for (no blue on the button).
 
 ## LIVE NOW (all on main)
