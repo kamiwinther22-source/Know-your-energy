@@ -525,3 +525,7 @@ html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="blo
 
 /* text on the dark green ground below the cards was near-black and could not be read */
 html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a,html.red .site-foot,html.red .site-foot a{color:#f4efe6 !important;-webkit-text-fill-color:#f4efe6 !important}
+
+/* the Reading / Globe / Timeline row sits evenly between the first person's cards and the second person's cards */
+html.red .fan-actions{align-items:center !important;padding:26px 8px 18px !important}
+html.red .fan-actions>*{align-self:center !important;margin-top:0 !important;margin-bottom:0 !important}
