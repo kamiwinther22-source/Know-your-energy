@@ -604,9 +604,6 @@ html.red body .rb-wrap .rbtn:active{transform:translateY(16px) !important}
 html.red body .rb-wrap::before{filter:brightness(1.55) saturate(1.1)}
 html.red body .rb-wrap .rbtn{filter:brightness(1.1) !important}
 html.red body .rb-wrap .rbtn:active{filter:brightness(1.22) drop-shadow(0 0 1px rgba(0,0,0,.7)) drop-shadow(0 0 7px rgba(255,255,255,.95)) drop-shadow(0 0 16px rgba(255,255,255,.6)) !important}
-
-/* ---- results page: the three pass keys get the first page's bright lit silver (same light as the Unlock key) ---- */
-html.red #resultsWrap .xpass .p{filter:brightness(1.1) drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 12px rgba(255,255,255,.45))}
 /* results page: the Print key gets the same bright lit silver as the Unlock key */
 html.red body .fan-actions>.side-btn{filter:brightness(1.1) drop-shadow(0 2px 1px rgba(0,0,0,.5)) drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 13px rgba(255,255,255,.5)) !important}
 html.red body .fan-actions>.side-btn::before{filter:brightness(1.5) saturate(1.1)}
