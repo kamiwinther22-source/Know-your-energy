@@ -591,4 +591,4 @@ html.red .fan-card .quad-item .dpr{justify-content:flex-start !important;gap:8px
 html.red .fan-card .quad-item .dprv{margin-left:0 !important;text-align:left !important}
 
 /* results page backdrop: a lit, rendered image (fixed to the screen), on the first page's dark green */
-html.red:has(#resultsWrap[style*="block"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/backdrop-green.webp?v=2) center/cover no-repeat}
+html.red:has(#resultsWrap[style*="block"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/backdrop-green.webp?v=3) center/cover no-repeat}
