@@ -921,12 +921,12 @@ html.red .submit-wrap{padding-bottom:14px}
 </style>
 <style id="chartFrameCss">
 /* Numerology chart: opens in an angled silver frame (the front page's cut corners and silver rim) around a white sheet. */
-.card-expand.chart-frame{background:rgba(0,0,0,.94) !important;background-image:none !important;box-shadow:none !important;padding:16px 12px 40px !important}
-.chart-frame .card-expand-close{position:fixed;top:8px;right:10px;color:#fff;z-index:6}
-.chart-frame .ce-wrap{position:relative;width:min(358px,calc(100vw - 24px));margin:0 auto}
-.chart-frame .ce-body{position:relative;z-index:2;padding:64px clamp(40px,14vw,58px) 78px}
-.chart-frame .ce-frame{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
-.card-expand:not(.chart-frame) .ce-frame{display:none !important}
+.card-expand.chart-frame{background:radial-gradient(ellipse 100% 70% at 55% 30%,#0a4a47 0%,#053333 45%,#021b1d 100%) fixed,#021b1d !important;box-shadow:none !important;padding:56px 0 24px !important;overflow:hidden !important}
+.chart-frame .card-expand-close{position:fixed;top:10px;right:calc((100vw - min(366px,100vw - 52px))/2);color:#fdf4e4;z-index:6;font-size:1.7rem;padding:.3rem .5rem}
+.chart-frame .ce-wrap{position:relative;isolation:isolate;flex:none;width:min(366px,calc(100vw - 52px));height:calc(100dvh - 80px);max-height:860px;margin:0 auto;border-radius:28px;box-shadow:0 0 0 2px #fdf4e4,0 0 0 4px #f9f0e0,0 0 0 6px #f3e9d7,0 0 0 8px #efe5d0,0 0 0 10px #e8dcc5,0 0 0 12px #e2d4bb,0 0 0 14px #dcd2b8,0 0 4px 14px #dcd2b8}
+.card-expand.chart-frame.open{display:flex;align-items:center;justify-content:center}
+.chart-frame .ce-body{position:absolute;z-index:2;inset:0;overflow-y:auto;overflow-x:hidden;border-radius:28px;background:#fff;padding:20px 20px 24px;scrollbar-width:none;overscroll-behavior:contain}
+.chart-frame .ce-body::-webkit-scrollbar{display:none}
 .chart-frame .ce-wrap *:not(.glyph):not(.glyph *):not(g[style*="color"]):not(g[style*="color"] *){color:#0b0b10 !important}
 .chart-frame .card-expand-title{font:400 30px 'Alex Brush',cursive !important;text-align:center;text-transform:none !important;letter-spacing:0 !important;margin:0 0 26px !important;white-space:nowrap;max-width:none}
 .chart-frame .date-explorer{background:transparent !important;border-left:0 !important;padding:0 !important;margin:0 0 22px}
@@ -934,7 +934,6 @@ html.red .submit-wrap{padding-bottom:14px}
 .chart-frame .date-explorer-input{border-bottom:1px solid #0b0b10 !important}
 .chart-frame .dpsec{font:400 25px 'Alex Brush',cursive !important;color:#0b0b10 !important;text-transform:none !important;letter-spacing:0 !important;display:flex !important;align-items:center;white-space:nowrap;margin:34px 0 8px !important;padding:0 !important;background:none !important;border:0 !important}
 .chart-frame .ce-wrap .dpsec{color:#0b0b10 !important}
-.chart-frame .dpsec::before{content:'';flex:none;width:13px;height:13px;margin-right:11px;background:#0b0b10;clip-path:polygon(26% 0,74% 0,100% 50%,74% 100%,26% 100%,0 50%)}
 .chart-frame .dprow{background:transparent !important;border-bottom:1px solid #0b0b10;padding:0 !important;margin:0 0 14px}
 .chart-frame .dprow:has(.stage-pair){border-bottom:0 !important;margin-bottom:6px !important}
 .chart-frame .dpr{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;gap:0 !important;justify-content:space-between;align-items:baseline;padding:6px 0 2px !important;margin-left:0 !important}
@@ -946,10 +945,74 @@ html.red .submit-wrap{padding-bottom:14px}
 .chart-frame .pc-col{border-bottom:1px solid #0b0b10;margin-bottom:12px}
 .chart-frame .pc-col .dprv{font-size:26px !important}
 .chart-frame .pc-col .dprl{font-size:11.5px !important;letter-spacing:.08em !important}
-.chart-frame .stage-pair .dpsec{font:800 12px 'Barlow Condensed',sans-serif !important;text-transform:uppercase !important;letter-spacing:.1em !important;white-space:nowrap !important;margin:0 0 6px !important;display:block !important}
-.chart-frame .stage-pair .dpsec::before{display:none !important}
-.chart-frame .birthdate-row{display:block !important}
+.chart-frame .stage-pair .dpsec{font:800 12px 'Barlow Condensed',sans-serif !important;text-transform:uppercase !important;letter-spacing:.1em !important;white-space:normal !important;line-height:1.15 !important;margin:0 0 6px !important;display:block !important}
+.chart-frame .birthdate-row{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}
 .chart-frame .birthdate-row .pc-col{display:block;margin-bottom:14px}
+.chart-frame .birthdate-row .pc-col .dpr{flex-direction:column !important;align-items:flex-start !important;gap:4px !important}
+.chart-frame .birthdate-row .pc-col .dprl{white-space:normal !important;overflow-wrap:normal !important;word-break:normal !important;line-height:1.2 !important}
+/* numerology card, opened: number in a fixed left column (centred in it, so every digit lines up), its name to the right on the same centre line, smaller type. Personal Year/Month/Day keeps name above number: three columns cannot hold both side by side. */
+.chart-frame.chart-num .dpr{justify-content:flex-start !important;align-items:center !important;gap:12px !important}
+.chart-frame.chart-num .dpr .dprv{order:-1 !important;flex:0 0 40px !important;min-width:40px !important;text-align:center !important;font-size:32px !important}
+.chart-frame.chart-num .dpr .dprl{order:0 !important;flex:1 1 auto !important;min-width:0 !important;text-align:left !important;font-size:13px !important;letter-spacing:.1em !important;white-space:normal !important;display:block !important}
+.chart-frame.chart-num .dprl.term::after{display:inline-block !important;margin-left:.55em;vertical-align:.12em}
+.chart-frame.chart-num .pc-col .dpr{gap:5px !important}
+.chart-frame.chart-num .pc-col .dpr .dprv{flex:0 0 24px !important;min-width:24px !important;text-align:center !important}
+.chart-frame.chart-num .birthdate-row .pc-col .dpr{flex-direction:column !important;align-items:flex-start !important;gap:4px !important}
+.chart-frame.chart-num .birthdate-row .pc-col .dpr .dprv{order:0 !important;flex:0 0 auto !important;min-width:0 !important;text-align:left !important;font-size:40px !important}
+.chart-frame.chart-num .birthdate-row .pc-col .dpr .dprl{flex:0 0 auto !important;width:min-content !important;white-space:normal !important;font-size:11px !important;letter-spacing:.04em !important}
+/* numerology card: the same clean sans as the results-page cards (Jost), lining figures, whole-pixel sizes, sharp rendering */
+#cardExpand.chart-num,#cardExpand.chart-num *{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.chart-frame.chart-num :is(.dprl,.stage-range,.date-explorer-head,.date-explorer-head *,.date-explorer-input,.stage-pair .dpsec){font-family:'Jost',sans-serif !important;font-weight:600 !important}
+.chart-frame.chart-num .dprv{font-family:'Jost',sans-serif !important;font-style:normal !important;font-weight:600 !important}
+.chart-frame.chart-num .dpr .dprl{font-size:11px !important;letter-spacing:.05em !important}
+.chart-frame.chart-num .dpr .dprv{font-size:24px !important;flex:0 0 32px !important;min-width:32px !important}
+.chart-frame.chart-num .pc-col .dpr .dprl{font-size:11px !important;letter-spacing:0 !important;white-space:nowrap !important}
+.chart-frame.chart-num .pc-col .dprl.term::after{margin-left:.4em}
+.chart-frame.chart-num .pc-col .dpr .dprv{font-size:18px !important}
+.chart-frame.chart-num .birthdate-row .pc-col .dpr .dprl{font-size:11px !important;letter-spacing:.04em !important}
+.chart-frame.chart-num .birthdate-row .pc-col .dpr .dprv{font-size:26px !important}
+.chart-frame.chart-num .stage-pair .dpsec{font-size:11px !important;letter-spacing:.05em !important;margin:0 0 3px !important}
+.chart-frame.chart-num .stage-range{font-size:10px !important;letter-spacing:.05em !important}
+/* numerology card: tighter rhythm so far more of the card is visible at once */
+.chart-frame.chart-num .card-expand-title{font-size:24px !important;margin:0 0 8px !important}
+.chart-frame.chart-num .date-explorer{margin:0 0 4px !important}
+.chart-frame.chart-num .date-explorer-head,.chart-frame.chart-num .date-explorer-head *{font-size:10px !important;letter-spacing:.06em !important}
+.chart-frame.chart-num .date-explorer-input{font-size:12px !important;padding:0 !important}
+.chart-frame.chart-num .dprow{margin:0 0 4px !important}
+.chart-frame.chart-num .dpr{padding:2px 0 1px !important}
+.chart-frame.chart-num .dpsec{font-size:19px !important;margin:10px 0 2px !important}
+.chart-frame.chart-num .pc-col{margin-bottom:4px !important}
+.chart-frame.chart-num .birthdate-row .pc-col{margin-bottom:4px !important}
+.chart-frame.chart-num .dprow:has(.stage-pair){margin-bottom:2px !important}
+/* Human Design and Astrology: exactly the numerology card's fonts and sizes (Jost 600; labels 11px, values 24px, section names 19px, title 24px) */
+#cardExpand:is(.chart-astro,.chart-hd),#cardExpand:is(.chart-astro,.chart-hd) *{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#cardExpand:is(.chart-astro,.chart-hd) :is(.dprl,.stage-range,.gate-chip){font-family:'Jost',sans-serif !important;font-style:normal !important;font-weight:600 !important}
+#cardExpand:is(.chart-astro,.chart-hd) .dprl{font-size:11px !important;letter-spacing:.05em !important}
+#cardExpand:is(.chart-astro,.chart-hd) .dprv{font-family:'Jost',sans-serif !important;font-style:normal !important;font-weight:600 !important;font-size:24px !important;line-height:1.15 !important}
+#cardExpand:is(.chart-astro,.chart-hd) .dpsec{font-size:19px !important}
+#cardExpand:is(.chart-astro,.chart-hd) .card-expand-title{font-size:24px !important}
+#cardExpand:is(.chart-astro,.chart-hd) .gate-chip{font-size:18px !important}
+/* Astrology and Human Design rows, numerology format: one line, the data on the left, its name on the right, tight spacing */
+#cardExpand:is(.chart-astro,.chart-hd) .dprow{margin:0 0 4px !important}
+#cardExpand:is(.chart-astro,.chart-hd) .dpr{flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:flex-start !important;gap:10px !important;padding:3px 0 2px !important}
+#cardExpand:is(.chart-astro,.chart-hd) .dpr .dprv{order:-1 !important;flex:1 1 0 !important;min-width:0 !important;text-align:left !important;font-size:18px !important;line-height:1.2 !important;white-space:normal !important}
+#cardExpand:is(.chart-astro,.chart-hd) .dpr .dprl{order:0 !important;flex:0 0 auto !important;white-space:nowrap !important;text-align:right !important}
+#cardExpand:is(.chart-astro,.chart-hd) .dpsec{margin:10px 0 2px !important}
+/* chart wheels hidden in the opened Human Design and Astrology cards for now (remove this line to bring them back) */
+#cardExpand .wheel-wrap{display:none !important}
+/* Astrology rows: three equal columns (planet, sign, house); the definition opens full width beneath */
+#cardExpand.chart-astro .stage-pair.a3{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;column-gap:8px !important}
+#cardExpand.chart-astro .a3 .pc-col>.dpr{margin-bottom:10px !important;padding:9px 0 6px !important}
+#cardExpand.chart-astro .a3 .dprl{white-space:normal !important;text-align:left !important;flex:0 1 auto !important;min-width:0 !important}
+#cardExpand.chart-astro .a3 .dprl.p{font-size:11px !important;letter-spacing:.02em !important;text-transform:uppercase !important}
+#cardExpand.chart-astro .a3 .dprl.p .glyph{margin-right:3px !important}
+#cardExpand.chart-astro .a3 .dprl.v{font-size:15px !important;letter-spacing:0 !important;text-transform:none !important}
+#cardExpand.chart-astro .a3 .dprl.term::after{margin-left:.4em}
+/* Timeline: the reading portion takes all the spare height of the card; the chart keeps its size */
+.chart-frame .ce-body{display:flex;flex-direction:column}
+.chart-frame .card-expand-body:has(.tl){flex:1 0 auto;display:flex;flex-direction:column}
+.chart-frame .tl{flex:1 0 auto;display:flex;flex-direction:column}
+.chart-frame .tl-info,.chart-frame .tl-day{flex:1 1 auto;max-height:none !important}
 .chart-frame .birthdate-row .pc-col .dprv{font-size:40px !important}
 .chart-frame .dprow.kar .dprv{font-size:28px !important;white-space:nowrap}
 .chart-frame .tl-chip.on{background:#0b0b10 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
@@ -969,7 +1032,6 @@ html.red .submit-wrap{padding-bottom:14px}
 .chart-hd .card-expand-title{font-size:25px !important}
 .chart-frame.is-reading .card-expand-title{font-size:36px !important;line-height:1.1 !important;-webkit-text-stroke:1px #0b0b10;white-space:normal !important;text-align:center !important;margin:0 0 22px !important}
 .chart-frame.is-reading .dpsec{white-space:normal !important;align-items:flex-start !important;line-height:1.15 !important;overflow-wrap:break-word}
-.chart-frame.is-reading .dpsec::before{margin-top:.28em}
 .chart-hd .dprow{margin:0 0 24px !important}
 .chart-hd .dprv{font-size:30px !important}
 .chart-hd .dpsec{margin:44px 0 16px !important}
@@ -2493,6 +2555,48 @@ function arow(l, v, defKey, defNum, note, altNum) {
   return `<div class="dprow${defKey === "hdcross" ? " cross" : ""}"><div class="dpr">${lbl}<span class="dprv">${escapeHtml(v)}</span></div>${def ? `<div class="dpdef" hidden>${def}</div>` : ""}</div>`;
 }
 
+function astroDef(defKey, defNum, note, altNum, mode) {
+  let specific, altSpecific;
+  if (defKey && defNum != null && ASTRO_DEFS[defKey] && ASTRO_DEFS[defKey][defNum]) specific = ASTRO_DEFS[defKey][defNum];
+  else if (defKey && defNum != null && NUM_DEFS[defKey] && NUM_DEFS[defKey][defNum]) specific = NUM_DEFS[defKey][defNum];
+  if (altNum != null && altNum !== defNum && defKey && ASTRO_DEFS[defKey] && ASTRO_DEFS[defKey][altNum]) altSpecific = ASTRO_DEFS[defKey][altNum];
+  const general = mode !== "specific" && defKey && GLOSSARY[defKey] ? GLOSSARY[defKey] : null;
+  const parts = [];
+  if (note) parts.push(`<p class="dpdef-note">${note}</p>`);
+  if (general) parts.push(`<p>${general}</p>`);
+  if (mode !== "general") {
+    if (specific && altSpecific) {
+      parts.push(`<p><strong>${escapeHtml(String(defNum))}</strong> — ${specific}</p>`);
+      parts.push(`<p><strong>${escapeHtml(String(altNum))}</strong> — ${altSpecific}</p>`);
+    } else if (specific) parts.push(`<p>${specific}</p>`);
+  }
+  return parts.length ? parts.join("") : null;
+}
+
+function pname(name) {
+  const c = PLANET_COLOR[name];
+  return c ? `<span style="color:${c} !important">${escapeHtml(name)}</span>` : escapeHtml(name);
+}
+
+function astroCell(cls, text, def, defKey) {
+  const lbl = def ? `<span class="dprl term ${cls}" data-def="${defKey}">${text}</span>` : `<span class="dprl ${cls}">${text}</span>`;
+  return `<div class="pc-col"><div class="dpr">${lbl}</div>${def ? `<div class="dpdef" hidden>${def}</div>` : ""}</div>`;
+}
+
+// expanded Astrology card: one row of three equal columns (planet, sign, house); each opens its own definition full width beneath
+function astroRow3(labelHtml, key, signText, signNum, altNum, note, house) {
+  const planetCell = astroCell("p", labelHtml, astroDef(key, null, null, null, "general"), key);
+  const signCell = astroCell("v", escapeHtml(signText), astroDef(key, signNum, note, altNum, "specific"), key);
+  let houseCell = `<div class="pc-col"><div class="dpr"></div></div>`;
+  if (house) {
+    const combo = astroDef("housecombo", `${key}_${house}`, null, null, "both");
+    const theme = HOUSE_THEME[house] ? `<p><strong>${escapeHtml(HOUSE_THEME[house])}</strong></p>` : "";
+    const def = (theme + (combo || "")) || null;
+    houseCell = astroCell("v", "House " + house, def, "housecombo");
+  }
+  return `<div class="dprow"><div class="stage-pair a3">${planetCell}${signCell}${houseCell}</div></div>`;
+}
+
 function normalizeHDType(s) {
   const t = (s || "").toLowerCase();
   if (t.includes("manifesting generator")) return "manifesting generator";
@@ -3144,7 +3248,7 @@ function hdWheelWrap(hd) {
   return `<div class="wheel-wrap">${svg}</div>`;
 }
 
-function ar(astro, errMsg) {
+function ar(astro, errMsg, grid) {
   if (!astro || astro.error) return apend(errMsg ? `Unavailable — ${escapeHtml(errMsg)}` : "Unavailable");
   const planets = astro.planets || [];
   if (!planets.length) return apend(errMsg ? `Unavailable — ${escapeHtml(errMsg)}` : "Unavailable");
@@ -3158,6 +3262,10 @@ function ar(astro, errMsg) {
     const name = p.name, sign = p.sign;
     if (!name || !sign) return;
     const glyph = glyphIcon(name, PLANET_COLOR[name]);
+    if (grid) {
+      h += astroRow3(glyph + pname(name), ASTRO_KEY[name], p.signUncertain ? `${sign} or ${p.signAlt}` : sign, sign, p.signUncertain ? p.signAlt : null, p.signUncertain ? "Changes sign this day, exact birth time needed." : null, p.signUncertain ? null : p.house);
+      return;
+    }
     let signOut = sign;
     if (p.signUncertain) signOut = `${sign} or ${p.signAlt} — changes sign this day, exact birth time needed`; else if (p.house) signOut += ` · House ${p.house}`;
     h += arow(glyph + name, signOut, ASTRO_KEY[name], sign, null, p.signUncertain ? p.signAlt : null);
@@ -3172,8 +3280,8 @@ function ar(astro, errMsg) {
   });
   if (astro.ascendant?.sign || astro.midheaven?.sign) {
     h += dpsec("Chart Points");
-    if (astro.ascendant?.sign) h += arow("Rising Sign", astro.ascendant.sign, "ascendant", astro.ascendant.sign);
-    if (astro.midheaven?.sign) h += arow("Midheaven", astro.midheaven.sign, "midheaven", astro.midheaven.sign);
+    if (astro.ascendant?.sign) h += grid ? astroRow3("Rising Sign", "ascendant", astro.ascendant.sign, astro.ascendant.sign, null, null, null) : arow("Rising Sign", astro.ascendant.sign, "ascendant", astro.ascendant.sign);
+    if (astro.midheaven?.sign) h += grid ? astroRow3("Midheaven", "midheaven", astro.midheaven.sign, astro.midheaven.sign, null, null, null) : arow("Midheaven", astro.midheaven.sign, "midheaven", astro.midheaven.sign);
   }
   const extraPoints = [ astro.northNode, astro.southNode, astro.chiron, astro.lilith ].filter(p => p?.sign);
   if (extraPoints.length) {
@@ -3182,6 +3290,10 @@ function ar(astro, errMsg) {
       const name = p.name;
       const glyph = glyphIcon(name, PLANET_COLOR[name]);
       let signOut, defNum = p.sign, note = null;
+      if (grid) {
+        h += astroRow3(glyph + pname(name), POINT_KEY[name], p.signUncertain ? `${p.sign} or ${p.signAlt}` : p.sign, p.sign, p.signUncertain ? p.signAlt : null, p.signUncertain ? "Changes sign this day, exact birth time needed." : null, p.signUncertain ? null : p.house);
+        return;
+      }
       if (p.signUncertain) {
         signOut = `${p.sign} or ${p.signAlt} — changes sign this day, exact birth time needed`;
       } else {
@@ -3304,10 +3416,10 @@ function topBtn(label, onclick, icon, gridPos, id) {
 }
 
 
-function quadItem(nm, sys, rows, preHtml, wheelSvg, rowNum) {
+function quadItem(nm, sys, rows, preHtml, wheelSvg, rowNum, expRows) {
   const idx = cardRegistry.push({
     title: nm + " · " + sys,
-    rows: rows,
+    rows: expRows || rows,
     preHtml: preHtml
   }) - 1;
   const wheelHtml = wheelSvg ? `<div class="quad-wheel">${wheelSvg}</div>` : "";
@@ -3478,7 +3590,7 @@ function getAgeAtDateClient(dob, dateStr) {
 }
 
 function personRow(person, rowNum, personIdx) {
-  return quadItem(person.first, "Astrology", ar(person.astro, person.astroError), wheelWrap(person.astro), astroWheelSVG(person.astro), rowNum) + quadItem(person.first, "Numerology", nr(person.numerology), dateExplorerControl(personIdx), null, rowNum) + quadItem(person.first, "Human Design", hdr(person.hd, person.hdError), hdWheelWrap(person.hd), hdBodygraphSVG(person.hd), rowNum);
+  return quadItem(person.first, "Astrology", ar(person.astro, person.astroError), wheelWrap(person.astro), astroWheelSVG(person.astro), rowNum, ar(person.astro, person.astroError, true)) + quadItem(person.first, "Numerology", nr(person.numerology), dateExplorerControl(personIdx), null, rowNum) + quadItem(person.first, "Human Design", hdr(person.hd, person.hdError), hdWheelWrap(person.hd), hdBodygraphSVG(person.hd), rowNum);
 }
 
 const SAVED_RESULT_KEY = "kye_lastResult";
@@ -4544,27 +4656,6 @@ function chartChromeAt(t) {
   }
   return CHART_CHROME[CHART_CHROME.length - 1][1];
 }
-function drawChartFrame() {
-  const ex = document.getElementById("cardExpand");
-  const wrap = ex && ex.querySelector(".ce-wrap");
-  if (!wrap || !ex.classList.contains("chart-frame")) return;
-  const W = Math.round(wrap.clientWidth), H = Math.round(wrap.clientHeight);
-  if (!W || !H) return;
-  const BAND = 34, C = 46;
-  const oct = (inset, c) => { const a = inset, b = W - inset, t = inset, u = H - inset; return "M" + (a + c) + "," + t + " L" + (b - c) + "," + t + " L" + b + "," + (t + c) + " L" + b + "," + (u - c) + " L" + (b - c) + "," + u + " L" + (a + c) + "," + u + " L" + a + "," + (u - c) + " L" + a + "," + (t + c) + " Z"; };
-  const outer = oct(4, C), inner = oct(4 + BAND, C - 0.586 * BAND), key = oct(4 + BAND + 10, C - 0.586 * (BAND + 10));
-  let rings = "";
-  for (let k = 0; k < BAND; k += 0.75) rings += '<path d="' + oct(4 + k, C - 0.586 * k) + '" fill="none" stroke="' + chartChromeAt(k / BAND) + '" stroke-width="1.6" stroke-linejoin="miter"/>';
-  const svg = '<svg class="ce-frame" xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><defs><linearGradient id="ceLt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".35"/></linearGradient><filter id="ceSh" x="-5%" y="-3%" width="110%" height="106%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#000" flood-opacity=".5"/></filter></defs>'
-    + '<g filter="url(#ceSh)"><path d="' + outer + '" fill="#c9d0d8"/>' + rings + '</g>'
-    + '<path d="' + outer + " " + inner + '" fill="url(#ceLt)" fill-rule="evenodd"/>'
-    + '<path d="' + inner + '" transform="translate(0,2)" fill="none" stroke="#f4f6f8" stroke-width="2" opacity=".9"/>'
-    + '<path d="' + inner + '" fill="#ffffff" stroke="rgba(20,20,26,.8)" stroke-width="2.5"/>'
-    + '<path d="' + key + '" fill="none" stroke="#6f7782" stroke-width="1" opacity=".9"/></svg>';
-  const old = wrap.querySelector(".ce-frame");
-  if (old) old.remove();
-  wrap.insertAdjacentHTML("afterbegin", svg);
-}
 function fitTitles() {
   document.querySelectorAll("#cardExpand .dpsec").forEach(el => {
     el.style.removeProperty("font-size");
@@ -4577,7 +4668,6 @@ function fitTitles() {
     el.dataset.fitFrom = String(start);
   });
 }
-let chartFrameObserver = null;
 function setChartFrame(title, isReading) {
   const ex = document.getElementById("cardExpand");
   const on = !!isReading || /Numerology|Astrology|Human Design|Reading|Timeline/i.test(title || "");
@@ -4585,20 +4675,13 @@ function setChartFrame(title, isReading) {
   ex.classList.toggle("chart-frame", on);
   ex.classList.toggle("chart-astro", on && /Astrology/i.test(title));
   ex.classList.toggle("chart-hd", on && /Human Design/i.test(title));
+  ex.classList.toggle("chart-num", on && !isReading && /Numerology/i.test(title));
   const wrap = ex.querySelector(".ce-wrap");
-  if (!on) {
-    // a frame left over from a chart card must not stay behind when the reading or glossary opens
-    if (chartFrameObserver) chartFrameObserver.disconnect();
-    if (wrap) wrap.querySelectorAll(".ce-frame").forEach(f => f.remove());
-    return;
-  }
+  if (!on) return;
   if (!wrap) return;
   ex.querySelectorAll(".dprow").forEach(r => r.classList.toggle("kar", /karmic/i.test(r.textContent)));
-  if (!chartFrameObserver && typeof ResizeObserver === "function") chartFrameObserver = new ResizeObserver(() => drawChartFrame());
-  if (chartFrameObserver) { chartFrameObserver.disconnect(); chartFrameObserver.observe(wrap); }
-  drawChartFrame();
   fitTitles();
-  setTimeout(() => { drawChartFrame(); fitTitles(); }, 400);
+  setTimeout(fitTitles, 400);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
 }
 

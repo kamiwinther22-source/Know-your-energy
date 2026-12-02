@@ -344,7 +344,7 @@ html.red .loc-list li.on,html.red .loc-list li:hover{background:#262626}
 .chart-frame .stage-pair:not(.birthdate-row) .pc-col>.dpdef{grid-column:1 / -1;margin-bottom:12px}
 
 /* The "Pinnacle (Opportunity)" / "Challenge (Internal Resistance)" headings each get their own full-width line, so each stays on one line at a readable size (side by side the longer one would have needed about 7px type). */
-.chart-frame .stage-pair:has(> .pc-col > .dpsec){grid-template-columns:1fr}
+.chart-frame .stage-pair:has(> .pc-col > .dpsec){grid-template-columns:1fr 1fr}
 
 /* the two facts are two lists (so phones can put the button between them); together they look exactly like the original single list */
 html.red #hookStep .r-b22-1:after{display:none !important}
@@ -642,3 +642,8 @@ html.red #resultsWrap .xlinks.xnew{margin-top:20px !important}
 html.red body .fan-card:nth-child(2) .quad-item .dpr{flex-direction:row !important;flex-wrap:nowrap !important;align-items:baseline !important;justify-content:flex-start !important;gap:7px !important}
 html.red body .fan-card:nth-child(2) .quad-item .dpr .dprv{order:-1 !important;flex:0 0 auto !important;min-width:2.4em !important;margin:0 !important;text-align:left !important;font-size:16px !important;white-space:nowrap !important}
 html.red body .fan-card:nth-child(2) .quad-item .dpr .dprl{order:0 !important;flex:1 1 auto !important;min-width:0 !important;font-size:12.5px !important;white-space:normal !important}
+/* numerology card: Pinnacle/Challenge stay as 2 columns and Personal Year/Month/Day stay in one row, with their original label-then-number style; labels never break mid-word */
+html.red body .fan-card:nth-child(2) .quad-item .stage-pair .dpr{flex-wrap:wrap !important}
+html.red body .fan-card:nth-child(2) .quad-item .stage-pair .dpr .dprv{order:0 !important;min-width:0 !important;font-size:15px !important}
+html.red body .fan-card:nth-child(2) .quad-item .stage-pair .dpr .dprl{flex:0 1 auto !important;font-size:12.5px !important}
+html.red body .fan-card:nth-child(2) .quad-item .dpr .dprl{overflow-wrap:normal !important;word-break:normal !important;hyphens:none !important;align-self:auto !important}
