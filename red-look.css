@@ -494,7 +494,7 @@ html.red #resultsWrap .xcard>i{display:block !important;background:url(img/resul
 html.red #resultsWrap .xcard>b{margin:12px !important;height:176px !important;border-radius:16px !important;clip-path:none !important;padding:8px 6px 4px !important;position:relative;z-index:2}
 html.red #resultsWrap .xcard::after{display:none !important}
 html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl,html.red #resultsWrap .xcap,html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a,html.red .site-foot,html.red .site-foot a{color:#1d1b1e !important;-webkit-text-fill-color:#1d1b1e !important}
-html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h{background:linear-gradient(180deg,#3ba8c5 0%,#1168a6 50%,#152f60 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
+html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h{background:linear-gradient(180deg,#d6f3ff 0%,#7fd0f0 50%,#46b4e6 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
 /* bold: a large headline, and cards that float (a long soft shadow plus a tight contact shadow, one light direction) */
 html.red #resultsWrap .ttl{font-size:46px !important;line-height:1.1 !important;padding:2px 0 8px !important}
 html.red #resultsWrap .xpass .h{font-size:50px !important;line-height:1.05 !important;padding:4px 0 6px !important}
@@ -522,3 +522,6 @@ html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl,html.red #resu
 
 /* results page ground: the same dark green as the first page (never black, never blue, never brown) */
 html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="block"]) body{background:radial-gradient(ellipse 100% 70% at 55% 30%,#0a4a47 0%,#053333 45%,#021b1d 100%) fixed,#021b1d !important}
+
+/* text on the dark green ground below the cards was near-black and could not be read */
+html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a,html.red .site-foot,html.red .site-foot a{color:#f4efe6 !important;-webkit-text-fill-color:#f4efe6 !important}
