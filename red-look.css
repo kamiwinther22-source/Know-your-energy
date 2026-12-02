@@ -485,12 +485,12 @@ html.red #resultsWrap .xcap{font-family:'Cormorant Garamond',Georgia,serif !impo
 html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:17px !important}
 
 /* ---- results page: ribbon frames. The frame image is the card's background; the white face sits BEHIND it (negative z-index), so the ribbon is always in front. ---- */
-html.red .fan-card>.quad-item{background:url(img/results/cord-188x300.webp?v=22) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
-html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-107x204.webp?v=22) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-card>.quad-item{background:url(img/results/cord-188x300.webp?v=23) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-107x204.webp?v=23) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
 html.red .fan-card,html.red .fan-reading{isolation:isolate}
 html.red .fan-card>.quad-item::before,html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{display:block !important;content:"" !important;position:absolute !important;inset:12px !important;background:#fff !important;border-radius:16px !important;clip-path:none !important;box-shadow:none !important;z-index:-1 !important}
 html.red .fan-card>.quad-item{padding:34px 32px 24px !important}
-html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-107x204.webp?v=22) 0 0/100% 100% no-repeat !important;clip-path:none !important;z-index:3 !important;pointer-events:none}
+html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-107x204.webp?v=23) 0 0/100% 100% no-repeat !important;clip-path:none !important;z-index:3 !important;pointer-events:none}
 html.red #resultsWrap .xcard>b{margin:12px !important;height:176px !important;border-radius:16px !important;clip-path:none !important;padding:8px 6px 4px !important;position:relative;z-index:2}
 html.red #resultsWrap .xcard::after{display:none !important}
 html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl,html.red #resultsWrap .xcap,html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a,html.red .site-foot,html.red .site-foot a{color:#1d1b1e !important;-webkit-text-fill-color:#1d1b1e !important}
