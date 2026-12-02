@@ -510,8 +510,8 @@ html.red .fan-card:nth-child(3){transform:rotate(15deg) !important;z-index:3}
 html.red .fan-card>.quad-item>*{zoom:.86}
 
 /* ---- results page: each card type carries its own metal (one metal per frame) ---- */
-html.red .fan-hand>.fan-card:nth-child(1)>.quad-item{background-image:url(img/results/cord-rosecopper-188x300.webp?v=24) !important}
+html.red .fan-hand>.fan-card:nth-child(1)>.quad-item{background-image:url(img/results/cord-pearl-188x300.webp?v=24) !important}
 html.red .fan-hand>.fan-card:nth-child(2)>.quad-item{background-image:url(img/results/cord-silver-188x300.webp?v=24) !important}
-html.red .fan-hand>.fan-card:nth-child(3)>.quad-item{background-image:url(img/results/cord-bluesteel-188x300.webp?v=24) !important}
-html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background-image:url(img/results/cord-pearl-107x204.webp?v=24) !important}
-html.red #resultsWrap .xcard.xtl>i{background-image:url(img/results/cord-silver-107x204.webp?v=24) !important}
+html.red .fan-hand>.fan-card:nth-child(3)>.quad-item{background-image:url(img/results/cord-pearl-188x300.webp?v=24) !important}
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background-image:url(img/results/cord-silver-107x204.webp?v=24) !important}
+html.red #resultsWrap .xcard.xtl>i{background-image:url(img/results/cord-pearl-107x204.webp?v=24) !important}
