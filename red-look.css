@@ -502,20 +502,31 @@ html.red .fan-card{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0
 html.red #resultsWrap .xcard,html.red .fan-reading{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0 4px 4px rgba(0,8,8,.6)) !important}
 
 /* ---- the fan: bigger cards, smaller card text so more shows, and all three cards share ONE pivot: their corners sit on top of each other, and the spread comes only from the rotation ---- */
-html.red .fan-hand{width:358px !important;height:196px !important;margin:0 auto !important}
-/* three cards side by side, none touching, each the same height as the Reading and Timeline cards */
-html.red .fan-card{width:188px !important;height:300px !important;top:0 !important;transform-origin:0 0 !important;transform:scale(.6) !important}
-html.red .fan-card:nth-child(1){left:0 !important;z-index:1}
-html.red .fan-card:nth-child(2){left:122px !important;z-index:1}
-html.red .fan-card:nth-child(3){left:245px !important;z-index:1}
+html.red .fan-hand{width:358px !important;height:186px !important;margin:0 auto !important}
+/* three cards side by side, none touching, drawn at their real size (no scaling, so nothing blurs) */
+html.red .fan-card{width:112px !important;height:179px !important;top:0 !important;transform:none !important;transform-origin:0 0 !important;z-index:1}
+html.red .fan-card:nth-child(1){left:0 !important}
+html.red .fan-card:nth-child(2){left:123px !important}
+html.red .fan-card:nth-child(3){left:246px !important}
+html.red .fan-card>.quad-item{padding:18px 17px 8px 17px !important}
+html.red .fan-card>.quad-item::before{inset:8px !important}
+/* the small card is a glance: one main fact big, two supporting facts, same place on every card */
+html.red .fan-card .quad-item .quad-title,html.red .fan-card .quad-item .quad-wheel,html.red .fan-card .quad-item .dplist{display:none !important}
+html.red .fan-card .quad-glance{display:flex;flex-direction:column;gap:3px;position:relative;z-index:2;color:#0b0b10}
+html.red .fan-card .qg-t{font:800 12px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding-bottom:3px;margin-bottom:2px;border-bottom:2px solid #0b0b10}
+html.red .fan-card .qg-row{display:flex;justify-content:space-between;align-items:baseline;gap:3px;white-space:nowrap}
+html.red .fan-card .qg-k{font:700 10px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#0b0b10}
+html.red .fan-card .qg-v{font:800 12.5px/1.15 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#0b0b10;text-align:right}
+html.red .fan-card .qg-hd .qg-first{flex-direction:column;align-items:flex-start;white-space:normal;gap:0}
+html.red .fan-card .qg-hd .qg-first .qg-v{text-align:left}
 html.red .fan-card>.quad-item>*{zoom:.86}
 
 /* ---- results page: each card type carries its own bright metal (one metal per frame) ---- */
-html.red .fan-hand>.fan-card:nth-child(1)>.quad-item{background-image:url(img/results/cord-pearl-188x300.webp?v=28) !important}
-html.red .fan-hand>.fan-card:nth-child(2)>.quad-item{background-image:url(img/results/cord-pearl-188x300.webp?v=28) !important}
-html.red .fan-hand>.fan-card:nth-child(3)>.quad-item{background-image:url(img/results/cord-pearl-188x300.webp?v=28) !important}
-html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background-image:url(img/results/cord-pearl-107x204.webp?v=28) !important}
-html.red #resultsWrap .xcard.xtl>i{background-image:url(img/results/cord-pearl-107x204.webp?v=28) !important}
+html.red .fan-hand>.fan-card:nth-child(1)>.quad-item{background-image:url(img/results/cord-flow-112x179.webp?v=32) !important}
+html.red .fan-hand>.fan-card:nth-child(2)>.quad-item{background-image:url(img/results/cord-flow-112x179.webp?v=32) !important}
+html.red .fan-hand>.fan-card:nth-child(3)>.quad-item{background-image:url(img/results/cord-flow-112x179.webp?v=32) !important}
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background-image:url(img/results/cord-flow-128x92.webp?v=32) !important}
+html.red #resultsWrap .xcard.xtl>i{background-image:url(img/results/cord-flow-128x92.webp?v=32) !important}
 
 /* the names (Ava, Leo) and the Globe caption were near-black on the black ground and could not be read */
 html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl,html.red #resultsWrap .xcap{color:#f4efe6 !important;-webkit-text-fill-color:#f4efe6 !important}
@@ -527,5 +538,57 @@ html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="blo
 html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a,html.red .site-foot,html.red .site-foot a{color:#f4efe6 !important;-webkit-text-fill-color:#f4efe6 !important}
 
 /* the Reading / Globe / Timeline row sits evenly between the first person's cards and the second person's cards */
-html.red .fan-actions{align-items:center !important;padding:26px 8px 18px !important}
+html.red .fan-actions{align-items:center !important;padding:50px 8px 164px !important}
 html.red .fan-actions>*{align-self:center !important;margin-top:0 !important;margin-bottom:0 !important}
+
+/* the white glare layer on the cards washed them out and spilled past the card edge: off */
+html.red .fan-card>.quad-item::after,html.red .fan-reading>.panel-auto::after,html.red .fan-reading>.panel-error::after{display:none !important}
+
+/* Reading and Timeline cards are the same height; the Globe sits in the middle of the two, its words hang below it */
+html.red .xacts>.fan-reading,html.red .xacts>.xglobe,html.red .xacts>.xtlwrap{height:204px !important}
+html.red .xacts .fan-reading>.panel-auto,html.red .xacts .fan-reading>.panel-error{height:204px !important;min-height:204px !important}
+html.red #resultsWrap .xcard{height:204px !important}
+html.red #resultsWrap .xcard>b{height:180px !important}
+html.red .xacts>.xglobe{position:relative}
+html.red .xacts>.xglobe canvas{position:absolute !important;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;width:124px !important;max-width:none !important;margin:0 !important}
+html.red .xacts>.xglobe .gl{position:absolute;left:-14px;right:-14px;top:calc(50% + 68px);margin:0}
+html.red .xacts>.xglobe .xcap{position:absolute;left:-14px;right:-14px;top:calc(50% + 112px);margin:0}
+
+/* Reading / Globe / Timeline: a slim strip. They are only buttons that open a bigger view, so they do not need to be large; both people's cards fit on the first screen */
+html.red .xacts>.fan-reading,html.red .xacts>.xtlwrap{flex:0 0 128px !important;max-width:128px !important;height:92px !important}
+html.red .xacts>.xglobe{flex:0 0 82px !important;max-width:82px !important;height:92px !important}
+html.red .xacts .fan-reading>.panel-auto,html.red .xacts .fan-reading>.panel-error{height:92px !important;min-height:92px !important;padding:12px 12px 8px !important;background-image:url(img/results/cord-flow-128x92.webp?v=32) !important}
+html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{inset:7px !important}
+html.red #resultsWrap .xcard{height:92px !important}
+html.red #resultsWrap .xcard>i{background-image:url(img/results/cord-flow-128x92.webp?v=32) !important}
+html.red #resultsWrap .xcard>b{margin:7px !important;height:78px !important;padding:5px 6px 3px !important}
+html.red #resultsWrap .xcard .rl,html.red #resultsWrap .xcard .ln,html.red #resultsWrap .xcard .nm{display:none !important}
+html.red .xacts>.xglobe canvas{width:68px !important}
+html.red .xacts>.xglobe .gl{left:-30px;right:-30px;top:calc(50% + 36px);font-size:24px}
+html.red .xacts>.xglobe .xcap{left:-34px;right:-34px;top:calc(50% + 62px);font-size:14px !important;line-height:1.3 !important}
+html.red .fan-actions{padding:112px 8px 94px !important}
+
+/* Reading and Timeline strip: text sized to fit inside the small frames and clear of the ribbon */
+html.red .xacts .fan-reading>.panel-auto,html.red .xacts .fan-reading>.panel-error{padding:11px 15px 6px !important}
+html.red .xacts .fan-reading .dph{font:700 10px/1 'Barlow Condensed',sans-serif !important;text-align:left !important;padding:0 0 2px !important;margin:0 0 2px !important;border-bottom:1.5px solid #0b0b10 !important;letter-spacing:.1em;text-transform:uppercase}
+html.red .xacts .fan-reading .report-preview{font-size:21px !important;line-height:1.05 !important;white-space:nowrap !important;margin:1px 0 0 !important;padding:0 !important}
+html.red .xacts .fan-reading .reading-tap-hint{font-size:10px !important;line-height:1.1 !important;margin:1px 0 0 !important;padding:0 !important}
+html.red #resultsWrap .xcard>b{padding:6px 15px 3px !important}
+html.red #resultsWrap .xcard .cap{margin:0 !important;font-size:10px !important;text-align:left !important}
+html.red #resultsWrap .xcard .sc{font-size:26px !important;line-height:1.05 !important}
+html.red .fan-name{margin-top:-14px !important}
+
+/* strip details: text clear of the frame, the Globe words fully visible and clear of the next name */
+html.red .xacts .fan-reading>.panel-auto,html.red .xacts .fan-reading>.panel-error{padding:15px 16px 6px !important}
+html.red #resultsWrap .xcard>b{padding:8px 17px 4px !important;display:flex !important;flex-direction:column;justify-content:center}
+html.red .xacts>.xglobe{z-index:6 !important}
+html.red .fan-actions{padding:112px 8px 94px !important}
+
+/* title: a bright, crisp metallic light-blue with a hard offset edge so it reads as raised and lit, not a thin pale script */
+html.red #resultsWrap .ttl{background:linear-gradient(180deg,#ffffff 0%,#bfeaff 38%,#4fc3f7 72%,#1e9fe0 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;filter:drop-shadow(0 2px 0 #021b1d) drop-shadow(0 0 0 #021b1d);font-size:50px !important}
+
+/* white faces follow the soft outline of the frame */
+html.red .fan-card>.quad-item::before{border-radius:26px !important;inset:8px !important}
+html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{border-radius:20px !important;inset:7px !important}
+html.red #resultsWrap .xcard>b{clip-path:none !important;border-radius:20px !important}
+
