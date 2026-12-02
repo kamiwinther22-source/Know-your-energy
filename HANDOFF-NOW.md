@@ -15,7 +15,7 @@
 - Bold, real contrast, pops off the screen, feels alive, REAL sparkle (not a drawn glint or a cheap glow shortcut).
 - Not flat. Real 3D depth.
 - Colour comes from the two palette cards (blue cosmic dust, metals), fully saturated. Desaturated is always wrong. No grey.
-- Said no to: gold/yellow, orange/copper, a blue page, a dark page, lighter green (construction paper), haze/fade/blur, tiles, arches, lines connecting the passes, glass you can see through.
+- Said no to: a cheap yellow fill passed off as gold, a flat orange fill passed off as copper (REAL lit gold, bronze, copper and the other warm metals are NOT ruled out), a blue page, a dark page, lighter green (construction paper), haze/fade/blur, tiles, arches, lines connecting the passes, glass you can see through.
 - "No shadows" means never over words or important things. Shadow that makes something 3D is wanted.
 
 ## Below the charts (decided)
