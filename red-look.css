@@ -624,8 +624,8 @@ html.red body #resultsWrap .xlinks .rb-wrap{width:230px;max-width:100%;margin:0 
 html.red body #resultsWrap .xlinks .rb-wrap a{width:100%;flex:none;display:flex}
 
 /* ---- results page cards: path-traced thick champagne frame with a pearl-ivory face (tools/render/card_frame.py). The face is part of the picture. ---- */
-html.red body .fan-card>.quad-item{background-image:url(img/results/card-188x300.webp?v=2) !important}
-html.red body .fan-reading>.panel-auto,html.red body .fan-reading>.panel-error,html.red body #resultsWrap .xcard>i{background-image:url(img/results/card-107x204.webp?v=2) !important}
+html.red body .fan-card>.quad-item{background-image:url(img/results/card-188x300.webp?v=3) !important}
+html.red body .fan-reading>.panel-auto,html.red body .fan-reading>.panel-error,html.red body #resultsWrap .xcard>i{background-image:url(img/results/card-107x204.webp?v=3) !important}
 html.red body .fan-card>.quad-item::before,html.red body .fan-reading>.panel-auto::before,html.red body .fan-reading>.panel-error::before{display:none !important}
 html.red body #resultsWrap .xcard>b{background:transparent !important}
 html.red body #resultsWrap .xcard>i{z-index:1 !important}

@@ -29,7 +29,8 @@ CM = 7.52 / Wpx                    # card is 7.52 cm wide
 rise = RISE * Wpx * CM
 prof = np.sin(np.pi * np.clip(U, 0, 1) ** 0.85) ** 0.75
 fz = rise * FACE_Z
-Z = np.where(band, fz + (rise - fz) * prof, np.where(face, fz, 0.0))
+tt = np.clip((d - BW) / (0.30 * Wpx), 0, 1); dome = E('DOME', 0.30) * rise * (tt * tt * (3 - 2 * tt))
+Z = np.where(band, fz + (rise - fz) * prof, np.where(face, fz + dome, 0.0))
 Z = ndi.gaussian_filter(Z, 2.0)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -72,8 +73,16 @@ def principled(**kw):
     for k, v in kw.items(): b.inputs[k.replace('_', ' ')].default_value = v
     return b
 METAL = principled(Base_Color=(E('MR_', 0.97), E('MG_', 0.80), E('MB_', 0.50), 1), Metallic=1.0, Roughness=E('MR', 0.09))
-PEARL = principled(Base_Color=(E('PR_', 0.93), E('PG_', 0.86), E('PB_', 0.72), 1), Metallic=0.0, Roughness=0.20, Subsurface_Weight=0.25, Subsurface_Scale=0.004,
-                   Coat_Weight=0.5, Coat_Roughness=0.08, Sheen_Weight=0.15)
+PEARL = principled(Base_Color=(0.9, 0.9, 0.9, 1), Metallic=0.0, Roughness=0.17, Subsurface_Weight=0.3, Subsurface_Scale=0.004,
+                   Subsurface_Radius=(1.0, 0.55, 0.45), Coat_Weight=0.5, Coat_Roughness=0.07, Coat_IOR=1.6, Sheen_Weight=0.2, Sheen_Roughness=0.4)
+lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
+inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+nt.links.new(lw.outputs['Facing'], inv.inputs[1])
+pr = nt.nodes.new('ShaderNodeValToRGB'); pe = pr.color_ramp.elements; B = E('BODY', 0.92)
+pe[0].position = 0.0; pe[0].color = (0.88 * B, 0.89 * B, 0.91 * B, 1)      # cool edge
+pe[1].position = 1.0; pe[1].color = (1.02 * B, 1.02 * B, 1.03 * B, 1)      # lit centre
+e2 = pr.color_ramp.elements.new(0.34); e2.color = (1.0 * B, 0.98 * B, 0.985 * B, 1)  # faint rose overtone
+nt.links.new(inv.outputs['Value'], pr.inputs['Fac']); nt.links.new(pr.outputs['Color'], PEARL.inputs['Base Color'])
 ca = nt.nodes.new('ShaderNodeVertexColor'); ca.layer_name = 'reg'
 sep = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(ca.outputs['Color'], sep.inputs['Color'])
 mix = nt.nodes.new('ShaderNodeMixShader')
@@ -89,8 +98,8 @@ tc = wn.nodes.new('ShaderNodeTexCoord'); sp = wn.nodes.new('ShaderNodeSeparateXY
 mp = wn.nodes.new('ShaderNodeMapRange'); mp.inputs['From Min'].default_value = 0.0; mp.inputs['From Max'].default_value = 1.0
 wn.links.new(sp.outputs['Z'], mp.inputs['Value'])
 cr = wn.nodes.new('ShaderNodeValToRGB'); wn.links.new(mp.outputs['Result'], cr.inputs['Fac'])
-el = cr.color_ramp.elements; el[0].position = 0.0; el[0].color = (E('S0', 0.24),) * 1 + (E('S0', 0.24) * 0.78, E('S0', 0.24) * 0.55, 1); el[1].position = 1.0; el[1].color = (E('SKY', 1.7), E('SKY', 1.7), E('SKY', 1.7) * 0.97, 1)
-for pos, col in [(0.46, (E('S1', 0.34), E('S1', 0.34) * 0.78, E('S1', 0.34) * 0.55, 1)), (0.58, (0.34, 0.33, 0.31, 1)), (0.8, (0.9, 0.88, 0.84, 1))]:
+el = cr.color_ramp.elements; el[0].position = 0.0; el[0].color = (E('S0', 0.24), E('S0', 0.24) * E('SG', 0.78), E('S0', 0.24) * E('SB', 0.55), 1); el[1].position = 1.0; el[1].color = (E('SKY', 1.7), E('SKY', 1.7), E('SKY', 1.7) * 0.97, 1)
+for pos, col in [(0.46, (E('S1', 0.34), E('S1', 0.34) * E('SG', 0.78), E('S1', 0.34) * E('SB', 0.55), 1)), (0.58, (0.34, 0.33, 0.31, 1)), (0.8, (0.9, 0.88, 0.84, 1))]:
     e = cr.color_ramp.elements.new(pos); e.color = col
 wn.links.new(cr.outputs['Color'], bgn.inputs['Color'])
 def area(name, loc, w_, h_, power, tgt=(0, 0, 0)):
