@@ -53,3 +53,5 @@ All of this was built and deleted in one thread. Each was a showy technique pick
 - Asking the owner to approve a plan again instead of showing one result.
 What the owner actually asked for, in their words: luxury, high-end, not bland, depth or layers (not flat), work around the content, flow naturally, shiny, real sparkle (not cartoon), blue sparingly on the two headings, the first page's combination of different colours (not monotone, not busy), contents appearing suspended off the page.
 Fact only: Blender 5.3 (Cycles) installs with `pip install bpy` in a venv and renders fast here, if a real path-traced render is wanted.
+- Diagonal bands, stripes or any repeating shape in the background: the owner never asked for these and never will. They were an invention of the assistant's. Background metal shine comes from smooth, measured light and dark contrast only, with no drawn shapes.
+- Two-tone frames (two different metals twisting): rejected. One metal only.
