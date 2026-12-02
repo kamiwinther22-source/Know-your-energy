@@ -1,12 +1,22 @@
-# Two smooth metal ribbons winding around each other all the way round a card (the approved sketch, drawn at high resolution with soft shading).
-# usage: python ribbon_flat.py out.png W H BAND [NT] [LIGHT_HEX] [DARK_HEX]      (W,H css px; output is 4x)
+# Two smooth ribbons of ONE metal winding around each other all the way round a card (the approved shape). Shaded lengthwise with a tone ramp
+# SAMPLED FROM A GEM ON THE METALS PALETTE CARD (dark -> body -> crisp step -> highlight): the gem's own light/dark contrast, nothing added by hand.
+# usage: python ribbon_flat.py out.png W H BAND NT gem.png        (gem.png = a crop of one gem on the palette card)
 import math, sys
-from PIL import Image, ImageDraw, ImageFilter
-OUT = sys.argv[1]; CW = float(sys.argv[2]); CH = float(sys.argv[3]); BAND = float(sys.argv[4])
-NT = int(sys.argv[5]) if len(sys.argv) > 5 else 5
-hx = lambda h: tuple(int(h.lstrip('#')[i:i+2], 16) for i in (0, 2, 4))
-LIGHT = hx(sys.argv[6]) if len(sys.argv) > 6 else (226, 150, 104)
-DARK = hx(sys.argv[7]) if len(sys.argv) > 7 else (140, 66, 30)
+import numpy as np
+from PIL import Image, ImageDraw
+OUT = sys.argv[1]; CW = float(sys.argv[2]); CH = float(sys.argv[3]); BAND = float(sys.argv[4]); NT = int(sys.argv[5]); GEM = sys.argv[6]
+def tones(path):
+    a = np.asarray(Image.open(path).convert('RGB')).astype(float) / 255; L = .2126 * a[..., 0] + .7152 * a[..., 1] + .0722 * a[..., 2]; m = L < .82
+    px, Lp = a[m], L[m]; out = []
+    for p in (3, 15, 35, 60, 85, 98):
+        lo, hi = np.percentile(Lp, [max(p - 3, 0), min(p + 3, 100)]); out.append(px[(Lp >= lo) & (Lp <= hi)].mean(0) * 255)
+    return out
+def ramp(T, t):
+    stops = [(0, T[0]), (.22, T[1]), (.52, T[2]), (.62, T[3]), (.68, T[4]), (.9, T[5]), (1, T[5])]
+    for (a, ca), (b, cb) in zip(stops, stops[1:]):
+        if a <= t <= b: u = (t - a) / (b - a); return tuple(int(v) for v in ca + (cb - ca) * u)
+    return tuple(int(v) for v in T[5])
+T = tones(GEM)
 RAD = 34 * min(CW / 188, 1.0) + 4
 a, b, r = CW / 2, CH / 2, RAD; P = []
 def arc(cx, cy, a0, a1, n):
@@ -29,14 +39,12 @@ def at(s, ins):
     x = p[0] + (q[0] - p[0]) * t; y = p[1] + (q[1] - p[1]) * t; tx, ty = q[0] - p[0], q[1] - p[1]; L = math.hypot(tx, ty) or 1
     return x + ty / L * ins, y - tx / L * ins
 K = 12; HALF = BAND * .24; D0 = BAND * .5
-im = Image.new('RGBA', (int(CW * K), int(CH * K)), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-segs = []
-for sign, col in ((1, LIGHT), (-1, DARK)):
+im = Image.new('RGBA', (int(CW * K), int(CH * K)), (0, 0, 0, 0)); dr = ImageDraw.Draw(im); segs = []
+for sign in (1, -1):
     for i in range(7000):
-        s_ = Lt * i / 7000; u = 2 * math.pi * s_ / pitch; x, y = at(s_, D0 + sign * HALF * math.sin(u)); segs.append((sign * math.cos(u), x, y, col))
+        s_ = Lt * i / 7000; u = 2 * math.pi * s_ / pitch; x, y = at(s_, D0 + sign * HALF * math.sin(u)); segs.append((sign * math.cos(u), x, y))
 segs.sort(key=lambda t: t[0])
-for z, x, y, col in segs:
-    px, py = (x + CW / 2) * K, (CH / 2 - y) * K; rr = HALF * K; sh = .72 + .28 * z
-    dr.ellipse((px - rr, py - rr, px + rr, py + rr), fill=tuple(min(255, int(c * sh)) for c in col) + (255,))
-im = im.resize((int(CW * 4), int(CH * 4)), Image.LANCZOS)
-im.save(OUT)
+for z, x, y in segs:
+    px, py = (x + CW / 2) * K, (CH / 2 - y) * K; rr = HALF * K
+    dr.ellipse((px - rr, py - rr, px + rr, py + rr), fill=ramp(T, (z + 1) / 2) + (255,))
+im.resize((int(CW * 4), int(CH * 4)), Image.LANCZOS).save(OUT)
