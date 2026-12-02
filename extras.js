@@ -560,10 +560,10 @@
       tl.innerHTML = frameCard("xtl", '<div class="cap">TIMELINE</div><div class="sc">' + nowLab + '</div><div class="rl"></div><div class="ln">NUMEROLOGY</div><div class="rl"></div><div class="ln">ASTROLOGY</div><div class="rl"></div><div class="ln">HUMAN DESIGN</div><div class="nm">' + esc(names) + "</div>");
       tl.firstChild.onclick = function () { openTimeline(people); };
       var printRow = document.createElement("div"); printRow.className = "xlinks xprint";
-      printRow.innerHTML = '<a href="#" id="xSave">Print reading</a>';
+      printRow.innerHTML = '<span class="rb-wrap"><a href="#" id="xSave">Print reading</a></span>';
       printRow.querySelector("#xSave").onclick = function (e) { e.preventDefault(); savePrintReading(); };
       var links = document.createElement("div"); links.className = "xlinks xnew";
-      links.innerHTML = '<a href="#" id="xRun">New reading</a>';
+      links.innerHTML = '<span class="rb-wrap"><a href="#" id="xRun">New reading</a></span>';
       links.querySelector("#xRun").onclick = function (e) { e.preventDefault(); resetToForm(); };
       if (acts) {
         [].forEach.call(acts.querySelectorAll(".side-btn"), function (x) { x.remove(); });

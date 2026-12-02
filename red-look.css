@@ -617,3 +617,8 @@ html.red body .glow-ring,html.red body .glow-ring-sm{filter:drop-shadow(0 2px 1p
 html.red body .gen-btn,html.red body .rel-chip{filter:brightness(1.1) !important}
 html.red body .fan-actions>.side-btn{filter:brightness(1.1) drop-shadow(0 2px 1px rgba(0,0,0,.5)) drop-shadow(0 0 2px rgba(255,255,255,.85)) drop-shadow(0 0 8px rgba(255,255,255,.4)) !important}
 html.red body #resultsWrap .xpass .pw{gap:20px !important;margin-bottom:0 !important}
+
+/* Print / New reading keys: built exactly like the Unlock key (wrapper with wall + light, the link is the face) */
+html.red body #resultsWrap .xlinks{filter:none !important}
+html.red body #resultsWrap .xlinks .rb-wrap{width:230px;max-width:100%;margin:0 auto 18px}
+html.red body #resultsWrap .xlinks .rb-wrap a{width:100%;flex:none;display:flex}
