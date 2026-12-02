@@ -1,4 +1,0 @@
-html.red{background:#2f9fc2 !important}
-html.red body{background:radial-gradient(ellipse 125% 620px at 50% 360px,#e9fbfd 0%,#a9e4f0 30%,#5dbbd6 62%,#2f9fc2 100%) top/100% 1000px no-repeat,linear-gradient(#2f9fc2 0,#2f9fc2 1000px,#1f86b0 100%) !important;background-attachment:scroll !important}
-html.red .content,html.red #resultsWrap,html.red #mainGrid{background:transparent !important}
-html.red #resultsWrap .fan-name,html.red #resultsWrap .ttl{color:#06284a !important;-webkit-text-fill-color:#06284a !important;-webkit-text-stroke:0 !important;text-shadow:0 1px 0 rgba(255,255,255,.6) !important}

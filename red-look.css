@@ -553,3 +553,39 @@ html.red .xacts .fan-reading .reading-tap-hint{white-space:normal !important;tex
 html.red .fan-card .quad-item .birthdate-row{display:flex !important;flex-direction:column !important;gap:3px !important}
 html.red .fan-card .quad-item .birthdate-row>*{width:100% !important;min-width:0 !important}
 html.red .fan-card .quad-item .birthdate-row .dprl,html.red .fan-card .quad-item .birthdate-row .dprv{font-size:14px !important;white-space:normal !important}
+
+/* one clean, open font for every word on the cards and the strip (Jost, the same face as the first page) */
+html.red .fan-card .quad-item .quad-title,html.red .fan-card .quad-item .dpr,html.red .fan-card .quad-item .dprl,html.red .fan-card .quad-item .dpsec,html.red .fan-card .quad-item .dpdef,html.red .fan-card .quad-item .dprv,html.red .fan-card .quad-item .glyph,html.red .fan-card .quad-item .dprow,html.red .xacts .fan-reading .dph,html.red .xacts .fan-reading .reading-tap-hint,html.red #resultsWrap .xcard .cap,html.red #resultsWrap .xcard .ln{font-family:'Jost',sans-serif !important;font-weight:600 !important;letter-spacing:.02em !important}
+html.red .fan-card .quad-item .quad-title,html.red .fan-card .quad-item .dprl,html.red .fan-card .quad-item .dpsec,html.red #resultsWrap .xcard .cap,html.red #resultsWrap .xcard .ln,html.red .xacts .fan-reading .dph{letter-spacing:.06em !important}
+html.red .fan-card .quad-item .quad-title{font-size:15px !important;font-weight:700 !important}
+html.red .fan-card .quad-item .dpr{font-size:17px !important;font-weight:700 !important}
+/* normal capitalisation: clearer than all-caps and narrow enough that no word is cut off */
+html.red .fan-card .quad-item .quad-title,html.red .fan-card .quad-item .dpr,html.red .fan-card .quad-item .dprl,html.red .fan-card .quad-item .dpsec,html.red .fan-card .quad-item .dpdef,html.red .fan-card .quad-item .dprv,html.red .xacts .fan-reading .dph,html.red .xacts .fan-reading .reading-tap-hint,html.red #resultsWrap .xcard .cap,html.red #resultsWrap .xcard .ln{text-transform:none !important;letter-spacing:0 !important}
+html.red .fan-card .quad-item .quad-title{font-size:15px !important}
+html.red .fan-card .quad-item .dpr{font-size:17px !important}
+html.red .fan-card .quad-item .dprl,html.red .fan-card .quad-item .dpsec{font-size:15px !important}
+html.red .xacts .fan-reading .dph,html.red #resultsWrap .xcard .cap{font-size:16px !important}
+html.red #resultsWrap .xcard .ln,html.red .xacts .fan-reading .reading-tap-hint{font-size:15px !important}
+
+/* compact facts: label and value on ONE line, tight spacing, so almost the whole chart can be read at a glance */
+html.red .fan-card .quad-item .dprow{padding:3px 0 !important;margin:0 !important;border:0 !important}
+html.red .fan-card .quad-item .dpr{display:flex !important;flex-direction:row !important;align-items:baseline !important;justify-content:space-between !important;gap:6px !important;padding:0 !important;margin:0 !important;border:0 !important;border-bottom:1px solid rgba(0,0,0,.35) !important}
+html.red .fan-card .quad-item .dprl{white-space:nowrap !important;font-size:14px !important}
+html.red .fan-card .quad-item .dprv{margin:0 !important;text-align:right !important;font-size:16px !important;white-space:nowrap !important}
+html.red .fan-card .quad-item .dpsec{padding:5px 0 1px !important;margin:0 !important;font-size:13px !important}
+html.red .fan-card .quad-item .quad-title{margin-bottom:4px !important}
+/* Timeline words in normal capitalisation so none is cut off */
+html.red #resultsWrap .xcard .ln,html.red #resultsWrap .xcard .cap{text-transform:lowercase !important}
+html.red #resultsWrap .xcard .ln::first-letter,html.red #resultsWrap .xcard .cap::first-letter{text-transform:uppercase !important}
+/* long values wrap to their own line instead of being cut off at the card edge */
+html.red .fan-card .quad-item .dpr{flex-wrap:wrap !important}
+html.red .fan-card .quad-item .dprv{white-space:normal !important;margin-left:auto !important;min-width:0 !important;overflow-wrap:anywhere}
+html.red #resultsWrap .xcard .ln{font-size:13.5px !important}
+html.red .fan-card .quad-item .dprl{white-space:normal !important}
+html.red .fan-hand{position:relative !important;left:10px !important}
+html.red .fan-card .quad-item .stage-pair .dprl,html.red .fan-card .quad-item .stage-pair .dpsec{font-size:12.5px !important;white-space:normal !important}
+html.red .fan-card .quad-item .stage-pair .dprv{font-size:15px !important}
+html.red #resultsWrap .xcard .ln{white-space:normal !important;line-height:1.1 !important}
+/* value right after its label, so both stay in the visible left part of a card that is partly covered */
+html.red .fan-card .quad-item .dpr{justify-content:flex-start !important;gap:8px !important}
+html.red .fan-card .quad-item .dprv{margin-left:0 !important;text-align:left !important}
