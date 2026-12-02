@@ -502,11 +502,12 @@ html.red .fan-card{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0
 html.red #resultsWrap .xcard,html.red .fan-reading{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0 4px 4px rgba(0,8,8,.6)) !important}
 
 /* ---- the fan: bigger cards, smaller card text so more shows, and all three cards share ONE pivot: their corners sit on top of each other, and the spread comes only from the rotation ---- */
-html.red .fan-hand{width:358px !important;height:344px !important;margin:0 auto !important}
-html.red .fan-card{width:188px !important;height:300px !important;left:85px !important;top:14px !important;transform-origin:50% 135% !important}
-html.red .fan-card:nth-child(1){transform:rotate(-15deg) !important;z-index:1}
-html.red .fan-card:nth-child(2){transform:rotate(0deg) !important;z-index:2}
-html.red .fan-card:nth-child(3){transform:rotate(15deg) !important;z-index:3}
+html.red .fan-hand{width:358px !important;height:296px !important;margin:0 auto !important}
+/* three cards share ONE corner (bottom-left) and fan out from it, upward; Human Design (1st) stays at the back */
+html.red .fan-card{width:188px !important;height:300px !important;left:189px !important;top:-31px !important;transform-origin:0 100% !important}
+html.red .fan-card:nth-child(1){transform:rotate(-45deg) scale(.85) !important;z-index:1}
+html.red .fan-card:nth-child(2){transform:rotate(-22deg) scale(.85) !important;z-index:2}
+html.red .fan-card:nth-child(3){transform:rotate(0deg) scale(.85) !important;z-index:3}
 html.red .fan-card>.quad-item>*{zoom:.86}
 
 /* ---- results page: each card type carries its own bright metal (one metal per frame) ---- */
