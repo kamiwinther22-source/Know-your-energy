@@ -485,12 +485,12 @@ html.red #resultsWrap .xcap{font-family:'Cormorant Garamond',Georgia,serif !impo
 html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:17px !important}
 
 /* ---- results page: twisted gold cord frames (two touching strands winding all the way round, path-traced in the first page's studio); very rounded corners ---- */
-html.red .fan-card>.quad-item{background:url(img/results/cord-188x300.webp?v=1) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
-html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-107x204.webp?v=1) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-card>.quad-item{background:url(img/results/cord-188x300.webp?v=3) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-107x204.webp?v=3) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
 html.red .fan-card>.quad-item::before{display:block !important;content:"" !important;position:absolute !important;inset:26px !important;background:#fff !important;border-radius:14px !important;clip-path:none !important;box-shadow:none !important;z-index:0 !important}
 html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{display:block !important;content:"" !important;position:absolute !important;inset:20px !important;background:#fff !important;border-radius:12px !important;clip-path:none !important;box-shadow:none !important;z-index:0 !important}
 html.red .fan-card>.quad-item{padding:34px 32px 24px !important}
-html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-107x204.webp?v=1) 0 0/100% 100% no-repeat !important;clip-path:none !important}
+html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-107x204.webp?v=3) 0 0/100% 100% no-repeat !important;clip-path:none !important}
 html.red #resultsWrap .xcard>b{margin:20px !important;height:160px !important;border-radius:12px !important;clip-path:none !important;padding:4px 2px 2px !important}
 html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h{background:linear-gradient(180deg,#a8ecff 0%,#38c0f5 40%,#0f7fd6 64%,#38c0f5 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
 /* bold: a large headline, and cards that float (a long soft shadow plus a tight contact shadow, one light direction) */
