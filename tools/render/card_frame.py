@@ -1,0 +1,108 @@
+# Path-traced results-page card: a thick rounded champagne metal frame around a pearl-enamel face, lit by studio strip lights.
+# usage: python card_frame.py -- <shape.webp> <out.png> <width_px> <samples>
+# The OUTLINE is taken from the existing champagne frame image (its outer edge); the band is made thicker, inward.
+import bpy, bmesh, math, sys, os, numpy as np, addon_utils
+from PIL import Image
+from scipy import ndimage as ndi
+
+SRC, OUT, WIDTH, SAMPLES = sys.argv[sys.argv.index('--') + 1:][:4]
+WIDTH, SAMPLES = int(WIDTH), int(SAMPLES)
+E = lambda k, d: float(os.environ.get(k, d))
+BAND = E('BAND', 0.112)      # band width as a share of card width (0.112 = 21px on a 188px card)
+RISE = E('RISE', 0.034)      # frame height as a share of card width
+FACE_Z = E('FACEZ', 0.04)    # face height as a share of RISE
+LK = E('LK', 1.0)
+
+im = Image.open(SRC).convert('RGBA'); A = np.array(im)[..., 3] > 128
+Hpx, Wpx = A.shape
+F0 = ndi.binary_fill_holes(A)
+sd = ndi.distance_transform_edt(F0) - ndi.distance_transform_edt(~F0)   # signed distance, + inside
+sd = ndi.gaussian_filter(sd, E('SM', 13.0))                                       # removes the 1px edge steps that made the metal ripple
+F = sd > 0
+d = np.where(F, sd, 0.0)
+BW = BAND * Wpx
+U = np.clip(d / BW, 0, 1)
+band = F & (d < BW)
+face = F & (d >= BW)
+S = 10.0 / Wpx * 0.01 * 100 / 10   # not used; cm per source pixel below
+CM = 7.52 / Wpx                    # card is 7.52 cm wide
+rise = RISE * Wpx * CM
+prof = np.sin(np.pi * np.clip(U, 0, 1) ** 0.85) ** 0.75
+fz = rise * FACE_Z
+Z = np.where(band, fz + (rise - fz) * prof, np.where(face, fz, 0.0))
+Z = ndi.gaussian_filter(Z, 2.0)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+addon_utils.enable('cycles', default_set=False, persistent=False)
+sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles
+cy.device = 'CPU'; cy.samples = SAMPLES; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.003
+cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+cy.max_bounces = 24; cy.glossy_bounces = 14; cy.caustics_reflective = False; cy.filter_width = 1.2
+sc.render.film_transparent = True
+sc.render.resolution_x = WIDTH; sc.render.resolution_y = int(WIDTH * Hpx / Wpx); sc.render.resolution_percentage = 100
+sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
+try:
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = E('EXPO', 0.0)
+except Exception as e: print('vt', e)
+
+# ---- mesh: height field, kept where inside the card
+STR = max(1, int(round(Wpx / (WIDTH * 1.0))))
+ys, xs = np.mgrid[0:Hpx:STR, 0:Wpx:STR]
+Zs = Z[::STR, ::STR]; Fs = ndi.binary_dilation(F, iterations=STR)[::STR, ::STR]
+gh, gw = Zs.shape
+vid = -np.ones((gh, gw), int); idx = np.argwhere(Fs); vid[Fs] = np.arange(len(idx))
+verts = [((xs[i, j] - Wpx / 2) * CM, (Hpx / 2 - ys[i, j]) * CM, Zs[i, j]) for i, j in idx]
+faces = []
+for i in range(gh - 1):
+    for j in range(gw - 1):
+        a, b, c, e = vid[i, j], vid[i, j + 1], vid[i + 1, j + 1], vid[i + 1, j]
+        if min(a, b, c, e) >= 0: faces.append((int(a), int(b), int(c), int(e)))
+me = bpy.data.meshes.new('card'); me.from_pydata(verts, [], faces); me.update()
+ob = bpy.data.objects.new('card', me); sc.collection.objects.link(ob)
+for p in me.polygons: p.use_smooth = True
+# material per region: metal on the band, pearl on the face (by vertex height + mask via vertex colour)
+va = me.color_attributes.new('reg', 'FLOAT_COLOR', 'POINT')
+for k, (i, j) in enumerate(idx): va.data[k].color = (float(np.clip((d[min(ys[i, j], Hpx - 1), min(xs[i, j], Wpx - 1)] - BW) / 6.0 + 0.5, 0, 1)), 0, 0, 1)
+
+m = bpy.data.materials.new('card'); m.use_nodes = True; nt = m.node_tree
+for n in list(nt.nodes): nt.nodes.remove(n)
+out = nt.nodes.new('ShaderNodeOutputMaterial')
+def principled(**kw):
+    b = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    for k, v in kw.items(): b.inputs[k.replace('_', ' ')].default_value = v
+    return b
+METAL = principled(Base_Color=(E('MR_', 0.97), E('MG_', 0.80), E('MB_', 0.50), 1), Metallic=1.0, Roughness=E('MR', 0.09))
+PEARL = principled(Base_Color=(E('PR_', 0.93), E('PG_', 0.86), E('PB_', 0.72), 1), Metallic=0.0, Roughness=0.20, Subsurface_Weight=0.25, Subsurface_Scale=0.004,
+                   Coat_Weight=0.5, Coat_Roughness=0.08, Sheen_Weight=0.15)
+ca = nt.nodes.new('ShaderNodeVertexColor'); ca.layer_name = 'reg'
+sep = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(ca.outputs['Color'], sep.inputs['Color'])
+mix = nt.nodes.new('ShaderNodeMixShader')
+nt.links.new(sep.outputs['Red'], mix.inputs['Fac']); nt.links.new(METAL.outputs['BSDF'], mix.inputs[1]); nt.links.new(PEARL.outputs['BSDF'], mix.inputs[2])
+nt.links.new(mix.outputs['Shader'], out.inputs['Surface']); ob.data.materials.append(m)
+
+# ---- camera (orthographic, straight on) and studio lights
+cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = 7.52 * Hpx / Wpx
+co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); co.location = (0, 0, 40); sc.camera = co
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+wn = w.node_tree; bgn = wn.nodes['Background']; bgn.inputs['Strength'].default_value = E('WORLD', 1.0)
+tc = wn.nodes.new('ShaderNodeTexCoord'); sp = wn.nodes.new('ShaderNodeSeparateXYZ'); wn.links.new(tc.outputs['Generated'], sp.inputs['Vector'])
+mp = wn.nodes.new('ShaderNodeMapRange'); mp.inputs['From Min'].default_value = 0.0; mp.inputs['From Max'].default_value = 1.0
+wn.links.new(sp.outputs['Z'], mp.inputs['Value'])
+cr = wn.nodes.new('ShaderNodeValToRGB'); wn.links.new(mp.outputs['Result'], cr.inputs['Fac'])
+el = cr.color_ramp.elements; el[0].position = 0.0; el[0].color = (E('S0', 0.24),) * 1 + (E('S0', 0.24) * 0.78, E('S0', 0.24) * 0.55, 1); el[1].position = 1.0; el[1].color = (E('SKY', 1.7), E('SKY', 1.7), E('SKY', 1.7) * 0.97, 1)
+for pos, col in [(0.46, (E('S1', 0.34), E('S1', 0.34) * 0.78, E('S1', 0.34) * 0.55, 1)), (0.58, (0.34, 0.33, 0.31, 1)), (0.8, (0.9, 0.88, 0.84, 1))]:
+    e = cr.color_ramp.elements.new(pos); e.color = col
+wn.links.new(cr.outputs['Color'], bgn.inputs['Color'])
+def area(name, loc, w_, h_, power, tgt=(0, 0, 0)):
+    ld = bpy.data.lights.new(name, 'AREA'); ld.shape = 'RECTANGLE'; ld.size = w_; ld.size_y = h_; ld.energy = power
+    o = bpy.data.objects.new(name, ld); sc.collection.objects.link(o); o.location = loc
+    from mathutils import Vector
+    o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+Hc = 7.52 * Hpx / Wpx
+area('key_top',  (-7, 11, 26), 16, 10, E('KEY', 3200) * LK)
+area('strip_L',  (-17, 2, 9),   4, 22, E('SL', 2600) * LK)
+area('strip_R',  (18, -4, 8),   4, 22, E('SR', 1900) * LK)
+area('rim',      (9, -15, 14),  8, 5,  E('RIM', 1800) * LK)
+area('front',    (0, 0, 40),    22, 30, E('FR', 700) * LK)
+sc.render.filepath = OUT; bpy.ops.render.render(write_still=True)
+print('done', OUT)
