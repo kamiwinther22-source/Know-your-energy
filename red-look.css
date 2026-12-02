@@ -502,12 +502,12 @@ html.red .fan-card{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0
 html.red #resultsWrap .xcard,html.red .fan-reading{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0 4px 4px rgba(0,8,8,.6)) !important}
 
 /* ---- the fan: bigger cards, smaller card text so more shows, and all three cards share ONE pivot: their corners sit on top of each other, and the spread comes only from the rotation ---- */
-html.red .fan-hand{width:358px !important;height:356px !important;margin:0 auto !important}
-/* the BOTTOM-LEFT corner of every card sits on the same point. Middle card vertical, Human Design (1st, at the back) leans left 42 degrees, Astrology leans right 42 degrees */
-html.red .fan-card{width:188px !important;height:300px !important;left:130px !important;top:-42px !important;transform-origin:0 100% !important}
-html.red .fan-card:nth-child(1){transform:rotate(-42deg) scale(.7) !important;z-index:1}
+html.red .fan-hand{width:358px !important;height:276px !important;margin:0 auto !important}
+/* a stack of three: the middle card stays straight; the back card (Human Design) is pulled left and down, the front card (Astrology) right and down, by the same angle, so both sides sit at the same height */
+html.red .fan-card{width:188px !important;height:300px !important;left:85px !important;top:-76px !important;transform-origin:50% 100% !important}
+html.red .fan-card:nth-child(1){transform:rotate(-40deg) scale(.7) !important;z-index:1}
 html.red .fan-card:nth-child(2){transform:rotate(0deg) scale(.7) !important;z-index:2}
-html.red .fan-card:nth-child(3){transform:rotate(42deg) scale(.7) !important;z-index:3}
+html.red .fan-card:nth-child(3){transform:rotate(40deg) scale(.7) !important;z-index:3}
 html.red .fan-card>.quad-item>*{zoom:.86}
 
 /* ---- results page: each card type carries its own bright metal (one metal per frame) ---- */
