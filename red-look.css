@@ -589,3 +589,10 @@ html.red #resultsWrap .xcard .ln{white-space:normal !important;line-height:1.1 !
 /* value right after its label, so both stay in the visible left part of a card that is partly covered */
 html.red .fan-card .quad-item .dpr{justify-content:flex-start !important;gap:8px !important}
 html.red .fan-card .quad-item .dprv{margin-left:0 !important;text-align:left !important}
+
+/* ---- first screen, PHONE: the white text spans the screen, one sentence per line, sized by the screen width (longest line = 22.4em) and never shrunk by the fit script. Only the planets, FREE! and the button scale. ---- */
+@media (max-width:600px){
+html.red #hookStep>.r-b22:not(.a):not(.b):not(.c){width:calc(100vw - 24px) !important;max-width:none !important;margin-left:calc((100% - 100vw)/2 + 12px) !important;margin-right:0 !important}
+html.red #hookStep .r-b22 li{font-size:calc((100vw - 24px)/22.4) !important;line-height:1.4 !important}
+html.red #hookStep .r-b22 li .ln{white-space:nowrap !important}
+}

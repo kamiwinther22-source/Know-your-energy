@@ -867,7 +867,7 @@ html,body{overflow-x:clip !important;}
 .row-birth .row-time>div:first-child label{white-space:nowrap;}
 
 </style>
-<link rel="stylesheet" href="red-look.css?v=20261214">
+<link rel="stylesheet" href="red-look.css?v=20261215">
 <link rel="stylesheet" href="obsidian-look.css?v=8">
 <style id="btn3d">
 /* Buttons: same shapes; speckle-free copies of the button images (img/k3), real depth, words engraved into the face. */
@@ -1095,15 +1095,15 @@ html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="blo
   function fit(){
     var hs=document.getElementById('hookStep');
     if(!hs||!window.CSS||!CSS.supports||!CSS.supports('zoom','0.5'))return;
-    var kids=[].slice.call(hs.children).filter(function(k){return !k.classList.contains('deco')}),last=hs.querySelector('.r-b22-2'),ill=hs.querySelector('.hero-illustration');
+    var kids=[].slice.call(hs.children).filter(function(k){return !k.classList.contains('deco')&&(k.classList.contains('hero-illustration')||k.classList.contains('r-free')||k.classList.contains('hero-email-wrap'))}),last=hs.querySelector('.r-b22-2'),ill=hs.querySelector('.hero-illustration');
     function setZ(z){kids.forEach(function(k){k.style.zoom=z<1?z:''});if(ill)ill.style.marginLeft=z<1?'auto':''}
     setZ(1);
     if(!mq.matches||!last||hs.offsetParent===null)return;
     var target=svh()-12,z=1,i,b;
-    for(i=0;i<8;i++){
+    for(i=0;i<14;i++){
       setZ(z);b=last.getBoundingClientRect().bottom+window.pageYOffset;
       if(b<=target&&(i===0||b>=target-6))break;
-      z=Math.max(.3,Math.min(1,z*target/b*(b>target?0.998:1)));
+      z=Math.max(.4,Math.min(1,z*target/b*(b>target?0.998:1)));
       if(z>=1&&b<=target)break;
     }
     setZ(z);
