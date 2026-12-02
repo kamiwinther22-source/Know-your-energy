@@ -52,6 +52,31 @@ float F(vec2 p){vec2 q=p/300.;vec2 w=q+.75*vec2(sin(q.y*1.7+1.),cos(q.x*1.3+.4))
   float a=sin(w.x*2.1+w.y*1.4)+.55*sin(w.y*3.3-w.x*1.1+2.)+.25*sin((w.x+w.y)*5.7);return 70.*a;}
 float H(vec2 p,out vec2 g){float e=1.5;g=vec2(F(p+vec2(e,0.))-F(p-vec2(e,0.)),F(p+vec2(0.,e))-F(p-vec2(0.,e)))/(2.*e);return F(p);}
 `},
+/* F/G: content-derived stepped plinths. The metal is a distance field from the page's own blocks: each block stands on a flat polished plateau and the metal steps down and away in bevelled layers, merging between neighbouring blocks. */
+f:{color:'#1a62ff',rough:.08,env:.9,key:[1.1,.8],macro:.5,fn:`
+float sdR(vec2 p,vec4 r){float rad=14.;vec2 q=abs(p-r.xy)-r.zw+vec2(rad);return length(max(q,0.))+min(max(q.x,q.y),0.)-rad;}
+float smn(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float F(vec2 p){
+  vec2 w=p+vec2(9.*sin(p.y/83.+1.),9.*cos(p.x/97.));
+  float d=1e5;for(int i=0;i<16;i++){if(i>=uN)break;d=smn(d,sdR(w,uR[i]),14.);}
+  if(d<=0.)return 0.;
+  float t=min(d/8.,6.);float s=floor(t),f=fract(t);
+  return -3.*(s+smoothstep(.7,1.,f));
+}
+float H(vec2 p,out vec2 g){float e=1.;g=vec2(F(p+vec2(e,0.))-F(p-vec2(e,0.)),F(p+vec2(0.,e))-F(p-vec2(0.,e)))/(2.*e);return F(p);}
+`},
+g:{color:'#06a674',rough:.08,env:.9,key:[1.1,.8],macro:.5,fn:`
+float sdR(vec2 p,vec4 r){float rad=14.;vec2 q=abs(p-r.xy)-r.zw+vec2(rad);return length(max(q,0.))+min(max(q.x,q.y),0.)-rad;}
+float smn(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float F(vec2 p){
+  vec2 w=p+vec2(9.*sin(p.y/83.+1.),9.*cos(p.x/97.));
+  float d=1e5;for(int i=0;i<16;i++){if(i>=uN)break;d=smn(d,sdR(w,uR[i]),14.);}
+  if(d<=0.)return 0.;
+  float t=min(d/8.,6.);float s=floor(t),f=fract(t);
+  return -3.*(s+smoothstep(.7,1.,f));
+}
+float H(vec2 p,out vec2 g){float e=1.;g=vec2(F(p+vec2(e,0.))-F(p-vec2(e,0.)),F(p+vec2(0.,e))-F(p-vec2(0.,e)))/(2.*e);return F(p);}
+`},
 /* C: stepped, fluted Art-Deco sunburst on polished platinum: terraces stepped down from the top of the page, cut by radial flutes. */
 c:{color:'#8fb8f0',rough:.06,env:1.5,key:[1.4,1.0],fn:`
 float H(vec2 p,out vec2 g){
@@ -84,13 +109,14 @@ export async function renderGround(kind,W,H,PR,maskCanvas,opt){opt=opt||{};
   const mat=new THREE.MeshPhysicalMaterial({color:S.color,metalness:1,roughness:S.rough,clearcoat:0});
   const uni={uCenter:{value:new THREE.Vector2(W*.72,H*.14)},uPR:{value:PR}};
   const mtex=new THREE.CanvasTexture(maskCanvas||Object.assign(document.createElement('canvas'),{width:2,height:2}));mtex.minFilter=mtex.magFilter=THREE.LinearFilter;mtex.generateMipmaps=false;
+  const R=Array.from({length:16},(_,i)=>new THREE.Vector4(...(opt.rects&&opt.rects[i]||[0,0,0,0]))),RN=opt.rects?Math.min(16,opt.rects.length):0;
   const K=maskCanvas?(opt.bevel==null?-9:opt.bevel):0,CALM=opt.calm||[0,-.1];
   mat.onBeforeCompile=sh=>{
-    sh.uniforms.uCenter=uni.uCenter;sh.uniforms.uMask={value:mtex};sh.uniforms.uSize={value:new THREE.Vector2(W,H)};
+    sh.uniforms.uCenter=uni.uCenter;sh.uniforms.uMask={value:mtex};sh.uniforms.uR={value:R};sh.uniforms.uN={value:RN};sh.uniforms.uSize={value:new THREE.Vector2(W,H)};
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=vec2(position.x,-position.y);');
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP;uniform vec2 uCenter;uniform sampler2D uMask;uniform vec2 uSize;\n'+S.fn.replace('float H(vec2 p,out vec2 g){','float H0(vec2 p,out vec2 g){')+`
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP;uniform vec2 uCenter;uniform sampler2D uMask;uniform vec2 uSize;uniform vec4 uR[16];uniform int uN;\n'+S.fn.replace('float H(vec2 p,out vec2 g){','float H0(vec2 p,out vec2 g){')+`
 float MK(vec2 p){return texture2D(uMask,vec2(p.x/uSize.x,1.-p.y/uSize.y)).r;}
-float H(vec2 p,out vec2 g){float h=H0(p,g);g+=vec2(.30*sin(p.y/430.+1.),.26*cos(p.x/210.+p.y/700.));
+float H(vec2 p,out vec2 g){float h=H0(p,g);g+=${S.macro===0?0:1}.*vec2(.30*sin(p.y/430.+1.),.26*cos(p.x/210.+p.y/700.));
   float m=MK(p);float e=3.;vec2 gm=vec2(MK(p+vec2(e,0.))-MK(p-vec2(e,0.)),MK(p+vec2(0.,e))-MK(p-vec2(0.,e)))/(2.*e);
   g=g*(1.-m)+m*vec2(${CALM[0].toFixed(3)},${CALM[1].toFixed(3)})+${K.toFixed(2)}*gm;return h;}
 `)
@@ -107,7 +133,7 @@ float H(vec2 p,out vec2 g){float h=H0(p,g);g+=vec2(.30*sin(p.y/430.+1.),.26*cos(
 }
 
 /* preview: load the real page with ?ground=a|b|c and the ground replaces the page's background */
-const m=location.search.match(/[?&]ground=([abcde])\b/);
+const m=location.search.match(/[?&]ground=([abcdefg])\b/);
 if(m){
   window.__kyeGround=async()=>{await go();};
   const go=async()=>{
@@ -119,7 +145,14 @@ if(m){
         for(const el of document.querySelectorAll('#resultsWrap .ttl,#resultsWrap .fan-name,#resultsWrap .xglobe,#resultsWrap .xpass,#resultsWrap .bottom-btns')){const r=el.getBoundingClientRect();if(r.width<4)continue;const x=r.x+scrollX-8,y=r.y+scrollY-6,w=r.width+16,h=r.height+12,q=16;
           c.beginPath();c.roundRect(x,y,w,h,q);c.fill();}
       }
-      window.__mask=mc?mc.toDataURL():null;const url=await renderGround(m[1],W,H,Math.min(2,Math.max(1,devicePixelRatio)),mc);
+      const rects=[];const add=(x0,y0,x1,y1,pad)=>rects.push([(x0+x1)/2,(y0+y1)/2,(x1-x0)/2+pad,(y1-y0)/2+pad]);
+      if(res){const B=e=>{const r=e.getBoundingClientRect();return [r.left+scrollX,r.top+scrollY,r.right+scrollX,r.bottom+scrollY]};
+        const Q=(sel,pad)=>{for(const e of res.querySelectorAll(sel)){const b=B(e);if(b[2]-b[0]>2)add(...b,pad);}};
+        Q('.ttl',6);Q('.xlinks a',4);Q('.fan-reading,.xglobe,.xtlwrap',3);Q('.xpass .cols > *',3);Q('.xpass .h',6);Q('#passNote,.xpass .pol',6);Q('.bottom-btns .device-note,.bottom-btns .tiny-contact',6);
+        const s=res.querySelector('.xpass .s');if(s)add(...B(s),6);
+        const names=[...res.querySelectorAll('.fan-name')],hands=[...res.querySelectorAll('.fan-hand')];
+        hands.forEach((h,i)=>{let b=B(h);for(const c of h.children){const q=B(c);b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])];}add(...b,4);if(names[i])add(...B(names[i]),4);});}
+      window.__rects=rects;window.__mask=null;mc=null;const url=await renderGround(m[1],W,H,Math.min(2,Math.max(1,devicePixelRatio)),mc,{rects});
       const st=document.createElement('style');
       st.textContent=`html.red,html.red body,html.red:not(:has(#resultsWrap[style*="block"])) body,html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="block"]) body{background:#05122e url(${url}) 0 0/100% 100% no-repeat !important}`+(new URLSearchParams(location.search).get('ink')?`#resultsWrap .ttl,#resultsWrap .fan-name,#resultsWrap .xglobe *,#resultsWrap .xpass,#resultsWrap .xpass *,#resultsWrap .bottom-btns,#resultsWrap .bottom-btns *{color:#031640 !important;-webkit-text-fill-color:#031640 !important}`:'');
       document.head.appendChild(st);
