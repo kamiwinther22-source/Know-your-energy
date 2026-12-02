@@ -27,7 +27,9 @@ face = F & (d >= BW)
 S = 10.0 / Wpx * 0.01 * 100 / 10   # not used; cm per source pixel below
 CM = 7.52 / Wpx                    # card is 7.52 cm wide
 rise = RISE * Wpx * CM
-prof = np.sin(np.pi * np.clip(U, 0, 1) ** 0.85) ** 0.75
+_e = E('EDGE', 0.22)                      # share of the band width that rolls off at each side; the middle is flat
+_t = np.clip(np.minimum(U, 1 - U) / _e, 0, 1)
+prof = _t * _t * (3 - 2 * _t)
 fz = rise * FACE_Z
 tt = np.clip((d - BW) / (0.30 * Wpx), 0, 1); dome = E('DOME', 0.30) * rise * (tt * tt * (3 - 2 * tt))
 Z = np.where(band, fz + (rise - fz) * prof, np.where(face, fz + dome, 0.0))
