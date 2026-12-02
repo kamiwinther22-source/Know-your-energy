@@ -4835,6 +4835,14 @@ document.addEventListener("click", e => {
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module">if(document.documentElement.classList.contains("obsidian"))import("./obsidian.js");</script>
+<script type="module">/* names and title as real polished metal script (metal-names.js); the plain text stays if WebGL is missing */
+(async()=>{try{const c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))return;
+const m=await import("./metal-names.js?v=4");let busy=false;
+const run=()=>{if(busy)return;busy=true;setTimeout(()=>{busy=false;
+  document.querySelectorAll("#resultsWrap .fan-name").forEach((e,i)=>m.applyMetal(e,i,parseFloat(getComputedStyle(e).fontSize)||36));
+  document.querySelectorAll("#resultsWrap .ttl").forEach(e=>m.applyMetal(e,"title",parseFloat(getComputedStyle(e).fontSize)||40));},150)};
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();}catch(e){}})();
+</script>
 <div class="site-foot">&copy; 2026 Know Your Energy &middot; <a href="/terms.html">Terms</a> &middot; <a href="/privacy.html">Privacy</a></div>
 <style>.site-foot{text-align:center;font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;padding:18px 12px 26px}.site-foot a{color:#fff;font-weight:500}.tiny-contact{font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;text-align:center;margin:6px 0 0}.tiny-contact a{color:#fff}</style>
 <script src="extras.js?v=40" defer></script>
