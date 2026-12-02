@@ -25,9 +25,21 @@ tcol=np.clip(0.50+1.15*(I-1.0),0,1)*0.92                    # position on the or
 col=op[np.clip((tcol*(len(op)-1)).astype(int),0,len(op)-1)]
 res=np.zeros((h,w,4)); res[...,3]=A[...,3]
 res[band,:3]=col[band]
-fw=255-(255-250.0)*np.clip(1.6-I[face],0,3)[:,None]*0+0   # base bright pearl-white
-shade=np.clip(1.0-I[face],-0.2,0.3)[:,None]                # face shading from the same light, small so it stays bright
-res[face,:3]=np.clip(252-shade*40,236,255)*np.array([[1.0,0.995,0.985]])
+# ---- SHINE: specular from the SAME light (Blinn-Phong half vector). Added on top of a bright base; nothing is darkened to make it.
+V=np.array([0,0,1.0]); Hv=L+V; Hv/=np.linalg.norm(Hv)
+nh=np.clip(n@Hv,0,1)
+spec_frame=nh**float(__import__('os').environ.get('PF',18))*float(__import__('os').environ.get('SF',0.85))   # soft glints on the bevels that face the light
+# face: a pearl sheen needs curvature to catch the light, so use a stronger virtual dome for the specular term only
+Zs=np.where(face,0.04*rise+4.0*dome,0); Zs=ndi.gaussian_filter(Zs,6.0)
+gy2,gx2=np.gradient(Zs); n2=np.stack([-gx2,-gy2,np.ones_like(Zs)],-1); n2/=np.linalg.norm(n2,axis=-1,keepdims=True)
+spec_face=np.clip(n2@Hv,0,1)**float(__import__('os').environ.get('PP',60))*float(__import__('os').environ.get('SP',1.0))
+# frame colour + shine
+res[band,:3]=col[band]+(255-col[band])*np.clip(spec_frame[band],0,1)[:,None]
+# face: bright base (243-246, a hair of the lighting) + sheen up to white, with a pearl tint in the sheen (pale rose-cool, never grey)
+base=np.clip(244-np.clip(1.0-I[face],-0.2,0.3)*10,238,248)[:,None]*np.array([[1.0,0.998,0.995]])
+sp=np.clip(spec_face[face],0,1)[:,None]
+tint=np.array([[255,252,250.0]])
+res[face,:3]=base+(tint-base)*sp
 Image.fromarray(np.clip(res,0,255).astype(np.uint8),'RGBA').save(out)
 fl=res[face,:3]@[.2126,.7152,.0722]; b=res[band,:3]
 print(out,'face lum min %.0f p50 %.0f max %.0f'%(fl.min(),np.median(fl),fl.max()),'| frame mean',b.mean(0).round(0),'min',b.min(0),'max',b.max(0))
