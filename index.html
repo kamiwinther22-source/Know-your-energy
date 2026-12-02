@@ -987,11 +987,8 @@ html.red .submit-wrap{padding-bottom:14px}
 
 <style id="fanCss">
 /* Results page: a fan of three cards per person in the front page's angled silver frames, on the black ground. */
-html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="block"]) body{background-color:#021b1d !important}
-html.red:has(#resultsWrap[style*="block"]) body{background:url(img/ground-results.jpg?v=4) center top/100% auto no-repeat,#052c2e !important}
-#resultsWrap .ttl,#resultsWrap .xpass .h{color:transparent !important;-webkit-text-fill-color:transparent !important;background-repeat:no-repeat !important;background-position:center !important;background-size:358px 52px !important;padding:7px 0 !important;margin-top:-7px !important;margin-bottom:-7px !important;text-shadow:none !important}
-#resultsWrap .ttl{background-image:url(img/head-ttl.png?v=1) !important}
-#resultsWrap .xpass .h{background-image:url(img/head-daily.png?v=1) !important}
+html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="block"]) body{background-color:#000 !important}
+html.red:has(#resultsWrap[style*="block"]) body{background:#000 !important}
 #resultsWrap .ttl{color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important;text-shadow:none !important}
 #resultsWrap .r-note,#resultsWrap p,#resultsWrap a,#resultsWrap .bottom-btns *:not(.side-btn){color:#fff !important}
 .main-grid.fan-grid{display:block;max-width:420px;width:100%;margin:0 auto}
@@ -4839,8 +4836,6 @@ document.addEventListener("click", e => {
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module">if(document.documentElement.classList.contains("obsidian"))import("./obsidian.js");</script>
-<script type="module">if(/[?&]ground=[abcdefgh]\b/.test(location.search))import("./ground.js");</script>
-<script type="module">if(/[?&]look=1\b/.test(location.search))import("./look.js");</script>
 <div class="site-foot">&copy; 2026 Know Your Energy &middot; <a href="/terms.html">Terms</a> &middot; <a href="/privacy.html">Privacy</a></div>
 <style>.site-foot{text-align:center;font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;padding:18px 12px 26px}.site-foot a{color:#fff;font-weight:500}.tiny-contact{font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;text-align:center;margin:6px 0 0}.tiny-contact a{color:#fff}</style>
 <script src="extras.js?v=39" defer></script>

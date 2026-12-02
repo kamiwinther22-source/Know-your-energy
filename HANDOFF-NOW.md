@@ -38,3 +38,18 @@ First screen in green; Download link removed; "Get" removed from the sentence; l
 ## How they work
 - Show on the real page before live. Two or three options, whole page. A specific change they state (a word, a size) goes live at once.
 - Longer notes: `HANDOFF-RESULTS-PAGE.md` (some lines there are the previous thread's own wording, not the owner's; check against this file).
+
+
+## Tried on the results-page ground and REJECTED (do not repeat; none of it was what the owner asked for)
+All of this was built and deleted in one thread. Each was a showy technique picked because it looked impressive in a test render, not because of anything the owner said.
+- Patterns used as the ground: engine-turned rings, hammered dimples, liquid swells, stepped layers drawn from the outlines of the content, concentric flutes and stripes. The owner: lines or patterns behind everything are busyness, not lighting, not depth, not 3D.
+- A flat green ground, or any one-hue ground with a fade. The owner: reads as a construction-paper cutout, not a jewellery store.
+- A blue page. Blue is an accent only.
+- A curved sheet in WebGL lit by point lights; white and black speck "flakes" (read as dirt or confetti); neon strip-light ribbons running through the text; bright patches that wash out text.
+- Fixing washed-out highlights by compressing them afterwards (turned muddy and brownish).
+- Blue lettering made by bump-mapping hairline cursive (dark, noisy, not shiny).
+- Designing the ground around white text. The owner: text does not have to be white; the text colour follows the ground.
+- Leaving a dark patch or corner from the lighting.
+- Asking the owner to approve a plan again instead of showing one result.
+What the owner actually asked for, in their words: luxury, high-end, not bland, depth or layers (not flat), work around the content, flow naturally, shiny, real sparkle (not cartoon), blue sparingly on the two headings, the first page's combination of different colours (not monotone, not busy), contents appearing suspended off the page.
+Fact only: Blender 5.3 (Cycles) installs with `pip install bpy` in a venv and renders fast here, if a real path-traced render is wanted.
