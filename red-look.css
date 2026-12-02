@@ -624,8 +624,21 @@ html.red body #resultsWrap .xlinks .rb-wrap{width:230px;max-width:100%;margin:0 
 html.red body #resultsWrap .xlinks .rb-wrap a{width:100%;flex:none;display:flex}
 
 /* ---- results page cards: path-traced thick champagne frame with a pearl-ivory face (tools/render/card_frame.py). The face is part of the picture. ---- */
-html.red body .fan-card>.quad-item{background-image:url(img/results/card-188x300.webp?v=16) !important}
-html.red body .fan-reading>.panel-auto,html.red body .fan-reading>.panel-error,html.red body #resultsWrap .xcard>i{background-image:url(img/results/card-107x204.webp?v=16) !important}
+html.red body .fan-card>.quad-item{background-image:url(img/results/card-188x300.webp?v=17) !important}
+html.red body .fan-reading>.panel-auto,html.red body .fan-reading>.panel-error,html.red body #resultsWrap .xcard>i{background-image:url(img/results/card-107x204.webp?v=17) !important}
 html.red body .fan-card>.quad-item::before,html.red body .fan-reading>.panel-auto::before,html.red body .fan-reading>.panel-error::before{display:none !important}
 html.red body #resultsWrap .xcard>b{background:transparent !important}
 html.red body #resultsWrap .xcard>i{z-index:1 !important}
+
+/* ---- results page (owner's edits, Dec 2) ---- */
+/* wordmark: one line, much larger, scales with the screen width so it never wraps */
+html.red body #resultsWrap .ttl{font-size:min(12vw,56px) !important;line-height:1.15 !important;white-space:nowrap !important;text-align:center !important;margin-bottom:.9rem !important}
+/* Print reading / New reading: smaller keys, same build */
+html.red body #resultsWrap .xlinks .rb-wrap{width:164px;margin:0 auto 14px}
+html.red body #resultsWrap .xlinks .rb-wrap a{height:40px !important;font-size:13px !important}
+html.red #resultsWrap .xlinks.xprint a,html.red #resultsWrap .xlinks.xnew a{flex:0 1 164px}
+html.red #resultsWrap .xlinks.xnew{margin-top:20px !important}
+/* numerology card (middle card): the number in a left column, its name to the right, smaller type */
+html.red body .fan-card:nth-child(2) .quad-item .dpr{flex-direction:row !important;flex-wrap:nowrap !important;align-items:baseline !important;justify-content:flex-start !important;gap:7px !important}
+html.red body .fan-card:nth-child(2) .quad-item .dpr .dprv{order:-1 !important;flex:0 0 auto !important;min-width:2.4em !important;margin:0 !important;text-align:left !important;font-size:16px !important;white-space:nowrap !important}
+html.red body .fan-card:nth-child(2) .quad-item .dpr .dprl{order:0 !important;flex:1 1 auto !important;min-width:0 !important;font-size:12.5px !important;white-space:normal !important}
