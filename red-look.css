@@ -528,3 +528,28 @@ html.red .fan-card .quad-item .birthdate-row .dprl{font-size:9.5px !important;wo
 html.red .fan-card .quad-item .stage-range{font-size:10px !important}
 /* every word visible on the cards is at least 11px */
 html.red .fan-card .quad-item .gate-chip,html.red .fan-card .quad-item .dprl.term,html.red .fan-card .quad-item .stage-range{font-size:11px !important}
+
+/* readable size on a phone: card text is large; Reading and Timeline are exactly the same size */
+html.red .fan-card .quad-item .quad-title{font-size:16px !important}
+html.red .fan-card .quad-item .dpr{font-size:18px !important}
+html.red .fan-card .quad-item .dprl{font-size:14px !important}
+html.red .fan-card .quad-item .dpsec{font-size:14px !important}
+html.red .fan-card .quad-item .dpdef{font-size:14px !important}
+html.red .fan-card .quad-item .glyph{font-size:18px !important}
+html.red .fan-card .quad-item .birthdate-row .dprl{font-size:12px !important}
+html.red .fan-card .quad-item .birthdate-row .dprv{font-size:15px !important}
+html.red .fan-card .quad-item .gate-chip,html.red .fan-card .quad-item .dprl.term,html.red .fan-card .quad-item .stage-range{font-size:14px !important}
+html.red .xacts .fan-reading .dph{font-size:16px !important}
+html.red .xacts .fan-reading .reading-tap-hint{font-size:14px !important}
+html.red #resultsWrap .xcard .cap{font-size:15px !important}
+html.red #resultsWrap .xcard .ln{font-size:14px !important;letter-spacing:.02em !important}
+html.red .xacts>.fan-reading,html.red .xacts>.xtlwrap{flex:0 0 120px !important;width:120px !important;max-width:120px !important;height:216px !important}
+html.red .xacts .fan-reading>.panel-auto,html.red .xacts .fan-reading>.panel-error{height:216px !important;min-height:216px !important}
+html.red #resultsWrap .xcard{height:216px !important;width:120px !important}
+html.red #resultsWrap .xcard>b{height:192px !important}
+html.red .xacts>.xglobe{height:216px !important}
+/* nothing cut off or overlapping */
+html.red .xacts .fan-reading .reading-tap-hint{white-space:normal !important;text-align:center !important;line-height:1.15 !important}
+html.red .fan-card .quad-item .birthdate-row{display:flex !important;flex-direction:column !important;gap:3px !important}
+html.red .fan-card .quad-item .birthdate-row>*{width:100% !important;min-width:0 !important}
+html.red .fan-card .quad-item .birthdate-row .dprl,html.red .fan-card .quad-item .birthdate-row .dprv{font-size:14px !important;white-space:normal !important}
