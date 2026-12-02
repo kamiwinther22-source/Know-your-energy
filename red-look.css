@@ -483,3 +483,7 @@ html.red .site-foot,html.red .site-foot a{font-size:19px !important;white-space:
 /* ---- results page: the remaining heavy type brought into the same light, high-contrast serif as the reading text ---- */
 html.red #resultsWrap .xcap{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:20px !important;line-height:1.25 !important}
 html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:17px !important}
+
+/* ---- results page, combination 1: deep Copper ground, champagne text, palette blues only on the two headings ---- */
+html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl,html.red #resultsWrap .xcap,html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a,html.red .site-foot,html.red .site-foot a{color:#f1e2cf !important;-webkit-text-fill-color:#f1e2cf !important}
+html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h{background:linear-gradient(180deg,#9fdcf0 0%,#3ba8c5 38%,#1168a6 62%,#3ba8c5 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
