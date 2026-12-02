@@ -17,14 +17,14 @@ def masks(a):
     cx=np.clip(xx,x0+r,x1-r); cy=np.clip(yy,y0+r,y1-r)
     rr=((xx-cx)**2+(yy-cy)**2)<=r*r                      # clean rounded rectangle, like the reference face
     inside=(xx>=x0)&(xx<=x1)&(yy>=y0)&(yy<=y1)&rr
-    return card,inside&card
+    return card,inside&card,(x0,x1,y0,y1,r)
 def tight(img,card):
     ys,xs=np.nonzero(card); return img[ys.min():ys.max()+1, xs.min():xs.max()+1], ys.min(),xs.min()
 def build(name,crop_disp,rotate=None,out_w=None,out_h=None):
     box=tuple(int(v*s) for v in crop_disp); crop=im.crop(box)
     if rotate is not None:
         crop=crop.rotate(rotate,resample=Image.BICUBIC,expand=True,fillcolor=(3,41,42))
-    a=np.array(crop).astype(float); card,face=masks(a)
+    a=np.array(crop).astype(float); card,face,fp=masks(a)
     a_t,y0,x0=tight(a,card); card_t=card[y0:y0+a_t.shape[0],x0:x0+a_t.shape[1]]; face_t=face[y0:y0+a_t.shape[0],x0:x0+a_t.shape[1]]
     band=card_t&~face_t
     # extend band colours outward and into the face (nearest band pixel) so resizing has no halos
@@ -32,15 +32,21 @@ def build(name,crop_disp,rotate=None,out_w=None,out_h=None):
     fill=a_t[idx[0],idx[1]]
     alpha=ndi.gaussian_filter(card_t.astype(float),1.2)
     H,W=card_t.shape; oh=out_h or H*3; ow=out_w or W*3
-    rgb=Image.fromarray(fill.astype(np.uint8)).resize((ow,oh),Image.BICUBIC)
-    al=Image.fromarray((np.clip(alpha,0,1)*255).astype(np.uint8)).resize((ow,oh),Image.BICUBIC)
-    fc=Image.fromarray((ndi.gaussian_filter(face_t.astype(float),1.2)*255).astype(np.uint8)).resize((ow,oh),Image.BICUBIC)
-    # smooth the colour field a touch (JPEG blocks) then paint the face bright white
-    rgb=np.array(rgb).astype(float); rgb=np.stack([ndi.gaussian_filter(rgb[...,k],1.6) for k in range(3)],-1)
-    fcm=np.array(fc).astype(float)/255; fcm=ndi.gaussian_filter(fcm,1.0)
+    # smooth colour field (no JPEG blocks): heavy blur at source resolution, then upscale
+    fill_s=np.stack([ndi.gaussian_filter(fill[...,k],2.2) for k in range(3)],-1)
+    rgb=np.array(Image.fromarray(fill_s.clip(0,255).astype(np.uint8)).resize((ow,oh),Image.BICUBIC)).astype(float)
+    # crisp outline: smooth the card mask, upscale, then a steep antialiased threshold
+    al=np.array(Image.fromarray((ndi.gaussian_filter(card_t.astype(float),2.0)*255).astype(np.uint8)).resize((ow,oh),Image.BICUBIC)).astype(float)/255
+    alpha=np.clip((al-0.5)*7.0+0.5,0,1)
+    # exact rounded-rectangle face at output resolution (signed-distance antialiasing)
+    fx0,fx1,fy0,fy1,fr=fp; fx0-=x0; fx1-=x0; fy0-=y0; fy1-=y0
+    sx,sy=ow/W,oh/H; cxm,cym=(fx0+fx1)/2*sx,(fy0+fy1)/2*sy; hx,hy=(fx1-fx0)/2*sx,(fy1-fy0)/2*sy; rr=fr*(sx+sy)/2
+    yy,xx=np.mgrid[0:oh,0:ow]; qx=np.abs(xx+0.5-cxm)-(hx-rr); qy=np.abs(yy+0.5-cym)-(hy-rr)
+    dist=np.hypot(np.maximum(qx,0),np.maximum(qy,0))+np.minimum(np.maximum(qx,qy),0)-rr
+    fcm=np.clip(0.5-dist,0,1)
     white=np.array([252,252,251.0])
     out=rgb*(1-fcm[...,None])+white*fcm[...,None]
-    res=np.dstack([out,np.array(al).astype(float)]).clip(0,255).astype(np.uint8)
+    res=np.dstack([out,alpha*255]).clip(0,255).astype(np.uint8)
     Image.fromarray(res,'RGBA').save(S+'ex/%s.png'%name); print(name,'src card',W,H,'-> out',ow,oh,'aspect',round(W/H,3),'band share',round(band.sum()/card_t.sum(),3))
     return W/H
 if __name__=='__main__':
