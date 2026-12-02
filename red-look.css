@@ -506,3 +506,5 @@ html.red .fan-card:nth-child(1){transform:rotate(-15deg) !important;z-index:1}
 html.red .fan-card:nth-child(2){transform:rotate(0deg) !important;z-index:2}
 html.red .fan-card:nth-child(3){transform:rotate(15deg) !important;z-index:3}
 html.red .fan-card>.quad-item>*{zoom:.86}
+/* the old shine sweep was clipped to the cut-corner shape; with the cut corners gone it shows as a rectangle, so it is off */
+html.red .fan-card>.quad-item::after,html.red .fan-reading>.panel-auto::after,html.red #resultsWrap .xcard::after{display:none !important}
