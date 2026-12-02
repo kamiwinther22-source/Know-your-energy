@@ -502,12 +502,12 @@ html.red .fan-card{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0
 html.red #resultsWrap .xcard,html.red .fan-reading{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0 4px 4px rgba(0,8,8,.6)) !important}
 
 /* ---- the fan: bigger cards, smaller card text so more shows, and all three cards share ONE pivot: their corners sit on top of each other, and the spread comes only from the rotation ---- */
-html.red .fan-hand{width:358px !important;height:290px !important;margin:0 auto !important}
-/* three cards meet at ONE point (their bottom corners) and fan out wide: the two side cards lie close to horizontal; Human Design (1st) stays at the back */
-html.red .fan-card{width:188px !important;height:300px !important;top:-121px !important}
-html.red .fan-card:nth-child(1){left:-9px !important;transform-origin:100% 100% !important;transform:rotate(-62deg) scale(.55) !important;z-index:1}
-html.red .fan-card:nth-child(2){left:179px !important;transform-origin:0 100% !important;transform:rotate(0deg) scale(.55) !important;z-index:2}
-html.red .fan-card:nth-child(3){left:179px !important;transform-origin:0 100% !important;transform:rotate(62deg) scale(.55) !important;z-index:3}
+html.red .fan-hand{width:358px !important;height:360px !important;margin:0 auto !important}
+/* the BOTTOM-LEFT corner of every card sits on the same point; the cards fan out from it. Human Design (1st) stays at the back */
+html.red .fan-card{width:188px !important;height:300px !important;left:118px !important;top:-20px !important;transform-origin:0 100% !important}
+html.red .fan-card:nth-child(1){transform:rotate(-30deg) scale(.75) !important;z-index:1}
+html.red .fan-card:nth-child(2){transform:rotate(0deg) scale(.75) !important;z-index:2}
+html.red .fan-card:nth-child(3){transform:rotate(30deg) scale(.75) !important;z-index:3}
 html.red .fan-card>.quad-item>*{zoom:.86}
 
 /* ---- results page: each card type carries its own bright metal (one metal per frame) ---- */
