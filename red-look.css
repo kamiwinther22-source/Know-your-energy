@@ -484,6 +484,22 @@ html.red .site-foot,html.red .site-foot a{font-size:19px !important;white-space:
 html.red #resultsWrap .xcap{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:20px !important;line-height:1.25 !important}
 html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:17px !important}
 
-/* ---- results page, combination 1: deep Copper ground, champagne text, palette blues only on the two headings ---- */
-html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl,html.red #resultsWrap .xcap,html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a,html.red .site-foot,html.red .site-foot a{color:#f1e2cf !important;-webkit-text-fill-color:#f1e2cf !important}
-html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h{background:linear-gradient(180deg,#9fdcf0 0%,#3ba8c5 38%,#1168a6 62%,#3ba8c5 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
+/* ---- results page: no frame for now. Each card is a white face with very rounded corners; the two headings are bright blue. ---- */
+html.red .fan-card>.quad-item,html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:#fff !important;clip-path:none !important;border-radius:26px !important}
+html.red .fan-card>.quad-item::before,html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{display:none !important}
+html.red #resultsWrap .xcard>i{display:none !important}
+html.red #resultsWrap .xcard>b{margin:0 !important;height:200px !important;border-radius:26px !important;clip-path:none !important;padding:12px 10px 8px !important}
+html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h{background:linear-gradient(180deg,#a8ecff 0%,#38c0f5 40%,#0f7fd6 64%,#38c0f5 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
+/* bold: a large headline, and cards that float (a long soft shadow plus a tight contact shadow, one light direction) */
+html.red #resultsWrap .ttl{font-size:46px !important;line-height:1.1 !important;padding:2px 0 8px !important}
+html.red #resultsWrap .xpass .h{font-size:50px !important;line-height:1.05 !important;padding:4px 0 6px !important}
+html.red .fan-card{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0 4px 4px rgba(0,8,8,.6))}
+html.red #resultsWrap .xcard,html.red .fan-reading{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0 4px 4px rgba(0,8,8,.6)) !important}
+
+/* ---- the fan: bigger cards, smaller card text so more shows, and all three cards share ONE pivot: their corners sit on top of each other, and the spread comes only from the rotation ---- */
+html.red .fan-hand{width:358px !important;height:344px !important;margin:0 auto !important}
+html.red .fan-card{width:188px !important;height:300px !important;left:85px !important;top:14px !important;transform-origin:50% 135% !important}
+html.red .fan-card:nth-child(1){transform:rotate(-15deg) !important;z-index:1}
+html.red .fan-card:nth-child(2){transform:rotate(0deg) !important;z-index:2}
+html.red .fan-card:nth-child(3){transform:rotate(15deg) !important;z-index:3}
+html.red .fan-card>.quad-item>*{zoom:.86}
