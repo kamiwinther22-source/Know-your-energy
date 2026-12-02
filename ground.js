@@ -71,7 +71,7 @@ float H(vec2 p,out vec2 g){
 }`}
 };
 
-export async function renderGround(kind,W,H,PR){
+export async function renderGround(kind,W,H,PR,maskCanvas,opt){opt=opt||{};
   const S=SURF[kind];if(!S)return null;
   const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -83,10 +83,17 @@ export async function renderGround(kind,W,H,PR){
   const cam=new THREE.PerspectiveCamera(fov,W/H,10,5000);cam.position.set(W/2,-H/2,D);cam.lookAt(W/2,-H/2,0);
   const mat=new THREE.MeshPhysicalMaterial({color:S.color,metalness:1,roughness:S.rough,clearcoat:0});
   const uni={uCenter:{value:new THREE.Vector2(W*.72,H*.14)},uPR:{value:PR}};
+  const mtex=new THREE.CanvasTexture(maskCanvas||Object.assign(document.createElement('canvas'),{width:2,height:2}));mtex.minFilter=mtex.magFilter=THREE.LinearFilter;mtex.generateMipmaps=false;
+  const K=maskCanvas?(opt.bevel==null?-9:opt.bevel):0,CALM=opt.calm||[0,-.1];
   mat.onBeforeCompile=sh=>{
-    sh.uniforms.uCenter=uni.uCenter;
+    sh.uniforms.uCenter=uni.uCenter;sh.uniforms.uMask={value:mtex};sh.uniforms.uSize={value:new THREE.Vector2(W,H)};
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=vec2(position.x,-position.y);');
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP;uniform vec2 uCenter;\n'+S.fn.replace('float H(vec2 p,out vec2 g){','float H0(vec2 p,out vec2 g){')+'\nfloat H(vec2 p,out vec2 g){float h=H0(p,g);g+=vec2(.30*sin(p.y/430.+1.)+.12*sin(p.x/120.),.26*cos(p.x/210.+p.y/700.));return h;}\n')
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP;uniform vec2 uCenter;uniform sampler2D uMask;uniform vec2 uSize;\n'+S.fn.replace('float H(vec2 p,out vec2 g){','float H0(vec2 p,out vec2 g){')+`
+float MK(vec2 p){return texture2D(uMask,vec2(p.x/uSize.x,1.-p.y/uSize.y)).r;}
+float H(vec2 p,out vec2 g){float h=H0(p,g);g+=vec2(.30*sin(p.y/430.+1.),.26*cos(p.x/210.+p.y/700.));
+  float m=MK(p);float e=3.;vec2 gm=vec2(MK(p+vec2(e,0.))-MK(p-vec2(e,0.)),MK(p+vec2(0.,e))-MK(p-vec2(0.,e)))/(2.*e);
+  g=g*(1.-m)+m*vec2(${CALM[0].toFixed(3)},${CALM[1].toFixed(3)})+${K.toFixed(2)}*gm;return h;}
+`)
       .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{vec2 g;H(vP,g);normal=normalize(vec3(-g.x,g.y,1.));}');
   };
   const plane=new THREE.Mesh(new THREE.PlaneGeometry(W,H),mat);plane.position.set(W/2,-H/2,0);scene.add(plane);
@@ -106,9 +113,15 @@ if(m){
   const go=async()=>{
     try{
       const W=document.documentElement.clientWidth,H=Math.max(document.documentElement.scrollHeight,innerHeight);
-      const url=await renderGround(m[1],W,H,Math.min(2,Math.max(1,devicePixelRatio)));
+      const res=document.querySelector('#resultsWrap');let mc=null;
+      if(res&&getComputedStyle(res).display!=='none'&&res.getBoundingClientRect().height>200){
+        mc=document.createElement('canvas');const sc=.5;mc.width=Math.round(W*sc);mc.height=Math.round(H*sc);const c=mc.getContext('2d');c.scale(sc,sc);c.fillStyle='#000';c.fillRect(0,0,W,H);c.filter='blur(5px)';c.fillStyle='#fff';
+        for(const el of document.querySelectorAll('#resultsWrap .ttl,#resultsWrap .fan-name,#resultsWrap .xglobe,#resultsWrap .xpass,#resultsWrap .bottom-btns')){const r=el.getBoundingClientRect();if(r.width<4)continue;const x=r.x+scrollX-8,y=r.y+scrollY-6,w=r.width+16,h=r.height+12,q=16;
+          c.beginPath();c.roundRect(x,y,w,h,q);c.fill();}
+      }
+      window.__mask=mc?mc.toDataURL():null;const url=await renderGround(m[1],W,H,Math.min(2,Math.max(1,devicePixelRatio)),mc);
       const st=document.createElement('style');
-      st.textContent=`html.red,html.red body,html.red:not(:has(#resultsWrap[style*="block"])) body,html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="block"]) body{background:#05122e url(${url}) 0 0/100% 100% no-repeat !important}`+(m[1]==='c'?`html.red #hookStep *,html.red #formStep *,html.red body{color:#04132f !important}`:'');
+      st.textContent=`html.red,html.red body,html.red:not(:has(#resultsWrap[style*="block"])) body,html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="block"]) body{background:#05122e url(${url}) 0 0/100% 100% no-repeat !important}`+(new URLSearchParams(location.search).get('ink')?`#resultsWrap .ttl,#resultsWrap .fan-name,#resultsWrap .xglobe *,#resultsWrap .xpass,#resultsWrap .xpass *,#resultsWrap .bottom-btns,#resultsWrap .bottom-btns *{color:#031640 !important;-webkit-text-fill-color:#031640 !important}`:'');
       document.head.appendChild(st);
     }catch(e){console.error('ground failed',e);}
   };
