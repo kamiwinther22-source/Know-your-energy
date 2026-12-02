@@ -27,6 +27,10 @@ The owner is paying for taste and expertise, and said so: "do not give me what t
 - **One family.** The solar system, FREE!, the button and the form must look like they belong together. Today they do not.
 - **Always give the downsides** with the upsides. Do not filter what you think they want to hear.
 
+## STANDING RULE: BRIGHT, NOT DULL (owner, this thread)
+- Owner: "I would much rather things on the page be bright than that dull gray." The glowing pressed key "is what I've been requesting the whole time." Default to bright, lit, glowing things. Do not use dark or grey walls/bases to make depth; make depth with bright polished metal and real light.
+- Owner: "When I make a comment, stop what you're doing and read it." Show changes ON THE REAL PAGE (never sketches or test pages), whole screen, then wait for "go". Keep the whole first screen above the fold. Never invent colours the owner did not ask for (no blue on the button).
+
 ## LIVE NOW (all on main)
 - First phone screen: planets, "First reading is FREE!", first fact, Unlock button, last fact. Fits above the fold.
 - Unlock: phone unlock (passkey) is the identity. Cancelling the "find existing" prompt never makes a new unlock; a second tap of Unlock does. A phone whose free reading is used is shown the prices (no Unlock button under them). Passes are not on sale. The browser sign-in lasts as long as the pass (one day with no pass).
