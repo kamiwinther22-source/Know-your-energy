@@ -40,6 +40,18 @@ float H(vec2 p,out vec2 g){
   }
   return h;
 }`},
+/* D: polished liquid metal: large slow sculpted swells, mirror finish */
+d:{color:'#06b07a',rough:.06,env:.7,key:[.9,.7],fn:`
+float F(vec2 p){vec2 q=p/300.;vec2 w=q+.75*vec2(sin(q.y*1.7+1.),cos(q.x*1.3+.4));
+  float a=sin(w.x*2.1+w.y*1.4)+.55*sin(w.y*3.3-w.x*1.1+2.)+.25*sin((w.x+w.y)*5.7);return 70.*a;}
+float H(vec2 p,out vec2 g){float e=1.5;g=vec2(F(p+vec2(e,0.))-F(p-vec2(e,0.)),F(p+vec2(0.,e))-F(p-vec2(0.,e)))/(2.*e);return F(p);}
+`},
+/* E: same swells in metallic sapphire */
+e:{color:'#1a62ff',rough:.06,env:.7,key:[.9,.7],fn:`
+float F(vec2 p){vec2 q=p/300.;vec2 w=q+.75*vec2(sin(q.y*1.7+1.),cos(q.x*1.3+.4));
+  float a=sin(w.x*2.1+w.y*1.4)+.55*sin(w.y*3.3-w.x*1.1+2.)+.25*sin((w.x+w.y)*5.7);return 70.*a;}
+float H(vec2 p,out vec2 g){float e=1.5;g=vec2(F(p+vec2(e,0.))-F(p-vec2(e,0.)),F(p+vec2(0.,e))-F(p-vec2(0.,e)))/(2.*e);return F(p);}
+`},
 /* C: stepped, fluted Art-Deco sunburst on polished platinum: terraces stepped down from the top of the page, cut by radial flutes. */
 c:{color:'#8fb8f0',rough:.06,env:1.5,key:[1.4,1.0],fn:`
 float H(vec2 p,out vec2 g){
@@ -62,14 +74,14 @@ float H(vec2 p,out vec2 g){
 export async function renderGround(kind,W,H,PR){
   const S=SURF[kind];if(!S)return null;
   const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.setPixelRatio(1);renderer.setSize(Math.round(W*PR),Math.round(H*PR),false);
   const eq=studio();eq.mapping=THREE.EquirectangularReflectionMapping;
   const pm=new THREE.PMREMGenerator(renderer);
   const scene=new THREE.Scene();scene.environment=pm.fromEquirectangular(eq).texture;scene.environmentIntensity=S.env;
   const D=H*.9,fov=THREE.MathUtils.radToDeg(2*Math.atan(H/2/D));
   const cam=new THREE.PerspectiveCamera(fov,W/H,10,5000);cam.position.set(W/2,-H/2,D);cam.lookAt(W/2,-H/2,0);
-  const mat=new THREE.MeshPhysicalMaterial({color:S.color,metalness:1,roughness:S.rough,clearcoat:.4,clearcoatRoughness:.05});
+  const mat=new THREE.MeshPhysicalMaterial({color:S.color,metalness:1,roughness:S.rough,clearcoat:0});
   const uni={uCenter:{value:new THREE.Vector2(W*.72,H*.14)},uPR:{value:PR}};
   mat.onBeforeCompile=sh=>{
     sh.uniforms.uCenter=uni.uCenter;
@@ -79,8 +91,8 @@ export async function renderGround(kind,W,H,PR){
   };
   const plane=new THREE.Mesh(new THREE.PlaneGeometry(W,H),mat);plane.position.set(W/2,-H/2,0);scene.add(plane);
   /* two hard key lights: the glints on the edges of the cut */
-  const k1=new THREE.PointLight('#ffffff',S.key[0]*4e5,0,2);k1.position.set(W*-.2,H*.05,420);scene.add(k1);
-  const k2=new THREE.PointLight('#bfe4ff',S.key[1]*4e5,0,2);k2.position.set(W*1.2,-H*.7,380);scene.add(k2);
+  const k1=new THREE.PointLight('#ffffff',S.key[0]*0.9e5,0,2);k1.position.set(W*-.2,H*.05,420);scene.add(k1);
+  const k2=new THREE.PointLight('#bfe4ff',S.key[1]*0.9e5,0,2);k2.position.set(W*1.2,-H*.7,380);scene.add(k2);
   renderer.render(scene,cam);
   const url=renderer.domElement.toDataURL('image/jpeg',.9);
   pm.dispose();renderer.dispose();renderer.forceContextLoss();
@@ -88,14 +100,15 @@ export async function renderGround(kind,W,H,PR){
 }
 
 /* preview: load the real page with ?ground=a|b|c and the ground replaces the page's background */
-const m=location.search.match(/[?&]ground=([abc])\b/);
+const m=location.search.match(/[?&]ground=([abcde])\b/);
 if(m){
+  window.__kyeGround=async()=>{await go();};
   const go=async()=>{
     try{
       const W=document.documentElement.clientWidth,H=Math.max(document.documentElement.scrollHeight,innerHeight);
       const url=await renderGround(m[1],W,H,Math.min(2,Math.max(1,devicePixelRatio)));
       const st=document.createElement('style');
-      st.textContent=`html.red,html.red body,html.red:not(:has(#resultsWrap[style*="block"])) body{background:#05122e url(${url}) 0 0/100% 100% no-repeat !important}`+(m[1]==='c'?`html.red #hookStep *,html.red #formStep *,html.red body{color:#04132f !important}`:'');
+      st.textContent=`html.red,html.red body,html.red:not(:has(#resultsWrap[style*="block"])) body,html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="block"]) body{background:#05122e url(${url}) 0 0/100% 100% no-repeat !important}`+(m[1]==='c'?`html.red #hookStep *,html.red #formStep *,html.red body{color:#04132f !important}`:'');
       document.head.appendChild(st);
     }catch(e){console.error('ground failed',e);}
   };
