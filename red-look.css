@@ -511,11 +511,11 @@ html.red .fan-card:nth-child(3){transform:rotate(38deg) scale(.75) !important;z-
 html.red .fan-card>.quad-item>*{zoom:.86}
 
 /* ---- results page: each card type carries its own bright metal (one metal per frame) ---- */
-html.red .fan-hand>.fan-card:nth-child(1)>.quad-item{background-image:url(img/results/cord-champagne-188x300.webp?v=27) !important}
-html.red .fan-hand>.fan-card:nth-child(2)>.quad-item{background-image:url(img/results/cord-chrome-188x300.webp?v=27) !important}
-html.red .fan-hand>.fan-card:nth-child(3)>.quad-item{background-image:url(img/results/cord-platinum-188x300.webp?v=27) !important}
-html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background-image:url(img/results/cord-pearl-107x204.webp?v=27) !important}
-html.red #resultsWrap .xcard.xtl>i{background-image:url(img/results/cord-pearl-107x204.webp?v=27) !important}
+html.red .fan-hand>.fan-card:nth-child(1)>.quad-item{background-image:url(img/results/cord-pearl-188x300.webp?v=28) !important}
+html.red .fan-hand>.fan-card:nth-child(2)>.quad-item{background-image:url(img/results/cord-pearl-188x300.webp?v=28) !important}
+html.red .fan-hand>.fan-card:nth-child(3)>.quad-item{background-image:url(img/results/cord-pearl-188x300.webp?v=28) !important}
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background-image:url(img/results/cord-pearl-107x204.webp?v=28) !important}
+html.red #resultsWrap .xcard.xtl>i{background-image:url(img/results/cord-pearl-107x204.webp?v=28) !important}
 
 /* the names (Ava, Leo) and the Globe caption were near-black on the black ground and could not be read */
 html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl,html.red #resultsWrap .xcap{color:#f4efe6 !important;-webkit-text-fill-color:#f4efe6 !important}
