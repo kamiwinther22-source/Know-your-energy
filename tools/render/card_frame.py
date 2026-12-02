@@ -79,9 +79,9 @@ lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0
 inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
 nt.links.new(lw.outputs['Facing'], inv.inputs[1])
 pr = nt.nodes.new('ShaderNodeValToRGB'); pe = pr.color_ramp.elements; B = E('BODY', 0.92)
-pe[0].position = 0.0; pe[0].color = (0.88 * B, 0.89 * B, 0.91 * B, 1)      # cool edge
+pe[0].position = 0.0; pe[0].color = (E('PE0R', 0.80) * B, E('PE0G', 0.90) * B, E('PE0B', 0.92) * B, 1)      # cool edge
 pe[1].position = 1.0; pe[1].color = (1.02 * B, 1.02 * B, 1.03 * B, 1)      # lit centre
-e2 = pr.color_ramp.elements.new(0.34); e2.color = (1.0 * B, 0.98 * B, 0.985 * B, 1)  # faint rose overtone
+e2 = pr.color_ramp.elements.new(0.34); e2.color = (1.0 * B, E('PE2G', 0.93) * B, E('PE2B', 0.94) * B, 1)  # faint rose overtone
 nt.links.new(inv.outputs['Value'], pr.inputs['Fac']); nt.links.new(pr.outputs['Color'], PEARL.inputs['Base Color'])
 ca = nt.nodes.new('ShaderNodeVertexColor'); ca.layer_name = 'reg'
 sep = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(ca.outputs['Color'], sep.inputs['Color'])
