@@ -479,3 +479,52 @@ html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note{font-size:2
 html.red #resultsWrap .xpass .pl{font-size:22px !important}
 html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link{font-size:24px !important}
 html.red .site-foot,html.red .site-foot a{font-size:16px !important;white-space:nowrap}
+
+
+/* ================= results page look ================= */
+html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h,html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl{color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important}
+/* ---- results page: ribbon frames. The frame image is the card's background; the white face sits BEHIND it (negative z-index), so the ribbon is always in front. ---- */
+html.red .fan-card>.quad-item{background:url(img/results/cord-champ-188x300.webp?v=70) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-champ-107x204.webp?v=70) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-card,html.red .fan-reading{isolation:isolate}
+html.red .fan-card>.quad-item::before,html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{display:block !important;content:"" !important;position:absolute !important;inset:12px !important;background:#fff !important;border-radius:16px !important;clip-path:none !important;box-shadow:none !important;z-index:-1 !important}
+html.red .fan-card>.quad-item{padding:34px 32px 24px !important}
+html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-champ-107x204.webp?v=70) 0 0/100% 100% no-repeat !important;clip-path:none !important;z-index:3 !important;pointer-events:none}
+html.red #resultsWrap .xcard>b{margin:12px !important;height:176px !important;border-radius:16px !important;clip-path:none !important;padding:8px 6px 4px !important;position:relative;z-index:2}
+html.red #resultsWrap .xcard::after{display:none !important}
+
+html.red .fan-card>.quad-item::after,html.red .fan-reading>.panel-auto::after,html.red .fan-reading>.panel-error::after{display:none !important}
+/* larger cards at their real size: no zoom, no filter over text */
+html.red .fan-hand{width:360px !important;height:332px !important;margin:0 auto !important}
+html.red .fan-card{width:180px !important;height:288px !important}
+html.red .fan-card:nth-child(1){left:16px !important}
+html.red .fan-card:nth-child(2){left:80px !important}
+html.red .fan-card:nth-child(3){left:144px !important}
+html.red .fan-card>.quad-item{padding:32px 30px 20px !important}
+/* the words on the cards: larger, so they read at a glance. charts untouched */
+html.red .fan-card .quad-item .quad-title{font-size:12.5px !important}
+html.red .fan-card .quad-item .dpr{font-size:14px !important}
+html.red .fan-card .quad-item .dprl{font-size:11.5px !important}
+html.red .fan-card .quad-item .dpsec{font-size:11px !important}
+html.red .fan-card .quad-item .dpdef{font-size:11.5px !important}
+html.red .fan-card .quad-item .glyph{font-size:15px !important}
+html.red .fan-card .quad-item .birthdate-row .dprl{font-size:10px !important}
+html.red .fan-card .quad-item .birthdate-row .dprv{font-size:11.5px !important}
+html.red #resultsWrap,html.red #resultsWrap *{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+/* Reading / Timeline text */
+html.red .xacts .fan-reading .dph{font-size:13px !important}
+html.red .xacts .fan-reading .reading-tap-hint{font-size:12px !important;white-space:nowrap !important;letter-spacing:0 !important}
+html.red #resultsWrap .xcard .cap{font-size:12px !important}
+html.red #resultsWrap .xcard .ln{font-size:12px !important;letter-spacing:.05em !important;white-space:nowrap !important}
+/* the Globe in the middle of Reading and Timeline; its words below; space around the middle row */
+html.red .xacts>.xglobe{position:relative !important;height:210px !important}
+html.red .xacts>.xglobe canvas{position:absolute !important;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;margin:0 !important}
+html.red .xacts>.xglobe .gl{position:absolute;left:0;right:0;top:calc(50% + 82px);margin:0}
+html.red .xacts>.xglobe .xcap{position:absolute;left:-6px;right:-6px;top:calc(50% + 122px);margin:0}
+html.red .fan-actions{padding:56px 8px 96px !important}
+/* no black outline around the Reading and Timeline faces; labels that stay whole words */
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error,html.red #resultsWrap .xcard>b{border:0 !important;outline:0 !important;box-shadow:none !important}
+html.red .fan-card .quad-item .birthdate-row .dprl{font-size:9.5px !important;word-break:keep-all !important;overflow-wrap:normal !important;hyphens:none !important}
+html.red .fan-card .quad-item .stage-range{font-size:10px !important}
+/* every word visible on the cards is at least 11px */
+html.red .fan-card .quad-item .gate-chip,html.red .fan-card .quad-item .dprl.term,html.red .fan-card .quad-item .stage-range{font-size:11px !important}
