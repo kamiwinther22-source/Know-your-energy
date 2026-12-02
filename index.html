@@ -987,6 +987,8 @@ html.red .submit-wrap{padding-bottom:14px}
 
 <style id="fanCss">
 /* Results page: a fan of three cards per person in the front page's angled silver frames, on the black ground. */
+html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="block"]) body{background-color:#021b1d !important}
+html.red:has(#resultsWrap[style*="block"]) body{background:radial-gradient(ellipse 100% 70% at 55% 30%,#0a4a47 0%,#053333 45%,#021b1d 100%) fixed,#021b1d !important}
 #resultsWrap .ttl{color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important;text-shadow:none !important}
 #resultsWrap .r-note,#resultsWrap p,#resultsWrap a,#resultsWrap .bottom-btns *:not(.side-btn){color:#fff !important}
 .main-grid.fan-grid{display:block;max-width:420px;width:100%;margin:0 auto}
@@ -3303,39 +3305,14 @@ function topBtn(label, onclick, icon, gridPos, id) {
 }
 
 
-// The small card's at-a-glance face: one main fact, then two supporting facts, in the same place on every card so two people's cards can be compared top to bottom.
-function glanceHtml(kind, person) {
-  try {
-    const t = `<div class="qg-t">${escapeHtml(kind)}</div>`;
-    const cls = kind === "Human Design" ? "qg-hd" : kind === "Astrology" ? "qg-as" : "qg-nu";
-    const row = (k, v, first) => (v === undefined || v === null || v === "") ? "" : `<div class="${first ? "qg-row qg-first" : "qg-row"}"><span class="qg-k">${escapeHtml(k)}</span><span class="qg-v">${escapeHtml(String(v))}</span></div>`;
-    let rows = "";
-    if (kind === "Numerology") {
-      const n = person.numerology; if (!n) return "";
-      rows = row("Life Path", n.lifePath, true) + row("Expression", n.expression) + row("Soul Urge", n.soulUrge) + row("Personality", n.personality) + row("Maturity", n.maturity) + row("Essence", n.essenceCycle && n.essenceCycle.value) + row("Year", n.personalYear) + row("Month", n.personalMonth);
-    } else if (kind === "Astrology") {
-      const a = person.astro; if (!a || a.error) return "";
-      const by = {}; (a.planets || []).forEach(p => { if (p.name) by[p.name] = p; });
-      const sg = n => by[n] && by[n].sign;
-      rows = row("Sun", sg("Sun"), true) + row("Moon", sg("Moon")) + row("Rise", a.ascendant && a.ascendant.sign) + row("Merc", sg("Mercury")) + row("Venus", sg("Venus")) + row("Mars", sg("Mars")) + row("Jup", sg("Jupiter")) + row("Sat", sg("Saturn"));
-    } else if (kind === "Human Design") {
-      const h = person.hd; if (!h || h.error) return "";
-      const cross = (/\(([^)]*)\)/.exec(h.incarnation_cross || "") || [])[1];
-      rows = row("Type", h.type, true) + row("Profile", h.profile) + row("Auth", (h.authority || "").split(/\s*[-\u2013\u2014]\s*/)[0]) + row("Cross", cross) + row("Gates", h.gates && h.gates.length);
-    } else return "";
-    return `<div class="quad-glance ${cls}">${t}${rows}</div>`;
-  } catch (e) {}
-  return "";
-}
-
-function quadItem(nm, sys, rows, preHtml, wheelSvg, rowNum, glance) {
+function quadItem(nm, sys, rows, preHtml, wheelSvg, rowNum) {
   const idx = cardRegistry.push({
     title: nm + " · " + sys,
     rows: rows,
     preHtml: preHtml
   }) - 1;
   const wheelHtml = wheelSvg ? `<div class="quad-wheel">${wheelSvg}</div>` : "";
-  return `<div class="quad-item" style="grid-row:${rowNum};" data-card-idx="${idx}"><div class="quad-title">${escapeHtml(nm)} · ${sys}</div>${glance || ""}${wheelHtml}<div class="dplist">${rows}</div></div>`;
+  return `<div class="quad-item" style="grid-row:${rowNum};" data-card-idx="${idx}"><div class="quad-title">${escapeHtml(nm)} · ${sys}</div>${wheelHtml}<div class="dplist">${rows}</div></div>`;
 }
 
 function reportSlot(names, cardNames, report, reportError, rowNum, usedFallback, pending, fallbackReason) {
@@ -3502,7 +3479,7 @@ function getAgeAtDateClient(dob, dateStr) {
 }
 
 function personRow(person, rowNum, personIdx) {
-  return quadItem(person.first, "Astrology", ar(person.astro, person.astroError), wheelWrap(person.astro), astroWheelSVG(person.astro), rowNum, glanceHtml("Astrology", person)) + quadItem(person.first, "Numerology", nr(person.numerology), dateExplorerControl(personIdx), null, rowNum, glanceHtml("Numerology", person)) + quadItem(person.first, "Human Design", hdr(person.hd, person.hdError), hdWheelWrap(person.hd), hdBodygraphSVG(person.hd), rowNum, glanceHtml("Human Design", person));
+  return quadItem(person.first, "Astrology", ar(person.astro, person.astroError), wheelWrap(person.astro), astroWheelSVG(person.astro), rowNum) + quadItem(person.first, "Numerology", nr(person.numerology), dateExplorerControl(personIdx), null, rowNum) + quadItem(person.first, "Human Design", hdr(person.hd, person.hdError), hdWheelWrap(person.hd), hdBodygraphSVG(person.hd), rowNum);
 }
 
 const SAVED_RESULT_KEY = "kye_lastResult";
