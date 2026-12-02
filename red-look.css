@@ -502,17 +502,20 @@ html.red .fan-card{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0
 html.red #resultsWrap .xcard,html.red .fan-reading{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0 4px 4px rgba(0,8,8,.6)) !important}
 
 /* ---- the fan: bigger cards, smaller card text so more shows, and all three cards share ONE pivot: their corners sit on top of each other, and the spread comes only from the rotation ---- */
-html.red .fan-hand{width:358px !important;height:276px !important;margin:0 auto !important}
-/* a stack of three: the middle card stays straight; the back card (Human Design) is pulled left and down, the front card (Astrology) right and down, by the same angle, so both sides sit at the same height */
-html.red .fan-card{width:188px !important;height:300px !important;left:85px !important;top:-76px !important;transform-origin:50% 100% !important}
-html.red .fan-card:nth-child(1){transform:rotate(-40deg) scale(.7) !important;z-index:1}
-html.red .fan-card:nth-child(2){transform:rotate(0deg) scale(.7) !important;z-index:2}
-html.red .fan-card:nth-child(3){transform:rotate(40deg) scale(.7) !important;z-index:3}
+html.red .fan-hand{width:358px !important;height:292px !important;margin:0 auto !important}
+/* a stack pulled apart: the middle card straight and on top (fully readable); the back card (Human Design) pulled left and down, the other right and down, by the same angle, so both sides sit at the same height */
+html.red .fan-card{width:188px !important;height:300px !important;left:85px !important;top:-61px !important;transform-origin:50% 100% !important}
+html.red .fan-card:nth-child(1){transform:rotate(-38deg) scale(.75) !important;z-index:1}
+html.red .fan-card:nth-child(2){transform:rotate(0deg) scale(.75) !important;z-index:3}
+html.red .fan-card:nth-child(3){transform:rotate(38deg) scale(.75) !important;z-index:2}
 html.red .fan-card>.quad-item>*{zoom:.86}
 
 /* ---- results page: each card type carries its own bright metal (one metal per frame) ---- */
-html.red .fan-hand>.fan-card:nth-child(1)>.quad-item{background-image:url(img/results/cord-champagne-188x300.webp?v=25) !important}
-html.red .fan-hand>.fan-card:nth-child(2)>.quad-item{background-image:url(img/results/cord-chrome-188x300.webp?v=25) !important}
-html.red .fan-hand>.fan-card:nth-child(3)>.quad-item{background-image:url(img/results/cord-platinum-188x300.webp?v=25) !important}
-html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background-image:url(img/results/cord-pearl-107x204.webp?v=25) !important}
-html.red #resultsWrap .xcard.xtl>i{background-image:url(img/results/cord-platinum-107x204.webp?v=25) !important}
+html.red .fan-hand>.fan-card:nth-child(1)>.quad-item{background-image:url(img/results/cord-champagne-188x300.webp?v=27) !important}
+html.red .fan-hand>.fan-card:nth-child(2)>.quad-item{background-image:url(img/results/cord-chrome-188x300.webp?v=27) !important}
+html.red .fan-hand>.fan-card:nth-child(3)>.quad-item{background-image:url(img/results/cord-platinum-188x300.webp?v=27) !important}
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background-image:url(img/results/cord-pearl-107x204.webp?v=27) !important}
+html.red #resultsWrap .xcard.xtl>i{background-image:url(img/results/cord-pearl-107x204.webp?v=27) !important}
+
+/* the names (Ava, Leo) and the Globe caption were near-black on the black ground and could not be read */
+html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl{color:#f4efe6 !important;-webkit-text-fill-color:#f4efe6 !important}
