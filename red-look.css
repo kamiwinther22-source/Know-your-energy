@@ -484,15 +484,17 @@ html.red .site-foot,html.red .site-foot a{font-size:19px !important;white-space:
 html.red #resultsWrap .xcap{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:20px !important;line-height:1.25 !important}
 html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:17px !important}
 
-/* ---- results page: twisted gold cord frames (two touching strands winding all the way round, path-traced in the first page's studio); very rounded corners ---- */
-html.red .fan-card>.quad-item{background:url(img/results/cord-188x300.webp?v=3) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
-html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-107x204.webp?v=3) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
-html.red .fan-card>.quad-item::before{display:block !important;content:"" !important;position:absolute !important;inset:26px !important;background:#fff !important;border-radius:14px !important;clip-path:none !important;box-shadow:none !important;z-index:0 !important}
-html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{display:block !important;content:"" !important;position:absolute !important;inset:20px !important;background:#fff !important;border-radius:12px !important;clip-path:none !important;box-shadow:none !important;z-index:0 !important}
+/* ---- results page: ribbon frames. The frame image is the card's background; the white face sits BEHIND it (negative z-index), so the ribbon is always in front. ---- */
+html.red .fan-card>.quad-item{background:url(img/results/cord-188x300.webp?v=22) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-107x204.webp?v=22) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-card,html.red .fan-reading{isolation:isolate}
+html.red .fan-card>.quad-item::before,html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{display:block !important;content:"" !important;position:absolute !important;inset:12px !important;background:#fff !important;border-radius:16px !important;clip-path:none !important;box-shadow:none !important;z-index:-1 !important}
 html.red .fan-card>.quad-item{padding:34px 32px 24px !important}
-html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-107x204.webp?v=3) 0 0/100% 100% no-repeat !important;clip-path:none !important}
-html.red #resultsWrap .xcard>b{margin:20px !important;height:160px !important;border-radius:12px !important;clip-path:none !important;padding:4px 2px 2px !important}
-html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h{background:linear-gradient(180deg,#a8ecff 0%,#38c0f5 40%,#0f7fd6 64%,#38c0f5 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
+html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-107x204.webp?v=22) 0 0/100% 100% no-repeat !important;clip-path:none !important;z-index:3 !important;pointer-events:none}
+html.red #resultsWrap .xcard>b{margin:12px !important;height:176px !important;border-radius:16px !important;clip-path:none !important;padding:8px 6px 4px !important;position:relative;z-index:2}
+html.red #resultsWrap .xcard::after{display:none !important}
+html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl,html.red #resultsWrap .xcap,html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a,html.red .site-foot,html.red .site-foot a{color:#1d1b1e !important;-webkit-text-fill-color:#1d1b1e !important}
+html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h{background:linear-gradient(180deg,#3ba8c5 0%,#1168a6 50%,#152f60 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
 /* bold: a large headline, and cards that float (a long soft shadow plus a tight contact shadow, one light direction) */
 html.red #resultsWrap .ttl{font-size:46px !important;line-height:1.1 !important;padding:2px 0 8px !important}
 html.red #resultsWrap .xpass .h{font-size:50px !important;line-height:1.05 !important;padding:4px 0 6px !important}
@@ -506,5 +508,3 @@ html.red .fan-card:nth-child(1){transform:rotate(-15deg) !important;z-index:1}
 html.red .fan-card:nth-child(2){transform:rotate(0deg) !important;z-index:2}
 html.red .fan-card:nth-child(3){transform:rotate(15deg) !important;z-index:3}
 html.red .fan-card>.quad-item>*{zoom:.86}
-/* the old shine sweep was clipped to the cut-corner shape; with the cut corners gone it shows as a rectangle, so it is off */
-html.red .fan-card>.quad-item::after,html.red .fan-reading>.panel-auto::after,html.red #resultsWrap .xcard::after{display:none !important}

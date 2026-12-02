@@ -12,7 +12,7 @@ def tones(path):
         lo, hi = np.percentile(Lp, [max(p - 3, 0), min(p + 3, 100)]); out.append(px[(Lp >= lo) & (Lp <= hi)].mean(0) * 255)
     return out
 def ramp(T, t):
-    stops = [(0, T[0]), (.22, T[1]), (.52, T[2]), (.62, T[3]), (.68, T[4]), (.9, T[5]), (1, T[5])]
+    import os; C = int(os.environ.get('CAP', 5)); stops = [(0, T[0]), (.22, T[1]), (.52, T[2]), (.62, T[min(3, C)]), (.68, T[min(4, C)]), (.9, T[C]), (1, T[C])]     # CAP = highest gem tone used (4 keeps the ribbon darker than the white face)
     for (a, ca), (b, cb) in zip(stops, stops[1:]):
         if a <= t <= b: u = (t - a) / (b - a); return tuple(int(v) for v in ca + (cb - ca) * u)
     return tuple(int(v) for v in T[5])
