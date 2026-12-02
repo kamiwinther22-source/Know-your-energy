@@ -473,38 +473,9 @@ html.red #resultsWrap .xlinks.xprint a,html.red #resultsWrap .xlinks.xnew a{flex
 html.red #resultsWrap .xlinks.xnew{margin-top:34px !important}
 
 /* ---- results page, below the charts: Libre Baskerville for all the reading text (the owner asked for a different font). ---- */
-html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red .site-foot,html.red .site-foot a{font-family:'Cormorant Garamond',Georgia,serif !important;font-style:normal !important;font-weight:500 !important}
-html.red #resultsWrap .xpass .s{font-size:30px !important;line-height:1.3 !important}
-html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note{font-size:25px !important;line-height:1.4 !important}
-html.red #resultsWrap .xpass .pl{font-size:26px !important}
-html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link{font-size:28px !important}
-html.red .site-foot,html.red .site-foot a{font-size:19px !important;white-space:nowrap}
-
-/* ---- results page: the remaining heavy type brought into the same light, high-contrast serif as the reading text ---- */
-html.red #resultsWrap .xcap{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:20px !important;line-height:1.25 !important}
-html.red #resultsWrap .tiny-contact,html.red #resultsWrap .tiny-contact a{font-family:'Cormorant Garamond',Georgia,serif !important;font-weight:600 !important;font-size:17px !important}
-
-/* ---- results page: twisted gold cord frames (two touching strands winding all the way round, path-traced in the first page's studio); very rounded corners ---- */
-html.red .fan-card>.quad-item{background:url(img/results/cord-188x300.webp?v=3) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
-html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-107x204.webp?v=3) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
-html.red .fan-card>.quad-item::before{display:block !important;content:"" !important;position:absolute !important;inset:26px !important;background:#fff !important;border-radius:14px !important;clip-path:none !important;box-shadow:none !important;z-index:0 !important}
-html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{display:block !important;content:"" !important;position:absolute !important;inset:20px !important;background:#fff !important;border-radius:12px !important;clip-path:none !important;box-shadow:none !important;z-index:0 !important}
-html.red .fan-card>.quad-item{padding:34px 32px 24px !important}
-html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-107x204.webp?v=3) 0 0/100% 100% no-repeat !important;clip-path:none !important}
-html.red #resultsWrap .xcard>b{margin:20px !important;height:160px !important;border-radius:12px !important;clip-path:none !important;padding:4px 2px 2px !important}
-html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h{background:linear-gradient(180deg,#a8ecff 0%,#38c0f5 40%,#0f7fd6 64%,#38c0f5 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
-/* bold: a large headline, and cards that float (a long soft shadow plus a tight contact shadow, one light direction) */
-html.red #resultsWrap .ttl{font-size:46px !important;line-height:1.1 !important;padding:2px 0 8px !important}
-html.red #resultsWrap .xpass .h{font-size:50px !important;line-height:1.05 !important;padding:4px 0 6px !important}
-html.red .fan-card{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0 4px 4px rgba(0,8,8,.6))}
-html.red #resultsWrap .xcard,html.red .fan-reading{filter:drop-shadow(0 22px 20px rgba(0,8,8,.55)) drop-shadow(0 4px 4px rgba(0,8,8,.6)) !important}
-
-/* ---- the fan: bigger cards, smaller card text so more shows, and all three cards share ONE pivot: their corners sit on top of each other, and the spread comes only from the rotation ---- */
-html.red .fan-hand{width:358px !important;height:344px !important;margin:0 auto !important}
-html.red .fan-card{width:188px !important;height:300px !important;left:85px !important;top:14px !important;transform-origin:50% 135% !important}
-html.red .fan-card:nth-child(1){transform:rotate(-15deg) !important;z-index:1}
-html.red .fan-card:nth-child(2){transform:rotate(0deg) !important;z-index:2}
-html.red .fan-card:nth-child(3){transform:rotate(15deg) !important;z-index:3}
-html.red .fan-card>.quad-item>*{zoom:.86}
-/* the old shine sweep was clipped to the cut-corner shape; with the cut corners gone it shows as a rectangle, so it is off */
-html.red .fan-card>.quad-item::after,html.red .fan-reading>.panel-auto::after,html.red #resultsWrap .xcard::after{display:none !important}
+html.red #resultsWrap .xpass .s,html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note,html.red #resultsWrap .xpass .pl,html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link,html.red .site-foot,html.red .site-foot a{font-family:'Libre Baskerville',Georgia,serif !important;font-style:normal !important;font-weight:400 !important}
+html.red #resultsWrap .xpass .s{font-size:26px !important;line-height:1.4 !important}
+html.red #resultsWrap .xpass .pol,html.red #resultsWrap .xpass .note{font-size:21px !important;line-height:1.55 !important}
+html.red #resultsWrap .xpass .pl{font-size:22px !important}
+html.red #resultsWrap .device-note p,html.red #resultsWrap .device-note .util-link{font-size:24px !important}
+html.red .site-foot,html.red .site-foot a{font-size:16px !important;white-space:nowrap}
