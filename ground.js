@@ -77,6 +77,9 @@ float F(vec2 p){
 }
 float H(vec2 p,out vec2 g){float e=1.;g=vec2(F(p+vec2(e,0.))-F(p-vec2(e,0.)),F(p+vec2(0.,e))-F(p-vec2(0.,e)))/(2.*e);return F(p);}
 `},
+/* H: smooth polished metal, no pattern. The depth comes only from one large curved sheet under a studio light: a sharp highlight and a reflection sweep. */
+h:{color:'#0c9a6c',rough:.05,env:.32,key:[.55,.4],macro:0,fn:`
+float H(vec2 p,out vec2 g){g=vec2(GX0+AX*(p.x/uSize.x-.5),GY0+AY*(p.y/uSize.y-.5));return 0.;}`},
 /* C: stepped, fluted Art-Deco sunburst on polished platinum: terraces stepped down from the top of the page, cut by radial flutes. */
 c:{color:'#8fb8f0',rough:.06,env:1.5,key:[1.4,1.0],fn:`
 float H(vec2 p,out vec2 g){
@@ -97,7 +100,7 @@ float H(vec2 p,out vec2 g){
 };
 
 export async function renderGround(kind,W,H,PR,maskCanvas,opt){opt=opt||{};
-  const S=SURF[kind];if(!S)return null;
+  const S0=SURF[kind];if(!S0)return null;const S=Object.assign({},S0);if(opt.hp){const [a,b,c,d]=opt.hp;S.fn=S.fn.replace('GX0',a.toFixed(3)).replace('GY0',b.toFixed(3)).replace('AX',c.toFixed(3)).replace('AY',d.toFixed(3));}else if(kind==='h'){S.fn=S.fn.replace('GX0','0.').replace('GY0','0.').replace('AX','0.').replace('AY','0.');}
   const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.setPixelRatio(1);renderer.setSize(Math.round(W*PR),Math.round(H*PR),false);
@@ -133,7 +136,7 @@ float H(vec2 p,out vec2 g){float h=H0(p,g);g+=${S.macro===0?0:1}.*vec2(.30*sin(p
 }
 
 /* preview: load the real page with ?ground=a|b|c and the ground replaces the page's background */
-const m=location.search.match(/[?&]ground=([abcdefg])\b/);
+const m=location.search.match(/[?&]ground=([abcdefgh])\b/);
 if(m){
   window.__kyeGround=async()=>{await go();};
   const go=async()=>{
@@ -156,6 +159,9 @@ if(m){
       const st=document.createElement('style');
       st.textContent=`html.red,html.red body,html.red:not(:has(#resultsWrap[style*="block"])) body,html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="block"]) body{background:#05122e url(${url}) 0 0/100% 100% no-repeat !important}`+(new URLSearchParams(location.search).get('ink')?`#resultsWrap .ttl,#resultsWrap .fan-name,#resultsWrap .xglobe *,#resultsWrap .xpass,#resultsWrap .xpass *,#resultsWrap .bottom-btns,#resultsWrap .bottom-btns *{color:#031640 !important;-webkit-text-fill-color:#031640 !important}`:'');
       document.head.appendChild(st);
+      {const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=60;c.height=300;const x=c.getContext('2d');x.drawImage(im,0,0,60,300);const d=x.getImageData(0,0,60,300).data,L=[];
+        for(let i=0;i<d.length;i+=4){const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};L.push(.2126*f(d[i])+.7152*f(d[i+1])+.0722*f(d[i+2]));}
+        L.sort((a,b)=>a-b);window.__lum={min:L[0],p50:L[L.length>>1],p95:L[Math.floor(L.length*.95)],max:L[L.length-1]};};im.src=url;}
     }catch(e){console.error('ground failed',e);}
   };
   if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',()=>setTimeout(go,300));
