@@ -27,9 +27,12 @@ face = F & (d >= BW)
 S = 10.0 / Wpx * 0.01 * 100 / 10   # not used; cm per source pixel below
 CM = 7.52 / Wpx                    # card is 7.52 cm wide
 rise = RISE * Wpx * CM
-_e = E('EDGE', 0.22)                      # share of the band width that rolls off at each side; the middle is flat
-_t = np.clip(np.minimum(U, 1 - U) / _e, 0, 1)
-prof = _t * _t * (3 - 2 * _t)
+if os.environ.get('PROF', 'flat') == 'round':   # one continuous rounded cross-section: no plateau, no creases
+    prof = np.sin(np.pi * np.clip(U, 0, 1)) ** E('PW', 0.9)
+else:
+    _e = E('EDGE', 0.22)
+    _t = np.clip(np.minimum(U, 1 - U) / _e, 0, 1)
+    prof = _t * _t * (3 - 2 * _t)
 fz = rise * FACE_Z
 tt = np.clip((d - BW) / (0.30 * Wpx), 0, 1); dome = E('DOME', 0.30) * rise * (tt * tt * (3 - 2 * tt))
 Z = np.where(band, fz + (rise - fz) * prof, np.where(face, fz + dome, 0.0))
@@ -74,7 +77,7 @@ def principled(**kw):
     b = nt.nodes.new('ShaderNodeBsdfPrincipled')
     for k, v in kw.items(): b.inputs[k.replace('_', ' ')].default_value = v
     return b
-METAL = principled(Base_Color=(E('MR_', 0.97), E('MG_', 0.80), E('MB_', 0.50), 1), Metallic=1.0, Roughness=E('MR', 0.09))
+METAL = principled(Base_Color=(E('MR_', 0.97), E('MG_', 0.80), E('MB_', 0.50), 1), Metallic=E('METAL', 1.0), Roughness=E('MR', 0.09), Coat_Weight=E('COAT', 0.0), Coat_Roughness=0.35, Sheen_Weight=E('SHEEN', 0.0), Sheen_Roughness=0.5)
 PEARL = principled(Base_Color=(0.9, 0.9, 0.9, 1), Metallic=0.0, Roughness=0.17, Subsurface_Weight=0.3, Subsurface_Scale=0.004,
                    Subsurface_Radius=(1.0, 0.55, 0.45), Coat_Weight=0.5, Coat_Roughness=0.07, Coat_IOR=1.6, Sheen_Weight=0.2, Sheen_Roughness=0.4)
 lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
@@ -110,10 +113,21 @@ def area(name, loc, w_, h_, power, tgt=(0, 0, 0)):
     from mathutils import Vector
     o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 Hc = 7.52 * Hpx / Wpx
-area('key_top',  (-7, 11, 26), 16, 10, E('KEY', 3200) * LK)
-area('strip_L',  (-17, 2, 9),   4, 22, E('SL', 2600) * LK)
-area('strip_R',  (18, -4, 8),   4, 22, E('SR', 1900) * LK)
-area('rim',      (9, -15, 14),  8, 5,  E('RIM', 1800) * LK)
-area('front',    (0, 0, 40),    22, 30, E('FR', 700) * LK)
+MODE = os.environ.get('LIGHTS', 'A')
+def area_c(name, loc, w_, h_, power, color):
+    area(name, loc, w_, h_, power); sc.objects[name].data.color = color
+if MODE == 'C':    # one large soft key light from the LOWER RIGHT (shade falls to the upper left); neutral pearl, no tinted fills
+    area('key_lr', (24, -18, 16), 34, 34, E('KLR', 2500) * LK)
+    area('top_fill', (0, 14, 30), 18, 12, E('TF', 60) * LK)
+elif MODE == 'A':    # grazing light from the LOWER RIGHT: a long soft band sweeps up the face; teal bounce from the green ground below
+    area('graze',  (22, -16, 7),  6, 30, E('GZ', 3200) * LK)
+    area('top_fill', (0, 14, 30), 18, 12, E('TF', 260) * LK)
+    area_c('bounce', (-6, -22, 4), 20, 6, E('BN', 700) * LK, (0.35, 1.0, 0.9))
+    area('front', (0, 0, 40), 22, 30, E('FR', 700) * LK)
+elif MODE == 'B':  # light rising from the BOTTOM EDGE (like the first page's glow off the ground), plus a thin cool rim from the right
+    area('rise',   (0, -20, 6),   26, 5, E('RS', 3600) * LK)
+    area_c('rimR', (20, 2, 10),   3, 24, E('RR', 900) * LK, (0.8, 1.0, 1.0))
+    area('top_fill', (0, 14, 30), 18, 12, E('TF', 200) * LK)
+    area('front', (0, 0, 40), 22, 30, E('FR', 700) * LK)
 sc.render.filepath = OUT; bpy.ops.render.render(write_still=True)
 print('done', OUT)
