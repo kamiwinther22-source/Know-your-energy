@@ -117,7 +117,7 @@ MODE = os.environ.get('LIGHTS', 'A')
 def area_c(name, loc, w_, h_, power, color):
     area(name, loc, w_, h_, power); sc.objects[name].data.color = color
 if MODE == 'C':    # one large soft key light from the LOWER RIGHT (shade falls to the upper left); neutral pearl, no tinted fills
-    area('key_lr', (24, -18, 16), 34, 34, E('KLR', 2500) * LK)
+    area('key_lr', (E('KX', 15), E('KY', -11), E('KZ', 26)), 34, 34, E('KLR', 2500) * LK)
     area('top_fill', (0, 14, 30), 18, 12, E('TF', 60) * LK)
 elif MODE == 'A':    # grazing light from the LOWER RIGHT: a long soft band sweeps up the face; teal bounce from the green ground below
     area('graze',  (22, -16, 7),  6, 30, E('GZ', 3200) * LK)
