@@ -17,7 +17,7 @@ Never use flat grey as a main, background or large-area colour anywhere (maps, p
 9. **Short messages.** The owner usually does not want the "how". When they ask how something will be done, answer it in full: they ask because earlier threads took cheap shortcuts and they want to know whether it will happen again.
 10. **Test proportionately.** A handful of phone sizes is normal (320x568, 375x629, 390x664, 412x770, 430x739). Test more only when a fit could fail between them.
 11. **If the owner has not ordered it and you decide to do it yourself, say in one line what you are about to do, then stop and wait for yes or no.** Never do unrequested work in the background. This is not a ban on explaining: the owner takes your words as meant and means theirs. If they ask a question, they want the answer to that question. If they ask how, tell them. Do not turn what they said into a blanket statement; keep each rule to what they said, in the context they said it.
-12. **Never ask the owner multiple-choice questions.** The answer is never exactly one of the options. Ask the direct question in plain words and let them answer it. Ask as many questions as it takes to get it right.
+12. **Questions: if the owner told you to do something and it could only mean one thing, do it. Do not ask.** Ask only when it is seriously vague and they could have meant several different things. Then ask the direct question in plain words and let them answer it. Never give multiple-choice options: the answer is never exactly one of them.
 
 ## DESIGN STANCE: show the range, not the average
 The owner is paying for taste and expertise, and said so: "do not give me what the average person wants", "the safe answer is the wrong answer", "I want the full range, with pros and cons".
