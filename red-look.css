@@ -647,3 +647,7 @@ html.red body .fan-card:nth-child(2) .quad-item .stage-pair .dpr{flex-wrap:wrap 
 html.red body .fan-card:nth-child(2) .quad-item .stage-pair .dpr .dprv{order:0 !important;min-width:0 !important;font-size:15px !important}
 html.red body .fan-card:nth-child(2) .quad-item .stage-pair .dpr .dprl{flex:0 1 auto !important;font-size:12.5px !important}
 html.red body .fan-card:nth-child(2) .quad-item .dpr .dprl{overflow-wrap:normal !important;word-break:normal !important;hyphens:none !important;align-self:auto !important}
+/* Form: Calculate key centred. Error boxes: neon violet fill with white text (owner's choice). */
+html.red #formStep .submit-wrap{display:flex;justify-content:center}
+html.red #formStep .submit-wrap .glow-ring{margin:0 auto !important}
+html.red .err,html.red #formStep .err,html.red #hookStep .err{background:#B64DFF !important;color:#fff !important;border:2px solid #E6C2FF !important;font-weight:600 !important}
