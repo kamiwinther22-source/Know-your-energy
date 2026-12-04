@@ -1589,6 +1589,7 @@ async function handleDayReading(request, env, ctx) {
     } catch (error) {
       lastError = error;
       if (error.usage) failed.push(error.usage);
+      console.error(`Day reading attempt ${attempt + 1} received nothing: ${error.message}`);
     }
   }
   const sumUsage = list => list.reduce((t, u) => ({ input_tokens: (t.input_tokens || 0) + (u.input_tokens || 0), output_tokens: (t.output_tokens || 0) + (u.output_tokens || 0), cache_creation_input_tokens: (t.cache_creation_input_tokens || 0) + (u.cache_creation_input_tokens || 0), cache_read_input_tokens: (t.cache_read_input_tokens || 0) + (u.cache_read_input_tokens || 0) }), {});
