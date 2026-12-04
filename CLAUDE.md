@@ -10,7 +10,7 @@
 ## HOW TO WORK (owner). Rules, not taste notes.
 - Never use credits doing anything the owner has not specifically told you to do. The one case where "specifically" does not apply is when they ask for possibilities or things they have not been shown before. Even then, tell them what you are about to do first: for example how many previews you will make, and whether it is on the live page or only a sketch.
 - Do not spend credits on documentation the owner does not want and should not have to read.
-- How you get it done is your choice. Doing it the cheap way is never acceptable. The owner wants a high quality website. Every time you use anything less than the most advanced technique you are able to, you waste their time.
+- How you get it done is your choice. Doing it the cheap way is never acceptable. Cheap CSS gradients, glows and stickers are the cheap way: they read as fake and the owner is sick of seeing them. The owner wants a high quality website. Every time you use anything less than the most advanced technique you are able to, you waste their time.
 - Know exactly what you are doing before you do it, with every single thing, no exception. Do the step-by-step measurement and placement. Do not render over and over in the background: that means you do not know what you are doing, and it wastes their credits.
 - Never show the owner work that has a problem you can name. If you can name it, fix it first. Do not show a list of what is still wrong, and do not bring it broken and ask what to do. The owner cannot fix code. You are the only one who can.
 
