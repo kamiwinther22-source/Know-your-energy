@@ -3991,6 +3991,10 @@ function vd(d) {
   return /^\d{2}\/\d{2}\/\d{4}$/.test(d);
 }
 
+function shortYear(d) {
+  return /^\d{2}\/\d{2}\/\d{1,3}$/.test(d);
+}
+
 const g = id => document.getElementById(id)?.value?.trim() || "";
 
 function showErr(msg) {
@@ -4503,13 +4507,13 @@ async function generate() {
   document.getElementById("err").style.display = "none";
   const p1f = g("p1f"), p1l = g("p1l"), d1 = g("p1d");
   if (!p1f || !p1l || !vd(d1)) {
-    showErr("Please enter first and last name, and date of birth (MM/DD/YYYY).");
+    showErr(p1f && p1l && shortYear(d1) ? "The year must be 4 digits." : "Please enter first and last name, and date of birth (MM/DD/YYYY).");
     return;
   }
   if (isRelational) {
     const p2f = g("p2f"), p2l = g("p2l"), d2 = g("p2d");
     if (!p2f || !p2l || !vd(d2)) {
-      showErr("Please enter first and last name, and date of birth for Person Two.");
+      showErr(p2f && p2l && shortYear(d2) ? "The year must be 4 digits." : "Please enter first and last name, and date of birth for Person Two.");
       return;
     }
   }
