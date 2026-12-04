@@ -1,11 +1,17 @@
 # Read this first
 
-## ABSOLUTES (owner). Rules, not taste notes.
-- The page background is never black and never blue.
-- No grey on the page anywhere. Grey is not a colour choice for anything except adding depth (3D looks), and as a part of silver. It is never used for text or fonts, and never as a main, background or large-area colour: not for a page, a map, a panel, a frame or a block of text. The problem is grey that is not made into silver and is left flat. Silver is metallic, with real light and depth, and is fine.
-- No shadow is ever cast over anything, and the words are always crystal clear. The only shadows allowed are the ones that make an object look 3D, and they sit tight up against the object that casts them. Never a big dark shadow coming from off the page or from somewhere else, over any part of the page or any word, at any size.
-- Do a real render or measurement before building a look change. Do not build with a cheap substitute when you already know it won't hold.
+## LOOK ABSOLUTES (owner). Rules, not taste notes.
+- The background of the website is never black and never blue.
+- No panels go behind words, of any colour. The only boxes are the cards where the charts sit and the cards that hold the reading and the daily timeline.
+- Grey is only for depth on 3D objects and as part of silver. It is never text or fonts, and never a main colour or a background. Grey that is not made into silver and is left flat is never on the page. Silver is metallic, with real light and depth, and is fine.
+- The only shadows are the ones that make an object look 3D, tight up against the object that casts them. No other shadow, and no dark layer, fade or darkened edge, over any part of the page or any word, at any size. The words are always crystal clear.
 - The owner judges grey by eye. Do not run, use or quote any automatic grey score; the owner never asked for one.
+
+## HOW TO WORK (owner). Rules, not taste notes.
+- Know exactly what you are doing before you do it, with every single thing, no exception. Position, size, spacing and light are measured and placed step by step. Never guessed, never a quick stand-in (a CSS gradient, glow or sticker in place of the real thing) that you hope to refine.
+- Do not render over and over in the background by trial and error. If a result is not right, stop. Work out why by measuring. Then make one change. Repeating renders means you do not know what you are doing, and it wastes the owner's credits.
+- The owner cannot see what you are doing and has to hit stop when they cannot tell. Say in one line, in the thread, what you are about to do and what you measured it from. No silent background work.
+- Never show the owner work that has a problem you can name. If you can name it, fix it first. Do not show a list of what is still wrong, and do not bring it broken and ask what to do. The owner cannot fix code. You are the only one who can.
 
 **How to read the owner:** everything they say is information. Apply it to exactly what they said, in the context they said it. Do not widen it and do not narrow it.
 
