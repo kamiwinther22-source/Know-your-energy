@@ -513,7 +513,14 @@
       };
       var have = readSavedDays()[dk]; if (have) { show(have); return; }
       say("Writing your reading for " + lab + ". This takes up to a minute.");
-      loadTransits().then(function (d) { return dayJob(p, iso, computeEvents(p, d), email, q, q ? computeEvents(q, d) : null); }).then(show).catch(function (e) { if (panel.parentNode) say(e && e.message ? e.message : "Something went wrong. Please try again."); });
+      loadTransits().then(function (d) { return dayJob(p, iso, computeEvents(p, d), email, q, q ? computeEvents(q, d) : null); }).then(show).catch(function (e) {
+        if (!panel.parentNode) return;
+        say(e && e.message ? e.message : "Something went wrong. Please try again.");
+        if (e && e.code) return;
+        var again = document.createElement("button"); again.type = "button"; again.className = "tl-chip"; again.id = "tlRetry"; again.textContent = "Try again";
+        again.onclick = function () { readDay(false); };
+        panel.appendChild(again);
+      });
     }
     function showActive() {
       var info = document.getElementById("tlInfo"); if (!info) return; var d = me.selDate, act = me.items.filter(function (it) { return it.a <= d && d < it.b; });
