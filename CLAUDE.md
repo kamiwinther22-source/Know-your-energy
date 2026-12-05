@@ -15,6 +15,9 @@
 - Know exactly what you are doing before you do it, with every single thing, no exception. Do the step-by-step measurement and placement. Do not render over and over in the background: that means you do not know what you are doing, and it wastes their credits.
 - Never show the owner work that has a problem you can name. If you can name it, fix it first. Do not show a list of what is still wrong, and do not bring it broken and ask what to do. The owner cannot fix code. You are the only one who can.
 
+## ALWAYS BUILD FOR THE TWO-PERSON READING FIRST (owner)
+- Always build for the two-person reading first.
+
 **How to read the owner:** everything they say is information. Apply it to exactly what they said, in the context they said it. Do not widen it and do not narrow it.
 
 **Before doing anything, read `HANDOFF.md` (one page).** It has the owner's working rules, what is live, what is decided and what is open.
