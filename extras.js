@@ -452,7 +452,13 @@
       var p = people && people[0], q = people && people[1] || null; if (!p || !p.numerology || !parseDob(p.dob) || (q && !parseDob(q.dob))) return;
       var email = passEmailNowG(); if (!email) return;
       var iso = todayIsoLocal(), k = dayKeyOf(p, iso, q); if (readSavedDays()[k] || window.__dayJobs[k]) return;
-      loadTransits().then(function (d) { return dayJob(p, iso, computeEvents(p, d), email, q, q ? computeEvents(q, d) : null); }).catch(function () {});
+      var tries = 0, start = function () {
+        loadTransits().then(function (d) { return dayJob(p, iso, computeEvents(p, d), email, q, q ? computeEvents(q, d) : null); }).catch(function (e) {
+          // the day reading is asked for the moment the results appear, which can be a moment before the server has noted that this phone's reading is under way: ask again shortly
+          if (e && e.code === "reading_first" && ++tries < 8) setTimeout(function () { if (!readSavedDays()[k] && !window.__dayJobs[k]) start(); }, 2500);
+        });
+      };
+      start();
     } catch (e) {}
   }
 
@@ -512,7 +518,7 @@
         panel.classList.add("full"); panel.innerHTML = head + (r.headline ? "<h3>" + esc(r.headline) + "</h3>" : "") + paras.map(function (s) { return "<p>" + esc(s.trim()) + "</p>"; }).join("") + ((r.references || []).length ? "<details><summary>What this draws on</summary>" + r.references.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join("") + "</details>" : "");
       };
       var have = readSavedDays()[dk]; if (have) { show(have); return; }
-      say("Writing your reading for " + lab + ". This takes up to a minute.");
+      say(window.__dayJobs[dk] ? "Your reading for " + lab + " is already being written. It will appear here when it is ready." : "Writing your reading for " + lab + ". This takes up to a minute.");
       loadTransits().then(function (d) { return dayJob(p, iso, computeEvents(p, d), email, q, q ? computeEvents(q, d) : null); }).then(show).catch(function (e) {
         if (!panel.parentNode) return;
         say(e && e.message ? e.message : "Something went wrong. Please try again.");
