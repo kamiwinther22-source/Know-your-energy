@@ -1584,31 +1584,45 @@ async function handleDayReading(request, env, ctx) {
   } catch (e) {
     return jsonResponse({ error: "The reading could not be set up: " + e.message }, 400);
   }
-  if (!status.active) await env.PASSES.put(claimDay, "1", { expirationTtl: 300 });
-  let result, lastError;
-  const failed = [];
-  for (let attempt = 0; attempt < 2; attempt++) {
+  if (!status.active) await env.PASSES.put(claimDay, "1", { expirationTtl: 900 });
+  // the reading is written whether or not the phone stays connected: the job runs to the end on the server and its result is kept for an hour, where the page collects it
+  const jobId = crypto.randomUUID();
+  await env.PASSES.put(jobKey(jobId), JSON.stringify({ status: "pending" }), { expirationTtl: 3600 });
+  ctx.waitUntil((async () => {
+    let record;
     try {
-      result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT);
-      if (!result.parsed || typeof result.parsed.body !== "string") throw new Error("The reading came back in an unexpected form.");
-      lastError = null;
-      break;
-    } catch (error) {
-      lastError = error;
-      if (error.usage) failed.push(error.usage);
-      console.error(`Day reading attempt ${attempt + 1} received nothing: ${error.message}`);
+      let result, lastError;
+      const failed = [];
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT);
+          if (!result.parsed || typeof result.parsed.body !== "string") throw new Error("The reading came back in an unexpected form.");
+          lastError = null;
+          break;
+        } catch (error) {
+          lastError = error;
+          if (error.usage) failed.push(error.usage);
+          console.error(`Day reading attempt ${attempt + 1} received nothing: ${error.message}`);
+        }
+      }
+      const sumUsage = list => list.reduce((t, u) => ({ input_tokens: (t.input_tokens || 0) + (u.input_tokens || 0), output_tokens: (t.output_tokens || 0) + (u.output_tokens || 0), cache_creation_input_tokens: (t.cache_creation_input_tokens || 0) + (u.cache_creation_input_tokens || 0), cache_read_input_tokens: (t.cache_read_input_tokens || 0) + (u.cache_read_input_tokens || 0) }), {});
+      if (lastError) {
+        if (failed.length) await recordUsage(env, sumUsage(failed), "day");
+        record = { status: "error", error: "The reading could not be written just now. Please try again in a moment.", detail: String(lastError.message || "unknown").slice(0, 400) };
+      } else {
+        await recordUsage(env, result.usage, "day");
+        const report = { headline: String(result.parsed.headline || ""), body: result.parsed.body, references: Array.isArray(result.parsed.references) ? result.parsed.references.map(String) : [] };
+        if (!status.active && !pinned) await env.PASSES.put(pinKey, dateISO, { expirationTtl: 800 * 24 * 3600 });
+        record = { status: "done", report: report };
+      }
+    } catch (e) {
+      console.error(`Day reading job threw: ${e.message}`);
+      record = { status: "error", error: "The reading could not be written just now. Please try again in a moment.", detail: String(e.message || "unknown").slice(0, 400) };
     }
-  }
-  const sumUsage = list => list.reduce((t, u) => ({ input_tokens: (t.input_tokens || 0) + (u.input_tokens || 0), output_tokens: (t.output_tokens || 0) + (u.output_tokens || 0), cache_creation_input_tokens: (t.cache_creation_input_tokens || 0) + (u.cache_creation_input_tokens || 0), cache_read_input_tokens: (t.cache_read_input_tokens || 0) + (u.cache_read_input_tokens || 0) }), {});
-  if (!status.active) await env.PASSES.delete(claimDay);
-  if (lastError) {
-    if (failed.length) ctx.waitUntil(recordUsage(env, sumUsage(failed), "day"));
-    return jsonResponse({ error: "The reading could not be written just now. Please try again in a moment.", detail: String(lastError && lastError.message || "unknown").slice(0, 400) }, 502);
-  }
-  ctx.waitUntil(recordUsage(env, result.usage, "day"));
-  const report = { headline: String(result.parsed.headline || ""), body: result.parsed.body, references: Array.isArray(result.parsed.references) ? result.parsed.references.map(String) : [] };
-  if (!status.active && !pinned) await env.PASSES.put(pinKey, dateISO, { expirationTtl: 800 * 24 * 3600 });
-  return jsonResponse({ report: report, cached: false });
+    try { if (!status.active) await env.PASSES.delete(claimDay); } catch (e) {}
+    await env.PASSES.put(jobKey(jobId), JSON.stringify(record), { expirationTtl: 3600 });
+  })());
+  return jsonResponse({ jobId: jobId }, 202);
 }
 
 // ---- The private owner page (/owner). Nothing on it is public: the page itself holds no data, and the numbers are only

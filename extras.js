@@ -440,9 +440,26 @@
       if (q) { b.person2 = { first: q.first, mid: q.mid, last: q.last, dob: q.dob }; b.astrology2 = astOf(q); b.humanDesign2 = q.hd || null; b.activeCycles2 = cyclesOf(q, qEvents); b.relLabel = typeof relType !== "undefined" ? relType : ""; }
       return b;
     };
-    var send = function (em) { return fetch(api + "/day-reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload(em)) }).then(function (r) { return r.json().then(function (j) { if (!r.ok || j.error) { var er = new Error((j.error || "Something went wrong. Please try again.") + (j.detail ? " Reason: " + j.detail : "")); er.code = j.code; throw er; } return j; }); }); };
-    var timer = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("This is taking longer than expected. Please try again.")); }, 150000); });
-    var go = (email ? send(email) : again().then(send)).catch(function (e) { if (e && e.code === "unlock_needed") return again().then(send); throw e; });
+    var jk = "kye_dayJobId:" + dkey;
+    var fail = function (msg, code, detail) { var er = new Error(msg + (detail ? " Reason: " + detail : "")); er.code = code; return er; };
+    var wait = function (ms) { return new Promise(function (res) { setTimeout(res, ms); }); };
+    // the server keeps writing the reading whether or not this page stays open; the page collects it by its job number, now or on a later visit
+    var collect = function (id) {
+      var look = function () {
+        return fetch(api + "/report-status", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jobId: id }) }).then(function (r) { return r.json().then(function (j) {
+          if (r.status === 404) { try { localStorage.removeItem(jk); } catch (e) {} var gone = new Error("expired"); gone.expired = true; throw gone; }
+          if (j.status === "done") { try { localStorage.removeItem(jk); } catch (e) {} return j; }
+          if (j.status === "error" || j.error) { try { localStorage.removeItem(jk); } catch (e) {} throw fail(j.error || "Something went wrong. Please try again.", j.code, j.detail); }
+          return wait(3000).then(look);
+        }); });
+      };
+      return look();
+    };
+    var send = function (em) { return fetch(api + "/day-reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload(em)) }).then(function (r) { return r.json().then(function (j) { if (!r.ok || j.error) { throw fail(j.error || "Something went wrong. Please try again.", j.code, j.detail); } try { localStorage.setItem(jk, JSON.stringify({ id: j.jobId, t: Date.now() })); } catch (e) {} return collect(j.jobId); }); }); };
+    var timer = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("This is taking longer than expected. Please try again.")); }, 420000); });
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(jk) || "null"); } catch (e) {}
+    var start = function () { return (email ? send(email) : again().then(send)).catch(function (e) { if (e && e.code === "unlock_needed") return again().then(send); throw e; }); };
+    var go = saved && saved.id && Date.now() - saved.t < 3300000 ? collect(saved.id).catch(function (e) { if (e && e.expired) return start(); throw e; }) : start();
     var job = Promise.race([go, timer]).then(function (j) { var r = j.report || {}; keepDay(dkey, r); return r; });
     job.catch(function () { delete window.__dayJobs[dkey]; });
     window.__dayJobs[dkey] = job; return job;
