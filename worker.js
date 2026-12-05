@@ -1079,10 +1079,10 @@ function buildHDConnectionLine(hd1, hd2, name1, name2) {
   }
   if (!electromagnetic.length && !dominance.length && !companionship.length && !compromise.length) return null;
   const lines = [ "Human Design connection (only this two-chart dynamic -- not either person's Type, Strategy, or Authority):" ];
-  if (electromagnetic.length) lines.push(`  Completed together, neither has alone: ${electromagnetic.join("; ")}`);
-  if (dominance.length) lines.push(`  One person's defined channel, fully undefined in the other: ${dominance.join("; ")}`);
-  if (companionship.length) lines.push(`  Fully defined in both: ${companionship.join("; ")}`);
-  if (compromise.length) lines.push(`  One person's defined channel, one gate in the other: ${compromise.join("; ")}`);
+  if (electromagnetic.length) lines.push(`  Electromagnetic (each has one gate, together they complete the channel): ${electromagnetic.join("; ")}`);
+  if (dominance.length) lines.push(`  Dominance (one has the whole channel, the other has neither gate): ${dominance.join("; ")}`);
+  if (companionship.length) lines.push(`  Companionship (both have the whole channel): ${companionship.join("; ")}`);
+  if (compromise.length) lines.push(`  Compromise (one has the whole channel, the other has one of its gates): ${compromise.join("; ")}`);
   return lines.join("\n");
 }
 
@@ -1359,16 +1359,18 @@ You are an expert astrologer and numerologist, and an expert in Human Design whe
   "references": ["Every placement, contact, cycle, and number the reading draws on, short technical shorthand, degrees included, one per entry."]
 }`;
 
-// The same day prompt, for two people: one reading about the relationship on this day, each person named by first name (as in the two-person reading).
-const DAY_RELATIONAL_SYSTEM_PROMPT = DAY_SYSTEM_PROMPT
-  .replace("Check the person's age on the reading date before writing anything about love, dating, or sex. Under 18: none of it, ever.", "Check each person's age on the reading date before writing anything about love, dating, or sex. If either is under 18: none of it, ever.")
-  .replace('1. Address the person as "you" in every sentence. Never their name, never "she/he/her/him/they."', `1. Use each person's first name in every sentence about them. Never a label like "Partner A." Never address either person as "you."`)
-  .replace("State what it produces for this person on this day.", "State what it produces between these two people on this day.")
-  .replace("Describe what the day asks of this person, what comes easier and what comes harder, and what to attend to.", "Describe what the day asks of each of them and of the two of them together, what comes easier and what comes harder between them, and what to attend to.")
-  .replace("### WHAT YOU ARE GIVEN\n- The person's birth chart and, when available, their houses.", "This is one reading about the relationship between the two people on this day, not two separate readings. Describe how the day lands between them.\n\n### WHAT YOU ARE GIVEN\n- Each person's birth chart and, when available, their houses.")
-  .replace("use them to say how the day's points show up for this person, and never spend a paragraph describing them.", "use them to say how the day's points show up between these two people, and never spend a paragraph describing them.")
-  .replace("that completes a channel with one of their gates brings a connection they do not have on their own, for this day only.", "that completes a channel with one of their gates brings a connection they do not have on their own, for this day only. Where one person's gate and the other's gate meet in the sky's gate, say what that does between them.")
-  .replace("with which of them match or complete the person's own gates and channels.", "with which of them match or complete each person's own gates and channels.");
+// The two-person day prompt: one reading about how the two people interact on the date.
+const DAY_RELATIONAL_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Write a reading for two people for the date given.
+
+You are given each person's charts in astrology, numerology and Human Design (some may be missing), their relationship type, and what is active on the date. Read what is active against each person's whole chart, weave the three systems into one picture, and cover everything the data shows about how the two interact that day.
+
+The readers know none of these systems. Write in plain words, with warmth and a little personality. Be specific. Use first names and never "you". Use technical names sparingly. You know the definitions; your job is to say what it all means. When a Human Design connection applies, call it electromagnetic, companionship, dominance or compromise.
+
+Interpret the data by established meanings. Do not make anything up.
+
+Write about romance, dating or sex only in a romantic relationship where both people are 18 or older on that date.
+
+Return one JSON object only: \`body\` (the reading) and \`references\` (short technical shorthand for what the reading draws on).`;
 
 const DAY_SIGNS = [ "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces" ];
 
@@ -1447,13 +1449,13 @@ const DAY_FAST = [ "Moon", "Sun", "Mercury", "Venus", "Mars" ];
 const dayFastOrb = t => t.name === "Moon" ? 3 : 2;
 
 // aspects between the planets in the sky itself, where at least one is a fast planet
-function daySkyAspects(skyPts) {
+function daySkyAspects(skyPts, full) {
   const A = [ [ "conjunct", 0 ], [ "sextile", 60 ], [ "square", 90 ], [ "trine", 120 ], [ "opposite", 180 ] ];
   const out = [];
   for (let i = 0; i < skyPts.length; i++) for (let j = i + 1; j < skyPts.length; j++) {
     const a = skyPts[i], b = skyPts[j];
     if (!DAY_FAST.includes(a.name) && !DAY_FAST.includes(b.name)) continue;
-    const lim = a.name === "Moon" || b.name === "Moon" ? 3 : 2;
+    const lim = full ? (a.name === "Moon" || b.name === "Moon" ? 6 : 3) : (a.name === "Moon" || b.name === "Moon" ? 3 : 2);
     const sep = Math.abs(((a.lon - b.lon) % 360 + 360) % 360);
     const fold = sep > 180 ? 360 - sep : sep;
     for (const [name, ang] of A) {
@@ -1475,7 +1477,7 @@ function dayReduceNumber(n) {
   return n;
 }
 
-function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycles) {
+function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycles, full) {
   const [yy, mm, dd] = dateISO.split("-").map(Number);
   const mdy = `${pad(mm)}/${pad(dd)}/${yy}`;
   const n = calculateFullChart({ first: person.first, middle: person.mid || "", last: person.last, dob: dobToMMDDYYYY(person.dob), currentDate: mdy });
@@ -1492,9 +1494,10 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
   const skyLines = skyPts.map(p => `${p.name} ${dayLonLabel(p.lon)}${p.rx ? " Rx" : ""}${hasHouses ? ` (natal house ${dayHouseOf(p.lon, a.houses)})` : ""}`).join(", ");
   const fastSky = skyPts.filter(p => DAY_FAST.includes(p.name)), slowSky = skyPts.filter(p => !DAY_FAST.includes(p.name));
   const fmtContact = c => `${c.t.name} ${c.name} natal ${c.n.name}, orb ${c.orb.toFixed(1)}°`;
-  const fastContacts = dayAspects(fastSky, natalPts, dayFastOrb).slice(0, 12).map(fmtContact);
-  const slowContacts = dayAspects(slowSky, natalPts).slice(0, 10).map(fmtContact);
-  const skyAspects = daySkyAspects(skyPts).slice(0, 12).map(c => `${c.a.name} ${c.name} ${c.b.name}, orb ${c.orb.toFixed(1)}°`);
+  const fastOrbFn = full ? (t => t.name === "Moon" ? 6 : 3) : dayFastOrb;
+  const fastContacts = dayAspects(fastSky, natalPts, fastOrbFn).slice(0, full ? 200 : 12).map(fmtContact);
+  const slowContacts = dayAspects(slowSky, natalPts, full ? (() => 3) : undefined).slice(0, full ? 200 : 10).map(fmtContact);
+  const skyAspects = daySkyAspects(skyPts, full).slice(0, full ? 200 : 12).map(c => `${c.a.name} ${c.name} ${c.b.name}, orb ${c.orb.toFixed(1)}°`);
   const universalDay = dayReduceNumber(String(mm).split("").reduce((t, d) => t + +d, 0) + String(dd).split("").reduce((t, d) => t + +d, 0) + String(yy).split("").reduce((t, d) => t + +d, 0));
   const pinnacle = x => x ? `${x.value} (${x.ageRange})` : "unknown";
   const stage = dayCurrentStage(n);
@@ -1502,8 +1505,12 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
   const planetLine = pl => `${pl.name} in ${pl.sign} ${pl.degreesInSign}°${pl.house && hasHouses ? ` (house ${pl.house})` : ""}${pl.retrograde ? " Rx" : ""}`;
   const angle = (label, x) => x ? `${label}: ${x.sign} ${x.degreesInSign}°` : null;
   const natalLines = [ !hasHouses ? "Birth time or birth location not provided, so the Ascendant, Midheaven, and houses are unavailable. Do not guess or invent them; read the chart by sign only." : null, (a.planets || []).map(planetLine).join(", "), [ angle("North Node", a.northNode), angle("Chiron", a.chiron), hasHouses ? angle("Ascendant", a.ascendant) : null, hasHouses ? angle("Midheaven", a.midheaven) : null ].filter(Boolean).join(", "), hasHouses ? `House cusps: ${a.houses.map(h => `${h.house}:${h.sign} ${h.cuspDegrees}°`).join(", ")}` : null ].filter(Boolean).join("\n  ");
+  const natalAspectLines = full && Array.isArray(a.aspects) && a.aspects.length ? `Aspects in the birth chart: ${a.aspects.filter(x => x && x.point1 && x.point2 && x.aspect).map(x => `${x.point1} ${x.aspect} ${x.point2}`).join("; ")}` : null;
   const h = humanDesign || {};
-  const hdLines = h.type ? `${h.type} type, ${h.profile || "unknown"} profile, ${h.authority || "unknown"} authority${h.incarnation_cross ? `\n  Incarnation Cross: ${h.incarnation_cross}` : ""}` : null;
+  const ownGateList = (h.gates || []).map(g => parseInt(g, 10)).filter(g => !isNaN(g));
+  const ownChannels = HD_CHANNELS.filter(([x, y]) => ownGateList.includes(x) && ownGateList.includes(y)).map(([x, y]) => `${x}-${y}`);
+  const hdFull = full && ownGateList.length ? `\n  Gates: ${ownGateList.join(", ")}\n  Defined channels: ${ownChannels.length ? ownChannels.join(", ") : "none"}` : "";
+  const hdLines = h.type ? `${h.type} type, ${h.profile || "unknown"} profile, ${h.authority || "unknown"} authority${h.incarnation_cross ? `\n  Incarnation Cross: ${h.incarnation_cross}` : ""}${hdFull}` : null;
   let gateLines = null;
   if (h.type) {
     const pick = nm => skyPts.find(p => p.name === nm);
@@ -1520,12 +1527,12 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
     gateLines = [ `Human Design gates in the sky today: ${skyGates.map(([nm, g]) => `${nm} ${g}`).join(", ")}`, own.size ? `Gates in the sky today that match the person's own gates: ${matches.length ? matches.join(", ") : "none"}. Gates that complete a channel with one of the person's gates: ${completes.length ? completes.join(", ") : "none"}` : null ].filter(Boolean).join("\n\n");
   }
   const dateLabel = new Date(Date.UTC(yy, mm - 1, dd)).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-  const cycles = (activeCycles || []).filter(s => typeof s === "string").slice(0, 8).map(s => s.slice(0, 200));
-  return [ `Date of the reading: ${dateLabel}`, `Person: ${person.first} (age ${n.essenceCycle?.currentAge ?? "unknown"} on this date)`, `Numerology as of this date:\n  ${numerologyLines}`, `Universal Day: ${universalDay}`, `Birth chart:\n  ${natalLines}`, `The sky on this date (planets at noon UT): ${skyLines}`, sun && moon ? `Moon phase: ${dayMoonPhase(sun.lon, moon.lon)}` : null, `Contacts the fast-moving planets (Moon, Sun, Mercury, Venus, Mars) make to the birth chart (Moon within 3 degrees, the others within 2): ${fastContacts.length ? fastContacts.join("; ") : "none"}`, `Contacts the slow planets make to the birth chart (within 2 degrees): ${slowContacts.length ? slowContacts.join("; ") : "none"}`, `Aspects between planets in the sky today (Moon within 3 degrees, the others within 2): ${skyAspects.length ? skyAspects.join("; ") : "none"}`, cycles.length ? `Longer astrological cycles active on this date: ${cycles.join("; ")}` : null, hdLines ? `Human Design:\n  ${hdLines}` : null, gateLines ].filter(Boolean).join("\n\n");
+  const cycles = (activeCycles || []).filter(s => typeof s === "string").slice(0, full ? 60 : 8).map(s => s.slice(0, full ? 600 : 200));
+  return [ `Date of the reading: ${dateLabel}`, `Person: ${person.first} (age ${n.essenceCycle?.currentAge ?? "unknown"} on this date)`, `Numerology as of this date:\n  ${numerologyLines}`, `Universal Day: ${universalDay}`, `Birth chart:\n  ${natalLines}`, natalAspectLines, `The sky on this date (planets at noon UT): ${skyLines}`, sun && moon ? `Moon phase: ${dayMoonPhase(sun.lon, moon.lon)}` : null, `Contacts the fast-moving planets (Moon, Sun, Mercury, Venus, Mars) make to the birth chart (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${fastContacts.length ? fastContacts.join("; ") : "none"}`, `Contacts the slow planets make to the birth chart (within ${full ? 3 : 2} degrees): ${slowContacts.length ? slowContacts.join("; ") : "none"}`, `Aspects between planets in the sky today (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${skyAspects.length ? skyAspects.join("; ") : "none"}`, cycles.length ? `Longer astrological cycles active on this date: ${cycles.join("; ")}` : null, hdLines ? `Human Design:\n  ${hdLines}` : null, gateLines ].filter(Boolean).join("\n\n");
 }
 
 function buildRelationalDayUserPrompt(p1, a1, h1, p2, a2, h2, dateISO, c1, c2, relLabel) {
-  const u1 = buildDayUserPrompt(p1, a1, h1, dateISO, c1), u2 = buildDayUserPrompt(p2, a2, h2, dateISO, c2);
+  const u1 = buildDayUserPrompt(p1, a1, h1, dateISO, c1, true), u2 = buildDayUserPrompt(p2, a2, h2, dateISO, c2, true);
   const conn = buildHDConnectionLine(h1, h2, p1.first, p2.first);
   return [ `Relationship type: ${relLabel || "unspecified"}${relationshipNote(relLabel)}`, `FIRST PERSON\n${u1}`, `SECOND PERSON\n${u2}`, conn ].filter(Boolean).join("\n\n");
 }

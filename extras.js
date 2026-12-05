@@ -432,7 +432,7 @@
     var dkey = dayKeyOf(p, iso, q); if (window.__dayJobs[dkey]) return window.__dayJobs[dkey];
     var parts = iso.split("-"), when = Date.UTC(+parts[0], +parts[1] - 1, +parts[2], 12);
     var cyclesOf = function (x, evs) { var dob = parseDob(x.dob), birthMs = Date.UTC(dob.y, dob.m - 1, dob.d); return (evs || []).filter(function (e) { return e.a <= when && when < e.b; }).map(function (e) { return eventTitle(e, birthMs); }); };
-    var astOf = function (x) { var a = Object.assign({}, x.astro || {}); delete a.acg; delete a.aspects; return a; };
+    var astOf = function (x) { var a = Object.assign({}, x.astro || {}); delete a.acg; return a; };
     var api = typeof W_API !== "undefined" ? W_API : "https://know-your-energy.kwdoanchor.workers.dev";
     var again = function () { return (typeof kyeUnlock === "function" ? kyeUnlock(true) : Promise.resolve(null)).then(function (e2) { if (!e2) throw new Error("We could not confirm your phone just now. Please try again."); return e2; }); };
     var payload = function (em) {
@@ -509,7 +509,7 @@
       var show = function (r) {
         if (!panel.parentNode) return;
         var paras = String(r.body || "").split(/\n\s*\n/).filter(function (s) { return s.trim(); });
-        panel.classList.add("full"); panel.innerHTML = head + "<h3>" + esc(r.headline || "") + "</h3>" + paras.map(function (s) { return "<p>" + esc(s.trim()) + "</p>"; }).join("") + ((r.references || []).length ? "<details><summary>What this draws on</summary>" + r.references.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join("") + "</details>" : "");
+        panel.classList.add("full"); panel.innerHTML = head + (r.headline ? "<h3>" + esc(r.headline) + "</h3>" : "") + paras.map(function (s) { return "<p>" + esc(s.trim()) + "</p>"; }).join("") + ((r.references || []).length ? "<details><summary>What this draws on</summary>" + r.references.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join("") + "</details>" : "");
       };
       var have = readSavedDays()[dk]; if (have) { show(have); return; }
       say("Writing your reading for " + lab + ". This takes up to a minute.");
