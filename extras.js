@@ -440,7 +440,7 @@
       if (q) { b.person2 = { first: q.first, mid: q.mid, last: q.last, dob: q.dob }; b.astrology2 = astOf(q); b.humanDesign2 = q.hd || null; b.activeCycles2 = cyclesOf(q, qEvents); b.relLabel = typeof relType !== "undefined" ? relType : ""; }
       return b;
     };
-    var send = function (em) { return fetch(api + "/day-reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload(em)) }).then(function (r) { return r.json().then(function (j) { if (!r.ok || j.error) { var er = new Error(j.error || "Something went wrong. Please try again."); er.code = j.code; throw er; } return j; }); }); };
+    var send = function (em) { return fetch(api + "/day-reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload(em)) }).then(function (r) { return r.json().then(function (j) { if (!r.ok || j.error) { var er = new Error((j.error || "Something went wrong. Please try again.") + (j.detail ? " Reason: " + j.detail : "")); er.code = j.code; throw er; } return j; }); }); };
     var timer = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("This is taking longer than expected. Please try again.")); }, 150000); });
     var go = (email ? send(email) : again().then(send)).catch(function (e) { if (e && e.code === "unlock_needed") return again().then(send); throw e; });
     var job = Promise.race([go, timer]).then(function (j) { var r = j.report || {}; keepDay(dkey, r); return r; });

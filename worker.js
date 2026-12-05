@@ -1603,7 +1603,7 @@ async function handleDayReading(request, env, ctx) {
   if (!status.active) await env.PASSES.delete(claimDay);
   if (lastError) {
     if (failed.length) ctx.waitUntil(recordUsage(env, sumUsage(failed), "day"));
-    return jsonResponse({ error: "The reading could not be written just now. Please try again in a moment." }, 502);
+    return jsonResponse({ error: "The reading could not be written just now. Please try again in a moment.", detail: String(lastError && lastError.message || "unknown").slice(0, 400) }, 502);
   }
   ctx.waitUntil(recordUsage(env, result.usage, "day"));
   const report = { headline: String(result.parsed.headline || ""), body: result.parsed.body, references: Array.isArray(result.parsed.references) ? result.parsed.references.map(String) : [] };
