@@ -1047,7 +1047,7 @@ function hdCenterLabel(c) {
   return c === "SolarPlexus" ? "Solar Plexus" : c;
 }
 
-function buildHDConnectionLine(hd1, hd2, name1, name2) {
+function buildHDConnectionLine(hd1, hd2, name1, name2, named) {
   const toGateSet = hd => {
     const gates = (hd?.gates || []).map(g => parseInt(g, 10)).filter(g => !isNaN(g));
     return gates.length ? new Set(gates) : null;
@@ -1079,10 +1079,10 @@ function buildHDConnectionLine(hd1, hd2, name1, name2) {
   }
   if (!electromagnetic.length && !dominance.length && !companionship.length && !compromise.length) return null;
   const lines = [ "Human Design connection (only this two-chart dynamic -- not either person's Type, Strategy, or Authority):" ];
-  if (electromagnetic.length) lines.push(`  Electromagnetic (each has one gate, together they complete the channel): ${electromagnetic.join("; ")}`);
-  if (dominance.length) lines.push(`  Dominance (one has the whole channel, the other has neither gate): ${dominance.join("; ")}`);
-  if (companionship.length) lines.push(`  Companionship (both have the whole channel): ${companionship.join("; ")}`);
-  if (compromise.length) lines.push(`  Compromise (one has the whole channel, the other has one of its gates): ${compromise.join("; ")}`);
+  if (electromagnetic.length) lines.push(`  ${named ? "Electromagnetic (each has one gate, together they complete the channel)" : "Completed together, neither has alone"}: ${electromagnetic.join("; ")}`);
+  if (dominance.length) lines.push(`  ${named ? "Dominance (one has the whole channel, the other has neither gate)" : "One person's defined channel, fully undefined in the other"}: ${dominance.join("; ")}`);
+  if (companionship.length) lines.push(`  ${named ? "Companionship (both have the whole channel)" : "Fully defined in both"}: ${companionship.join("; ")}`);
+  if (compromise.length) lines.push(`  ${named ? "Compromise (one has the whole channel, the other has one of its gates)" : "One person's defined channel, one gate in the other"}: ${compromise.join("; ")}`);
   return lines.join("\n");
 }
 
@@ -1525,7 +1525,7 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
 
 function buildRelationalDayUserPrompt(p1, a1, h1, p2, a2, h2, dateISO, c1, c2, relLabel) {
   const u1 = buildDayUserPrompt(p1, a1, h1, dateISO, c1, true), u2 = buildDayUserPrompt(p2, a2, h2, dateISO, c2, true);
-  const conn = buildHDConnectionLine(h1, h2, p1.first, p2.first);
+  const conn = buildHDConnectionLine(h1, h2, p1.first, p2.first, true);
   return [ `Relationship type: ${relLabel || "unspecified"}${relationshipNote(relLabel)}`, `FIRST PERSON\n${u1}`, `SECOND PERSON\n${u2}`, conn ].filter(Boolean).join("\n\n");
 }
 
