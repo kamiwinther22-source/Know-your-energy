@@ -1348,7 +1348,7 @@ OUTPUT
 Return only this JSON object, with no text around it:
 {
   "body": "The reading in short paragraphs separated by a blank line, one experience per paragraph, the most heavily supported first.",
-  "references": ["Every placement, contact, cycle and number the reading draws on, in short technical shorthand with degrees, one per entry."]
+  "references": ["Every placement, contact, cycle and number the reading draws on, in short technical shorthand with degrees, one per entry. Then one final entry that begins \"Left out:\" and lists, in the same shorthand, the points you did not cover in the reading, or \"Left out: nothing\" when you covered them all."]
 }`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
