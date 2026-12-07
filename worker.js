@@ -1588,6 +1588,11 @@ async function handleDayReading(request, env, ctx) {
   // the reading is written whether or not the phone stays connected: the job runs to the end on the server and its result is kept for an hour, where the page collects it
   const jobId = crypto.randomUUID();
   await env.PASSES.put(jobKey(jobId), JSON.stringify({ status: "pending" }), { expirationTtl: 3600 });
+  // the answer stays open, with a space sent every 10 seconds, until the reading is finished: Cloudflare cancels work that runs on after a finished answer once 30 seconds have passed, and a reading takes longer than that
+  const { readable, writable } = new TransformStream;
+  const writer = writable.getWriter();
+  const encoder = new TextEncoder;
+  const heartbeat = setInterval(() => { writer.write(encoder.encode(" ")).catch(() => {}); }, 1e4);
   ctx.waitUntil((async () => {
     let record;
     try {
@@ -1621,8 +1626,10 @@ async function handleDayReading(request, env, ctx) {
     }
     try { if (!status.active) await env.PASSES.delete(claimDay); } catch (e) {}
     await env.PASSES.put(jobKey(jobId), JSON.stringify(record), { expirationTtl: 3600 });
+    clearInterval(heartbeat);
+    try { await writer.write(encoder.encode(JSON.stringify({ jobId: jobId }))); await writer.close(); } catch (e) { console.error(`Day reading: the phone had gone, the reading is kept under its job number: ${e.message}`); }
   })());
-  return jsonResponse({ jobId: jobId }, 202);
+  return new Response(readable, { headers: { "Content-Type": "application/json", "X-Job-Id": jobId, ...CORS_HEADERS, ...PRIVACY_HEADERS } });
 }
 
 // ---- The private owner page (/owner). Nothing on it is public: the page itself holds no data, and the numbers are only
