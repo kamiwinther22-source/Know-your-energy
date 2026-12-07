@@ -2501,6 +2501,12 @@ const NUM_DEFS = {
     22: "A Personal Day 22 favors work on something large. Today is good for planning or advancing a significant project with attention to detail.",
     33: "A Personal Day 33 favors helping. Today is good for teaching, caring for someone, or giving your time, along with some rest for yourself."
   },
+  essencekarmic: {
+    13: "This Essence passes through a 13, a Karmic Debt number. You work very hard at every task, obstacles keep standing in your way and you have to overcome them again and again, and the effort can feel pointless. You may be tempted to take shortcuts, to spread your attention over many projects, or to give up and doubt your ability. Focus on one task at a time, keep your life orderly, follow a schedule and follow through; steady, consistent effort pays off. You may feel you have not yet found the work you were meant to do, and you may hold on to familiar methods and resist fresh ideas.",
+    14: "This Essence passes through a 14, a Karmic Debt number. Circumstances change constantly and without warning, and you have to adapt while keeping your goals in view. Life can feel like a roller coaster, with rapid changes and mood swings, and insecurity can sit under a calm surface. You are tempted to overindulge in food, sex, alcohol or drugs, so moderation matters. Commit to one field or way of life, keep your surroundings organized, and think a major change through before you make it. Avoid changing just to escape routine or responsibility.",
+    16: "This Essence passes through a 16, a Karmic Debt number. What your ego built, such as plans, status or a self-image, collapses, and you feel humbled. A new awareness and an inner rebirth follow, and they improve how your whole life works. Your intuition is strong. You may feel the pull to look down on other people, which leaves you alone, or to drift into impractical daydreaming and let your projects go stale. Stay open to new paths, trust your intuition and apply it practically, finish what you start, and work at understanding your own feelings and sharing them.",
+    19: "This Essence passes through a 19, a Karmic Debt number. You are learning how to be independent and how to use power well. Situations push you to defend your own position, often alone. You resist help because you want to do things your own way, and that isolates you. You are ambitious, hard-working and willing to take risks and to change your surroundings. Your feelings swing widely, and you show a calm face in public. Exchange ideas with other people and accept their support."
+  },
   essence: {
     1: "A 1 Essence raises your physical energy and drive and gives you a sharp, focused mind. You want to lead and to decide for yourself, and you feel an urge to start projects and make changes. You are discovering who you are as an individual, following your own inner truth and learning to trust your own guidance. Watch for impulsiveness, impatience and pushing too hard.",
     2: "A 2 Essence slows your pace and lowers your physical energy, and you react more strongly to your surroundings and to other people. Awareness and intuition both strengthen and you read people better, so your people skills improve. You understand more clearly where you stand with the people around you, and that gives you strength and confidence. You listen, weigh other viewpoints and work well with others. Watch for overexertion, emotional stress, indecision and overthinking.",
@@ -2526,7 +2532,14 @@ function escapeHtml(s) {
   }[c]));
 }
 
-function arow(l, v, defKey, defNum, note, altNum) {
+// an Essence shows its double-digit total only when that total is a Karmic Debt number (13, 14, 16, 19); masters 11 and 22 already show as themselves
+function essenceRow(label, ec) {
+  const kd = ec.karmicDebt;
+  const extra = kd && NUM_DEFS.essencekarmic[kd] ? NUM_DEFS.essencekarmic[kd] : null;
+  return arow(label, kd ? kd + "/" + ec.value : ec.value, "essence", ec.value, null, null, extra);
+}
+
+function arow(l, v, defKey, defNum, note, altNum, extra) {
   let specific;
   if (defKey && defNum != null && NUM_DEFS[defKey] && NUM_DEFS[defKey][defNum]) {
     specific = NUM_DEFS[defKey][defNum];
@@ -2549,6 +2562,7 @@ function arow(l, v, defKey, defNum, note, altNum) {
     parts.push(`<p><strong>${escapeHtml(String(defNum))}</strong> — ${specific}</p>`);
     parts.push(`<p><strong>${escapeHtml(String(altNum))}</strong> — ${altSpecific}</p>`);
   } else if (specific) parts.push(`<p>${specific}</p>`);
+  if (extra) parts.push(`<p>${extra}</p>`);
   const def = parts.length ? parts.join("") : null;
   const lbl = def ? `<span class="dprl term" data-def="${defKey}">${l}</span>` : `<span class="dprl">${l}</span>`;
   return `<div class="dprow${defKey === "hdcross" ? " cross" : ""}"><div class="dpr">${lbl}<span class="dprv">${escapeHtml(v)}</span></div>${def ? `<div class="dpdef" hidden>${def}</div>` : ""}</div>`;
@@ -3333,7 +3347,7 @@ function nr(num) {
   h += arow("Life Path", num.lifePath, "lifepath", num.lifePath);
   h += arow("Maturity", num.maturity, "maturity", num.maturity);
   h += dpsec("Internal State");
-  h += arow("Essence Cycle (age " + num.essenceCycle.currentAge + ")", num.essenceCycle.value, "essence", num.essenceCycle.value);
+  h += essenceRow("Essence Cycle (age " + num.essenceCycle.currentAge + ")", num.essenceCycle);
   h += dpsec("Circumstances");
   h += `<div class="dprow"><div class="stage-pair birthdate-row">${pcCol("Personal Year", num.personalYear, "personalyear", num.personalYear)}${pcCol("Personal Month", num.personalMonth, "personalmonth", num.personalMonth)}${pcCol("Personal Day", num.personalDay, "personalday", num.personalDay)}</div></div>`;
   h += `<div class="dprow"><div class="stage-pair"><div class="pc-col"><div class="dpsec">Pinnacle (Opportunity)</div></div><div class="pc-col"><div class="dpsec">Challenge (Internal Resistance)</div></div></div></div>`;
@@ -3537,7 +3551,7 @@ function dateExplorerRows(chart, age, dob) {
   const period = activePeriodCycle(age, chart.periodCycles);
   let h = "";
   h += `<div class="dprow"><div class="stage-pair birthdate-row">${pcCol("Personal Year", chart.personalYear, "personalyear", chart.personalYear)}${pcCol("Personal Month", chart.personalMonth, "personalmonth", chart.personalMonth)}${pcCol("Personal Day", chart.personalDay, "personalday", chart.personalDay)}</div></div>`;
-  h += arow("Essence (age " + age + ")", chart.essenceCycle.value, "essence", chart.essenceCycle.value);
+  h += essenceRow("Essence (age " + age + ")", chart.essenceCycle);
   h += arow("Maturity", chart.maturity, "maturity", chart.maturity, `At age ${age}, this number's influence is ${maturityBand(age)} -- Maturity strengthens gradually rather than switching on at one exact date.`);
   h += `<div class="dprow"><div class="stage-range">${escapeHtml(period.obj.ageRange)}</div><div class="stage-pair">${pcCol("Period " + period.n, period.obj.value, "periodcycle", period.obj.value)}</div></div>`;
   const upcoming = dob ? comingUpRows(chart, age, dob) : "";
