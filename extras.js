@@ -484,7 +484,8 @@
     var nowD = new Date(), me = { idx: 0, data: null, sel: null, selDate: Date.UTC(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()) };
     function person() { return people[me.idx]; }
     function build() {
-      var p = person(), dob = parseDob(p.dob), num = p.numerology; if (!dob || !num) return;
+      var p = person(), dob = parseDob(p.dob), num = p.numerology;
+      if (!dob || !num) { body.innerHTML = '<div class="tl"><div class="tl-info">The timeline could not be drawn. Reason: ' + (!dob ? "the date of birth \u201c" + esc(p.dob || "") + "\u201d is not in month/day/year form." : "the numerology for this chart is missing.") + "</div></div>"; return; }
       var NC = { 1: ["#ff9c1a", "#1a1200"], 2: ["#94b2ff", "#1a1200"], 3: ["#fefe8b", "#1a1200"], 4: ["#0b0b10", "#fff"], 5: ["#41a476", "#fff"], 6: ["#ffa3ff", "#1a1200"], 7: ["#a345bf", "#fff"], 8: ["#935734", "#fff"], 9: ["#d10000", "#fff"] };
       NC[11] = NC[2]; NC[22] = NC[4]; NC[33] = NC[6];
       var PC = { saturn: ["#14141f", "#fff"], jupiter: ["#d9a400", "#1a1200"], uranus: ["#2b7bff", "#fff"], neptune: ["#d11fb5", "#fff"], pluto: ["#ff1f5a", "#fff"], chiron: ["#6f4cff", "#fff"], northnode: ["#00b8c4", "#0b0b10"] };
@@ -523,7 +524,7 @@
     }
     function readDay(auto) {
       var q = people.length > 1 ? people[1] : null, p = q ? people[0] : person(), el = document.getElementById("tlDate"), host = body.querySelector(".tl"), iso = me.pass ? (el && el.value) : todayIsoLocal(); if (!iso || !host) return;
-      var dk = dayKeyOf(p, iso, q), email = passEmailNowG(); if (auto && !email && !readSavedDays()[dk]) return;
+      var dk = dayKeyOf(p, iso, q), email = passEmailNowG(); 
       var old = host.querySelector(".tl-day"); if (old) old.remove();
       var panel = document.createElement("div"); panel.className = "tl-day"; host.insertBefore(panel, host.querySelector(".tl-info")); host.classList.add("has-day");
       var parts = iso.split("-"), lab = MONTHS[+parts[1] - 1] + " " + +parts[2] + ", " + parts[0], who = q ? p.first + " & " + q.first : p.first;
@@ -535,10 +536,17 @@
         panel.classList.add("full"); panel.innerHTML = head + (r.headline ? "<h3>" + esc(r.headline) + "</h3>" : "") + paras.map(function (s) { return "<p>" + esc(s.trim()) + "</p>"; }).join("") + ((r.references || []).length ? "<details><summary>What this draws on</summary>" + r.references.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join("") + "</details>" : "");
       };
       var have = readSavedDays()[dk]; if (have) { show(have); return; }
+      if (auto && !email) {
+        say("Your reading for " + lab + " was not started because this browser has no unlock saved for your phone. Tap Show my reading to unlock your phone and write it.");
+        var go = document.createElement("button"); go.type = "button"; go.className = "tl-chip"; go.id = "tlStart"; go.textContent = "Show my reading";
+        go.onclick = function () { readDay(false); };
+        panel.appendChild(go); return;
+      }
       say(window.__dayJobs[dk] ? "Your reading for " + lab + " is already being written. It will appear here when it is ready." : "Writing your reading for " + lab + ". This takes up to a minute.");
       loadTransits().then(function (d) { return dayJob(p, iso, computeEvents(p, d), email, q, q ? computeEvents(q, d) : null); }).then(show).catch(function (e) {
         if (!panel.parentNode) return;
-        say(e && e.message ? e.message : "Something went wrong. Please try again.");
+        var why = !e ? "Something went wrong. Please try again." : e.name === "TypeError" ? "Your phone could not reach the server. Reason: " + e.message : e.name === "SyntaxError" ? "The server's answer could not be read. Reason: " + e.message : e.message ? e.message : "Something went wrong. Please try again.";
+        say(why);
         if (e && e.code) return;
         var again = document.createElement("button"); again.type = "button"; again.className = "tl-chip"; again.id = "tlRetry"; again.textContent = "Try again";
         again.onclick = function () { readDay(false); };
@@ -557,7 +565,7 @@
       ttl.textContent = person().first + " · Timeline"; if (typeof setChartFrame === "function") setChartFrame("Numerology");
       body.innerHTML = '<div class="tl"><div class="tl-info">Loading your timeline&hellip;</div></div>';
       checkPassNow();
-      loadTransits().then(function (d) { me.events = computeEvents(person(), d); build(); }).catch(function () { body.innerHTML = '<div class="tl"><div class="tl-info">The timeline could not load. Please check your connection and try again.</div></div>'; });
+      loadTransits().then(function (d) { me.events = computeEvents(person(), d); build(); }).catch(function (e) { body.innerHTML = '<div class="tl"><div class="tl-info">The timeline could not load. Reason: ' + esc(e && e.message ? e.message : String(e)) + "</div></div>"; });
     }
     me.selIsNow = true; ex.classList.add("open"); loadEvents(); if (typeof window.rlOpenDayList === "function") window.rlOpenDayList();
   }
