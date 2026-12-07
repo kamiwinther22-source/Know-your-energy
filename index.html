@@ -4767,12 +4767,14 @@ function rlShowDay(it) {
   r = r.r || r;
   const host = document.querySelector("#cardExpandBody .tl");
   if (!host) return;
-  const old = host.querySelector(".tl-day");
-  if (old) old.remove();
+  [].forEach.call(host.querySelectorAll(".tl-day.cur"), x => { x.style.display = "none"; });
+  [].forEach.call(host.querySelectorAll(".tl-day.past"), x => x.remove());
+  [].forEach.call(document.querySelectorAll("#cardExpandBody .tl-bar.sel"), x => x.classList.remove("sel"));
   const paras = String(r.body || "").split(/\n\s*\n/).filter(x => x.trim());
   const panel = document.createElement("div");
-  panel.className = "tl-day full";
-  panel.innerHTML = '<div class="dt">' + escapeHtml(it.label) + "</div>" + (r.headline ? "<h3>" + escapeHtml(r.headline) + "</h3>" : "") + paras.map(x => "<p>" + escapeHtml(x.trim()) + "</p>").join("") + ((r.references || []).length ? "<details><summary>What this draws on</summary>" + r.references.map(x => "<div>" + escapeHtml(x) + "</div>").join("") + "</details>" : "");
+  panel.className = "tl-day full past";
+  panel.innerHTML = '<div class="dt">' + escapeHtml(it.label) + "</div>" + (r.headline ? "<h3>" + escapeHtml(r.headline) + "</h3>" : "") + paras.map(x => "<p>" + escapeHtml(x.trim()) + "</p>").join("") + ((r.references || []).length ? "<details><summary>What this draws on</summary>" + r.references.map(x => "<div>" + escapeHtml(x) + "</div>").join("") + "</details>" : "") + '<button type="button" class="tl-chip" id="tlToday">Back to the current reading</button>';
+  panel.querySelector("#tlToday").onclick = () => { if (window.kyeShowDayReading) window.kyeShowDayReading(); rlSelected = null; renderReadingList(); };
   host.insertBefore(panel, host.querySelector(".tl-info"));
   host.classList.add("has-day");
   rlSelected = it.id;
@@ -4823,7 +4825,7 @@ function rlDelete(it) {
       const d = JSON.parse(localStorage.getItem(DAY_READINGS_KEY) || "{}") || {};
       delete d[it.key];
       localStorage.setItem(DAY_READINGS_KEY, JSON.stringify(d));
-      if (rlSelected === it.id) { const dp = document.querySelector("#cardExpandBody .tl-day"); if (dp) dp.remove(); rlSelected = null; }
+      if (rlSelected === it.id) { const dp = document.querySelector("#cardExpandBody .tl-day.past"); if (dp) dp.remove(); rlSelected = null; if (window.kyeShowDayReading) window.kyeShowDayReading(); }
     }
   } catch (_) {}
   rlConfirm = null;
@@ -4937,6 +4939,6 @@ document.addEventListener("click", e => {
 <script type="module">if(document.documentElement.classList.contains("obsidian"))import("./obsidian.js");</script>
 <div class="site-foot">&copy; 2026 Know Your Energy &middot; <a href="/terms.html">Terms</a> &middot; <a href="/privacy.html">Privacy</a></div>
 <style>.site-foot{text-align:center;font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;padding:18px 12px 26px}.site-foot a{color:#fff;font-weight:500}.tiny-contact{font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;text-align:center;margin:6px 0 0}.tiny-contact a{color:#fff}</style>
-<script src="extras.js?v=42" defer></script>
+<script src="extras.js?v=43" defer></script>
 </body>
 </html>

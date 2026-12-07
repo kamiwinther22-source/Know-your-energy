@@ -518,17 +518,25 @@
       body.innerHTML = '<div class="tl"><div class="tl-ctl"><label for="tlDate" id="tlDateLab">' + (me.pass ? "Type a date" : "Today") + '</label><input type="date" id="tlDate" value="' + iso + '"' + (me.pass ? "" : " disabled") + '>' + chips + (me.zoom ? '<button class="tl-chip" id="tlWhole">Whole life</button>' : "") + '</div><div class="tl-info" id="tlInfo"></div>' + '<div class="tl-frame">' + head + '<div class="tl-scroll" id="tlScroll">' + html + "</div></div></div>";
       showActive();
       var sc = document.getElementById("tlScroll"); var go = function () { sc.style.setProperty("--stk", Math.round(sc.clientHeight * 0.42) + "px"); sc.scrollTop = Math.max(0, nowY - sc.clientHeight / 2); }; go(); setTimeout(go, 120); setTimeout(go, 450);
-      sc.addEventListener("click", function (e) { var bar = e.target.closest(".tl-bar"); if (!bar) return; var dd = body.querySelector(".tl-day"); if (dd) { dd.style.display = "none"; body.querySelector(".tl").classList.remove("has-day"); } var it = me.items[+bar.dataset.i]; [].forEach.call(sc.querySelectorAll(".tl-bar.sel"), function (x) { x.classList.remove("sel"); }); bar.classList.add("sel"); document.getElementById("tlInfo").innerHTML = (dd ? '<button type="button" class="tl-chip" id="tlBack">Back to the reading</button><br>' : "") + '<span class="tt">' + esc(it.title) + "</span>" + esc(it.text || "").replace(/\n/g, "<br>"); var bk = document.getElementById("tlBack"); if (bk) bk.onclick = function () { [].forEach.call(sc.querySelectorAll(".tl-bar.sel"), function (x) { x.classList.remove("sel"); }); dd.style.display = ""; body.querySelector(".tl").classList.add("has-day"); }; });
+      sc.addEventListener("click", function (e) { var bar = e.target.closest(".tl-bar"); if (!bar) return; var tl = body.querySelector(".tl"), shown = [].filter.call(body.querySelectorAll(".tl-day"), function (x) { return x.style.display !== "none"; }); if (shown.length) me.lastPanel = shown[0]; [].forEach.call(body.querySelectorAll(".tl-day"), function (x) { x.style.display = "none"; }); tl.classList.remove("has-day"); var it = me.items[+bar.dataset.i]; [].forEach.call(sc.querySelectorAll(".tl-bar.sel"), function (x) { x.classList.remove("sel"); }); bar.classList.add("sel"); document.getElementById("tlInfo").innerHTML = '<button type="button" class="tl-chip" id="tlBack">Back to the reading</button><br><span class="tt">' + esc(it.title) + "</span>" + esc(it.text || "").replace(/\n/g, "<br>"); document.getElementById("tlBack").onclick = function () { showReading(); }; });
       document.getElementById("tlDate").onchange = function (e) { var v = e.target.value.split("-"); if (v.length === 3) { me.selDate = Date.UTC(+v[0], +v[1] - 1, +v[2]); me.selIsNow = false; me.zoom = true; me.readAfter = true; build(); } };
       var wh = document.getElementById("tlWhole"); if (wh) wh.onclick = function () { me.zoom = false; build(); };
       me.autoFor = me.autoFor || {}; if (me.readAfter) { me.readAfter = false; readDay(false); } else if (!me.autoFor[me.idx]) { me.autoFor[me.idx] = 1; readDay(true); }
       [].forEach.call(body.querySelectorAll(".tl-chip[data-p]"), function (b) { b.onclick = function () { me.idx = +b.dataset.p; me.autoFor = {}; loadEvents(); }; });
     }
+    function showReading() {
+      var tl = body.querySelector(".tl"); if (!tl) return;
+      [].forEach.call(body.querySelectorAll(".tl-bar.sel"), function (x) { x.classList.remove("sel"); });
+      var panel = me.lastPanel && me.lastPanel.parentNode ? me.lastPanel : body.querySelector(".tl-day.cur");
+      if (panel) { [].forEach.call(body.querySelectorAll(".tl-day"), function (x) { x.style.display = x === panel ? "" : "none"; }); tl.classList.add("has-day"); }
+      else readDay(false);
+    }
+    window.kyeShowDayReading = function (cur) { me.lastPanel = null; var tl = body.querySelector(".tl"); if (!tl) return; var c = body.querySelector(".tl-day.cur"); [].forEach.call(body.querySelectorAll(".tl-day"), function (x) { if (x !== c) x.remove(); }); if (c) { c.style.display = ""; tl.classList.add("has-day"); } else readDay(false); };
     function readDay(auto) {
       var q = people.length > 1 ? people[1] : null, p = q ? people[0] : person(), el = document.getElementById("tlDate"), host = body.querySelector(".tl"), iso = me.pass ? (el && el.value) : todayIsoLocal(); if (!iso || !host) return;
       var dk = dayKeyOf(p, iso, q), email = passEmailNowG(); 
-      var old = host.querySelector(".tl-day"); if (old) old.remove();
-      var panel = document.createElement("div"); panel.className = "tl-day"; host.insertBefore(panel, host.querySelector(".tl-info")); host.classList.add("has-day");
+      [].forEach.call(host.querySelectorAll(".tl-day"), function (x) { x.remove(); });
+      var panel = document.createElement("div"); panel.className = "tl-day cur"; me.lastPanel = null; host.insertBefore(panel, host.querySelector(".tl-info")); host.classList.add("has-day");
       var parts = iso.split("-"), lab = MONTHS[+parts[1] - 1] + " " + +parts[2] + ", " + parts[0], who = q ? p.first + " & " + q.first : p.first;
       var head = '<div class="dt">' + esc(who) + " &middot; " + esc(lab) + "</div>";
       var say = function (msg) { panel.innerHTML = head + "<p>" + esc(msg) + "</p>"; };
