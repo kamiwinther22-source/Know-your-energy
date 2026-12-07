@@ -1342,7 +1342,7 @@ Work in this order.
 
 7. Write every experience as something the person will feel, notice, do or decide, or as something that gets easier or harder, saying who, what and where. State each claim directly, as fact, in ordinary words. Cover the overall feeling of the day, where attention and energy go, what comes easily, what is better done slowly, how closeness and work feel, and the body and mood as far as the data supports. Describe what the day asks of the person; do not predict what other people will do, and give no medical, legal or financial advice.
 
-Let the length follow the evidence: a day with many strong points gets more paragraphs than a quiet day.
+Be concise: give each experience two to four sentences, cover the experiences with the most points behind them, and stop when those are covered.
 
 OUTPUT
 Return only this JSON object, with no text around it:
