@@ -312,7 +312,7 @@ function calculateFullChart(person) {
     personalYear: personalYear.value,
     personalMonth: personalMonth.value,
     personalDay: personalDay.value,
-    essenceCycle: { value: essence.value, currentAge: age },
+    essenceCycle: { value: essence.value, currentAge: age, karmicDebt: essence.karmicDebt },
     karmicLessons: karmicLessons,
     subconsciousSelf: subconsciousSelf,
     karmicDebtNumbers: [...new Set(karmicDebtNumbers)].sort((a, b) => a - b),
