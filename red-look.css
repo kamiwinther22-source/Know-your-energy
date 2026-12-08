@@ -670,3 +670,6 @@ html.red .fan-card:nth-child(2){left:66px !important;top:4px !important}
 html.red .fan-card:nth-child(3){left:132px !important;top:14px !important}
 html.red .fan-card:nth-child(1){transform:rotate(-4deg) !important}
 html.red .fan-card:nth-child(3){transform:rotate(4deg) !important}
+/* Astrology card: a clear gap before each planet, so Sun, Moon, Mercury and the rest do not run together. */
+html.red.red.red.red .fan-card .quad-item .dplist:has([data-def="housecombo"]) .dprow:not(:has([data-def="housecombo"])){margin-top:16px !important}
+html.red.red.red.red .fan-card .quad-item .dplist:has([data-def="housecombo"]) .dprow:first-child{margin-top:0 !important}
