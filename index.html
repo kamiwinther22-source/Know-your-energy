@@ -867,7 +867,7 @@ html,body{overflow-x:clip !important;}
 .row-birth .row-time>div:first-child label{white-space:nowrap;}
 
 </style>
-<link rel="stylesheet" href="red-look.css?v=20261250">
+<link rel="stylesheet" href="red-look.css?v=20261251">
 <link rel="stylesheet" href="obsidian-look.css?v=8">
 <style id="btn3d">
 /* Buttons: same shapes; speckle-free copies of the button images (img/k3), real depth, words engraved into the face. */
@@ -3785,9 +3785,8 @@ function arrangeFan(p1, p2) {
   if (run) actions.appendChild(run);
   actions.appendChild(rw);
   if (save) actions.appendChild(save);
-  // With two people, the two hands sit one under the other so they can be compared at a glance; the reading, globe and timeline row comes after both.
-  if (p2 && cards.length >= 6) frag.appendChild(mkHand(fanOrder(cards.slice(3, 6)), p2.first));
   frag.appendChild(actions);
+  if (p2 && cards.length >= 6) frag.appendChild(mkHand(fanOrder(cards.slice(3, 6)), p2.first));
   g.replaceChildren(frag);
   g.querySelectorAll(".fan-hand").forEach(enableFanDrag);
 }
