@@ -1259,11 +1259,34 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
   };
 }
 
+// Strict parse first. If it fails, repair the two faults a model makes inside a long string:
+// raw line breaks/tabs, and an unescaped double quote that sits inside the text.
+function parseModelJson(str) {
+  try { return JSON.parse(str); } catch (e) { /* repair below */ }
+  let out = "", inStr = false;
+  for (let i = 0; i < str.length; i++) {
+    const c = str[i];
+    if (!inStr) { out += c; if (c === '"') inStr = true; continue; }
+    if (c === "\\") { out += c + (str[i + 1] ?? ""); i++; continue; }
+    if (c === '"') {
+      const rest = str.slice(i + 1).match(/^\s*(.)/);
+      if (!rest || rest[1] === "," || rest[1] === "}" || rest[1] === "]" || rest[1] === ":") { out += c; inStr = false; }
+      else out += '\\"';
+      continue;
+    }
+    if (c === "\n") { out += "\\n"; continue; }
+    if (c === "\r") { continue; }
+    if (c === "\t") { out += "\\t"; continue; }
+    out += c;
+  }
+  return JSON.parse(out);
+}
+
 async function generateSingleCallReading(env, userPrompt, systemPrompt) {
   const {text: text, usage: usage} = await callReportModel(env, userPrompt, systemPrompt);
   let parsed;
   try {
-    parsed = JSON.parse(extractJSON(text));
+    parsed = parseModelJson(extractJSON(text));
   } catch (e) {
     const err = new Error("Claude API response was not valid JSON.");
     err.usage = usage;
