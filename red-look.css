@@ -662,3 +662,11 @@ html.red .fan-card .quad-item .dplist .dprow,html.red .fan-card .quad-item .dpli
 html.red .fan-card .quad-item .dpsec{padding:3px 0 1px !important}
 html.red .fan-card .quad-item .gates-grid{gap:2px !important;padding:2px 0 !important}
 html.red .fan-card .quad-item .gate-chip{padding:1px 0 !important;border-width:1px !important}
+/* Results fan: larger cards, so they read as closer. The three cards still sit inside the screen width, with room for the tilt. */
+html.red .fan-hand{width:330px !important;height:372px !important;left:0 !important;margin:0 auto !important}
+html.red .fan-card{width:198px !important;height:320px !important}
+html.red .fan-card:nth-child(1){left:0 !important;top:14px !important}
+html.red .fan-card:nth-child(2){left:66px !important;top:4px !important}
+html.red .fan-card:nth-child(3){left:132px !important;top:14px !important}
+html.red .fan-card:nth-child(1){transform:rotate(-4deg) !important}
+html.red .fan-card:nth-child(3){transform:rotate(4deg) !important}
