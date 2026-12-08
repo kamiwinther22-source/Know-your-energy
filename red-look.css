@@ -651,3 +651,14 @@ html.red body .fan-card:nth-child(2) .quad-item .dpr .dprl{overflow-wrap:normal 
 html.red #formStep .submit-wrap{display:flex;justify-content:center}
 html.red #formStep .submit-wrap .glow-ring{margin:0 auto !important}
 html.red .err,html.red #formStep .err,html.red #hookStep .err{background:#B64DFF !important;color:#fff !important;border:2px solid #E6C2FF !important;font-weight:600 !important}
+/* Results page fan: small, dense text so about half of each chart reads at a glance with the cards fanned. The wheel sits at the bottom of the card, out of sight until the card is opened. */
+html.red .fan-card>.quad-item{display:flex !important;flex-direction:column !important}
+html.red .fan-card .quad-item .quad-wheel{order:3;margin:400px 0 0 !important}
+html.red .fan-card .quad-item .dplist{order:2;flex:0 0 auto !important}
+html.red .fan-card .quad-item .quad-title{font-size:8px !important;margin-bottom:3px !important}
+html.red .fan-card .quad-item .dpdef,html.red.red .fan-card .quad-item .report-tap-hint{display:none !important}
+html.red.red.red.red.red body .fan-card.fan-card.fan-card .quad-item.quad-item .dplist *{font-size:8px !important;line-height:1.2 !important;min-width:0 !important;letter-spacing:.03em !important}
+html.red .fan-card .quad-item .dplist .dprow,html.red .fan-card .quad-item .dplist .dpr{padding-top:2px !important;padding-bottom:1px !important;margin:0 !important}
+html.red .fan-card .quad-item .dpsec{padding:3px 0 1px !important}
+html.red .fan-card .quad-item .gates-grid{gap:2px !important;padding:2px 0 !important}
+html.red .fan-card .quad-item .gate-chip{padding:1px 0 !important;border-width:1px !important}
