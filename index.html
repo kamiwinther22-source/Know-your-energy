@@ -867,7 +867,7 @@ html,body{overflow-x:clip !important;}
 .row-birth .row-time>div:first-child label{white-space:nowrap;}
 
 </style>
-<link rel="stylesheet" href="red-look.css?v=20261249">
+<link rel="stylesheet" href="red-look.css?v=20261250">
 <link rel="stylesheet" href="obsidian-look.css?v=8">
 <style id="btn3d">
 /* Buttons: same shapes; speckle-free copies of the button images (img/k3), real depth, words engraved into the face. */
@@ -3785,9 +3785,55 @@ function arrangeFan(p1, p2) {
   if (run) actions.appendChild(run);
   actions.appendChild(rw);
   if (save) actions.appendChild(save);
-  frag.appendChild(actions);
+  // With two people, the two hands sit one under the other so they can be compared at a glance; the reading, globe and timeline row comes after both.
   if (p2 && cards.length >= 6) frag.appendChild(mkHand(fanOrder(cards.slice(3, 6)), p2.first));
+  frag.appendChild(actions);
   g.replaceChildren(frag);
+  g.querySelectorAll(".fan-hand").forEach(enableFanDrag);
+}
+
+// Thumb control for a hand of cards: slide a card sideways and let go. A card that is behind comes to the front; the card at the front goes to the back. A tap still opens the card.
+let fanDragUntil = 0;
+function enableFanDrag(hand) {
+  if (!window.__fanClickGuard) {
+    window.__fanClickGuard = true;
+    document.addEventListener("click", e => { if (Date.now() < fanDragUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
+  }
+  const wraps = [ ...hand.querySelectorAll(".fan-card") ];
+  let order = [ ...wraps ].sort((a, b) => (parseInt(getComputedStyle(a).zIndex, 10) || 0) - (parseInt(getComputedStyle(b).zIndex, 10) || 0));
+  const apply = () => order.forEach((w, i) => w.style.setProperty("z-index", String(i + 1), "important"));
+  apply();
+  wraps.forEach(w => {
+    let sx = null, id = null, drag = false;
+    w.style.touchAction = "pan-y";
+    w.addEventListener("pointerdown", e => { sx = e.clientX; id = e.pointerId; drag = false; });
+    w.addEventListener("pointermove", e => {
+      if (sx === null || e.pointerId !== id) return;
+      const dx = e.clientX - sx;
+      if (!drag && Math.abs(dx) > 10) {
+        drag = true;
+        try { w.setPointerCapture(id); } catch (_) { }
+        w.style.transition = "none";
+        w.style.setProperty("z-index", "10", "important");
+      }
+      if (drag) w.style.translate = dx + "px 0";
+    });
+    const end = () => {
+      if (sx === null) return;
+      if (drag) {
+        const top = order[order.length - 1] === w;
+        order = order.filter(x => x !== w);
+        if (top) order.unshift(w); else order.push(w);
+        apply();
+        w.style.transition = "translate .22s ease";
+        w.style.translate = "0 0";
+        fanDragUntil = Date.now() + 350;
+      }
+      sx = null; drag = false;
+    };
+    w.addEventListener("pointerup", end);
+    w.addEventListener("pointercancel", end);
+  });
 }
 
 function render(p1, p2, r, reportErr, reportUsedFallback, pending, fallbackReason) {

@@ -678,3 +678,7 @@ html.red .fan-card{transform-origin:50% 130% !important}
 html.red .fan-card:nth-child(1){left:36px !important;top:24px !important;transform:rotate(-7deg) !important}
 html.red .fan-card:nth-child(2){left:66px !important;top:10px !important;transform:rotate(0deg) !important}
 html.red .fan-card:nth-child(3){left:96px !important;top:24px !important;transform:rotate(7deg) !important}
+/* Two hands sit close together; the reading / globe / timeline row follows below both. */
+html.red .fan-hand{height:352px !important;margin-bottom:0 !important}
+html.red .fan-name{margin:2px 16px -10px !important}
+html.red .fan-actions{margin-top:6px !important}
