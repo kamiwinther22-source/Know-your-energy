@@ -605,7 +605,7 @@
       var people = peopleOf(p1, p2), withMap = people.filter(function (p) { return p.acg && p.birth; }), now = new Date(), nowLab = MONTHS[now.getMonth()] + " " + now.getDate();
       var acts = g.querySelector(".fan-actions"), names = people.map(function (p) { return p.first; }).join(" & ");
       var tl = document.createElement("div"); tl.className = "xtlwrap";
-      tl.innerHTML = frameCard("xtl", '<div class="cap">TIMELINE</div><div class="sc">' + nowLab + '</div><div class="rl"></div><div class="ln">NUMEROLOGY</div><div class="rl"></div><div class="ln">ASTROLOGY</div><div class="rl"></div><div class="ln">HUMAN DESIGN</div><div class="nm">' + esc(names) + "</div>");
+      tl.innerHTML = frameCard("xtl", '<div class="cap">Today</div>');
       tl.firstChild.onclick = function () { openTimeline(people); };
       var printRow = document.createElement("div"); printRow.className = "xlinks xprint";
       printRow.innerHTML = '<span class="rb-wrap"><a href="#" id="xSave">Print reading</a></span>';
