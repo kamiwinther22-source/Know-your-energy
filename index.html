@@ -3280,7 +3280,7 @@ function ar(astro, errMsg, grid) {
       return;
     }
     let signOut = sign;
-    if (p.signUncertain) signOut = `${sign} or ${p.signAlt} — changes sign this day, exact birth time needed`; else if (p.house) signOut += ` · House ${p.house}`;
+    if (p.signUncertain) signOut = `${sign} or ${p.signAlt} — changes sign this day, exact birth time needed`;
     h += arow(glyph + name, signOut, ASTRO_KEY[name], sign, null, p.signUncertain ? p.signAlt : null);
     if (p.house) h += arow("House " + p.house, HOUSE_THEME[p.house] || "House " + p.house, "housecombo", `${ASTRO_KEY[name]}_${p.house}`);
   };
