@@ -709,3 +709,9 @@ html.red #resultsWrap .xacts .xcard.xtl .cap{font-family:'Alex Brush',cursive !i
 html.red .xacts .xcard.xtl .rl{position:absolute !important;left:10px;right:10px;margin:0 !important;height:2px !important;background:#0b0b10 !important}
 html.red .xacts .xcard.xtl .rl:nth-of-type(1){top:calc(50% - 27px)}
 html.red .xacts .xcard.xtl .rl:last-of-type{top:calc(50% + 27px)}
+/* Reading card: just the names. */
+html.red .xacts .fan-reading .dph,html.red .xacts .fan-reading .reading-tap-hint{display:none !important}
+html.red .xacts .fan-reading .dp{height:100% !important;display:flex !important;flex-direction:column;justify-content:center}
+html.red .xacts .fan-reading .dplist{flex:0 0 auto !important;height:auto !important}
+html.red .xacts .fan-reading .report-tray-preview{height:auto !important}
+html.red .xacts .fan-reading .report-preview{font-size:25px !important;line-height:27px !important}
