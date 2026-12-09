@@ -873,7 +873,7 @@ html,body{overflow-x:clip !important;}
 .row-birth .row-time>div:first-child label{white-space:nowrap;}
 
 </style>
-<link rel="stylesheet" href="red-look.css?v=20261263">
+<link rel="stylesheet" href="red-look.css?v=20261264">
 <link rel="stylesheet" href="obsidian-look.css?v=8">
 <style id="btn3d">
 /* Buttons: same shapes; speckle-free copies of the button images (img/k3), real depth, words engraved into the face. */
@@ -3609,7 +3609,7 @@ function getAgeAtDateClient(dob, dateStr) {
 }
 
 function personRow(person, rowNum, personIdx) {
-  return quadItem(person.first, "Astrology", ar(person.astro, person.astroError), wheelWrap(person.astro), astroWheelSVG(person.astro), rowNum, ar(person.astro, person.astroError, true)) + quadItem(person.first, "Numerology", nr(person.numerology), dateExplorerControl(personIdx), null, rowNum) + quadItem(person.first, "Human Design", hdr(person.hd, person.hdError), hdWheelWrap(person.hd), hdBodygraphSVG(person.hd), rowNum);
+  return quadItem(person.first, "Astrology", ar(person.astro, person.astroError), wheelWrap(person.astro), astroWheelSVG(person.astro), rowNum, ar(person.astro, person.astroError)) + quadItem(person.first, "Numerology", nr(person.numerology), dateExplorerControl(personIdx), null, rowNum) + quadItem(person.first, "Human Design", hdr(person.hd, person.hdError), hdWheelWrap(person.hd), hdBodygraphSVG(person.hd), rowNum);
 }
 
 const SAVED_RESULT_KEY = "kye_lastResult";
@@ -4920,9 +4920,11 @@ document.addEventListener("click", e => {
 document.addEventListener("click", e => {
   const insideExpand = e.target.closest("#cardExpandBody");
   if (insideExpand) {
-    const term = e.target.closest(".term");
+    // the whole row opens its definition, not only the small label or arrow
+    const rowEl = e.target.closest(".dpr");
+    const term = e.target.closest(".term") || (rowEl && !e.target.closest(".gate-chip") ? rowEl.querySelector(".term") : null);
     if (term) {
-      const def = term.parentElement.nextElementSibling;
+      const def = term.closest(".dpr").nextElementSibling;
       if (def && def.classList.contains("dpdef")) {
         def.hidden = !def.hidden;
         term.classList.toggle("open", !def.hidden);

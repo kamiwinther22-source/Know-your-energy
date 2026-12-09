@@ -717,3 +717,4 @@ html.red .xacts .fan-reading .report-tray-preview{height:auto !important}
 html.red .xacts .fan-reading .report-preview{font-size:25px !important;line-height:27px !important}
 html.red #resultsWrap .xacts .xtlwrap .xcard.xtl{height:168px !important;min-height:0 !important}
 html.red #resultsWrap .xacts .xtlwrap .xcard.xtl>b{height:144px !important;min-height:0 !important;box-sizing:border-box}
+#cardExpand .dpr:has(.term){cursor:pointer}
