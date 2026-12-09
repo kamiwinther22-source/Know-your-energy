@@ -3333,7 +3333,7 @@ function ar(astro, errMsg, grid) {
         signOut = p.sign;
       }
       h += arow(glyph + pname(name), signOut, POINT_KEY[name], defNum, note, p.signUncertain ? p.signAlt : null);
-      if (p.house && !p.signUncertain) h += arow("House " + p.house, HOUSE_THEME[p.house] || "House " + p.house, null, null);
+      if (p.house && !p.signUncertain) h += arow("House " + p.house, HOUSE_THEME[p.house] || "House " + p.house, "house", p.house);
     });
   }
   if (astro.locationNotFound) h += `<div style="margin:14px 0 0;font-size:12px;line-height:1.4">The Ascendant and houses are left out because we could not match "${escapeHtml(astro.locationNotFound)}" to our city list. Check the spelling or try the nearest larger city. If this was your free reading, it has not been used.</div>`;
