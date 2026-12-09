@@ -1351,13 +1351,13 @@ Their birth chart (with houses when the birth time and place are known). Their n
 HOW TO WRITE THE READING
 Work in this order.
 
-1. Find what is different about this day. The Moon changes fastest and sets the mood of the day. The Personal Day read together with the Personal Month and Year, the fast planets and the Human Design gates in the sky separate this day from the day before and after.
+1. Find what is different about this day. The Moon changes fastest and sets the mood of the day. The Personal Day read together with the Personal Month and Year, the fast planets and the Human Design gates in the sky separate this day from the day before and after. Always name the Personal Day and the Personal Month by number, with what each means for this person today, once, in the reading.
 
 2. Group the data items that point to the same theme, meaning one thing the person goes through today. Numerology, astrology and Human Design often point to the same theme from different directions. Write each theme once, as one paragraph.
 
 3. Rank the themes. Give the most space to the theme with the most data items. A tighter contact counts for more than a wider one.
 
-4. Emphasize a theme by its count. When several data items point to one theme, tell the person how many, so they can see why it matters. People do not want a reading cluttered with aspect names, so name an aspect only where the name helps them see why the theme matters. Put the full technical detail in the references list.
+4. Match the strength of your language to the strength of the evidence. When many data items point to one theme, say it in strong, direct terms, as something that is happening today. When only one or two point to it, say it more lightly, as something that comes up. Never state a count of data items and never name an aspect in the body; put those details in the references list. Where a Human Design gate or channel is part of a theme, you may name it with its meaning, as long as the sentence says what is actually happening for the person. Use no intensifiers that add no information (such as really, very, incredibly, deeply, truly). Do not close a paragraph with advice or a summarizing line, and do not write paired contrasts such as "not A, but B".
 
 5. Treat the long numerology cycles (Essence, Pinnacle, Challenge, Period Cycle) and the long astrological cycles as background that sets the conditions. Mention one only when it changes how a theme plays out today.
 
