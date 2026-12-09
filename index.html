@@ -998,8 +998,8 @@ html.red .submit-wrap{padding-bottom:14px}
 #cardExpand:is(.chart-astro,.chart-hd) .dpr .dprv{order:-1 !important;flex:1 1 0 !important;min-width:0 !important;text-align:left !important;font-size:18px !important;line-height:1.2 !important;white-space:normal !important}
 #cardExpand:is(.chart-astro,.chart-hd) .dpr .dprl{order:0 !important;flex:0 0 auto !important;white-space:nowrap !important;text-align:right !important}
 #cardExpand:is(.chart-astro,.chart-hd) .dpsec{margin:10px 0 2px !important}
-/* chart wheels hidden in the opened Human Design and Astrology cards for now (remove this line to bring them back) */
-#cardExpand .wheel-wrap{display:none !important}
+/* chart wheels sit at the bottom of the opened Human Design and Astrology reports */
+#cardExpand .wheel-wrap{display:flex !important;margin:28px auto 8px !important}
 /* Astrology rows: three equal columns (planet, sign, house); the definition opens full width beneath */
 #cardExpand.chart-astro .stage-pair.a3{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;column-gap:8px !important}
 #cardExpand.chart-astro .a3 .pc-col>.dpr{margin-bottom:10px !important;padding:9px 0 6px !important}
@@ -4935,6 +4935,7 @@ document.addEventListener("click", e => {
     if (entry) {
           document.getElementById("cardExpandTitle").textContent = entry.title;
       document.getElementById("cardExpandBody").innerHTML = (entry.preHtml || "") + entry.rows;
+      { const bd = document.getElementById("cardExpandBody"), wh = bd.querySelector(".wheel-wrap"); if (wh) bd.appendChild(wh); } // the chart wheel goes at the bottom of the report
       document.getElementById("cardExpand").classList.add("open");
       if (entry.isReading) { rlEntry = entry; rlMode = "full"; rlSelected = "cur"; rlConfirm = null; renderReadingList(); }
       else { const rb = document.getElementById("cardExpandReadings"); if (rb) rb.innerHTML = ""; }
