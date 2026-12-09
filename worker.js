@@ -707,7 +707,9 @@ async function verifyTurnstile(env, token, request) {
   if (typeof token !== "string" || !token || token.length > 2048) return false;
   try {
     const form = new URLSearchParams();
-    form.set("secret", env.TURNSTILE_SECRET);
+    // the secret is either a plain Worker secret or a Cloudflare Secrets Store binding (which is read with .get())
+    const sec = env.TURNSTILE_SECRET;
+    form.set("secret", sec && typeof sec.get === "function" ? await sec.get() : sec);
     form.set("response", token);
     const ip = request && request.headers ? request.headers.get("CF-Connecting-IP") : "";
     if (ip) form.set("remoteip", ip);
