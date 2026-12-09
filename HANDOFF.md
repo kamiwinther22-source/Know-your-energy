@@ -47,6 +47,8 @@ The owner is paying for taste and expertise, and said so: "do not give me what t
 - Privacy page lists everything the server keeps, including Cloudflare logs (up to 7 days, may include connection address) and the 5-minute unlock code.
 - Bot check (Cloudflare Turnstile): the Site Key is on the site and the privacy page says so. It is NOT enforced until the owner adds the Secret Key as a Worker secret named `TURNSTILE_SECRET` (Cloudflare, Workers & Pages, know-your-energy, Settings, Variables and Secrets). Check with the owner that this is done.
 
+- Dec 9: results page fan/cards/middle row/Today and Reading cards; opened Astrology report (planet left in its own colour, larger than the sign; house row under it; whole row taps open); wheels at bottom of opened Astrology/HD reports; day-reading prompts (both) with numbered references; contrast-form ban ("rather than", "instead of", "not X but Y") in all prompts and site text; Turnstile bot check enforced (secret saved in Cloudflare); planet colours (14, spaced apart).
+
 ## NOT LIVE
 - The one-request prompt (full reading then the day part in one answer): drafted, not built. The wording must be approved by the owner word by word. Open: plain words or technical names for cycles in the day part.
 - Human Design is switched OFF in the full reading (setting INCLUDE_HUMAN_DESIGN_IN_REPORT is false).
@@ -59,6 +61,9 @@ The owner is paying for taste and expertise, and said so: "do not give me what t
 - No email option for now. Do not ask visitors questions about email. Do not compare with other sites unless asked.
 - Globe: never write interpretations of the lines. Only wording that comes from at least three qualified sources, paraphrased, with the sources shown. Online I could find only partial coverage (Martin Davis on Skyscript; Continuum articles by Maya White on Jupiter and Topaz Weis on Neptune); the books by Jim Lewis and Martin Davis are needed.
 - Do not quote the owner's rules or privacy page back to them as reasons not to do something. They are the owner's to change.
+
+- Dec 9 design: the old cream "paper" look is hated. Frames and card are parked until the background is decided (frame colour depends on it). Not ropes or cords. Frame outline stays exactly as it is; no single highlight line along an edge (that is a shortcut). Real 3D means ray-traced lighting with large softboxes, strips, dark flags and a warm bounce (see tools/render/card_frame.py). Design is SHOWN FIRST, never pushed live unseen. Planet colours were pushed unseen and the owner said they are not good enough; a sketch of black names with larger coloured symbols was shown, not answered yet.
+- Dec 9 accounts: free reading repeat is the open risk (new passkey after cancel; per-connection limit is 10 per day, counted at start). Owner wants a lower limit counted only on completed unlocks, but not so low it blocks a family; also a site-wide daily cap on free readings. Do not block VPNs. Not built, owner has not said go.
 
 ## OPEN
 - The look: frame thickness, use of colour and lighting, flatness (the owner is unhappy with all of these), plus NO GREY.
