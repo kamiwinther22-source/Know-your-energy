@@ -703,15 +703,19 @@ async function resolveOwner(env, value) {
 }
 
 // Asks Cloudflare whether a Turnstile token is genuine, unused and from our own pages. Any failure to reach Cloudflare counts as not passed.
-async function verifyTurnstile(env, token) {
+async function verifyTurnstile(env, token, request) {
   if (typeof token !== "string" || !token || token.length > 2048) return false;
   try {
     const form = new URLSearchParams();
     form.set("secret", env.TURNSTILE_SECRET);
     form.set("response", token);
-    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const ip = request && request.headers ? request.headers.get("CF-Connecting-IP") : "";
+    if (ip) form.set("remoteip", ip);
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form, signal: AbortSignal.timeout(10000) });
+    if (!r.ok) return false;
     const j = await r.json();
-    return !!(j && j.success === true && (!j.hostname || WA_ORIGINS.includes("https://" + j.hostname)));
+    // genuine, unused, from our own pages, and made for the unlock step
+    return !!(j && j.success === true && j.action === "unlock" && j.hostname && WA_ORIGINS.includes("https://" + j.hostname));
   } catch (e) {
     return false;
   }
@@ -725,7 +729,7 @@ async function handleAuth(request, env, url) {
       const ip = request.headers.get("CF-Connecting-IP") || "";
       if (body.mode === "create") {
         // bot check (Cloudflare Turnstile): a new unlock is only made for a visitor who passes it. Switched on when the TURNSTILE_SECRET secret is set.
-        if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, body.ts))) return jsonResponse({ error: "We could not confirm you are a person. Please try again." }, 403);
+        if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, body.ts, request))) return jsonResponse({ error: "We could not confirm you are a person. Please try again." }, 403);
         const day = new Date().toISOString().slice(0, 10);
         const k = "newcred:" + sha256Hex("kye-ip-v1:" + ip) + ":" + day;
         const n = parseInt(await env.PASSES.get(k) || "0", 10);

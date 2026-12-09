@@ -4379,7 +4379,7 @@ function kyeTurnstileToken() {
       let box = document.getElementById("kyeTs");
       if (!box) { box = document.createElement("div"); box.id = "kyeTs"; box.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100000"; document.body.appendChild(box); }
       box.innerHTML = "";
-      try { window.turnstile.render(box, { sitekey: KYE_TURNSTILE_SITEKEY, appearance: "interaction-only", callback: t => done(t), "error-callback": () => done(null), "timeout-callback": () => done(null) }); } catch (e) { done(null); }
+      try { window.turnstile.render(box, { sitekey: KYE_TURNSTILE_SITEKEY, appearance: "interaction-only", action: "unlock", callback: t => done(t), "error-callback": () => done(null), "timeout-callback": () => done(null) }); } catch (e) { done(null); }
     };
     if (window.turnstile) go();
     else { const sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true; sc.onload = go; sc.onerror = () => done(null); document.head.appendChild(sc); }
