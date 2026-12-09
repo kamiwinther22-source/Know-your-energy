@@ -543,7 +543,7 @@
       var show = function (r) {
         if (!panel.parentNode) return;
         var paras = String(r.body || "").split(/\n\s*\n/).filter(function (s) { return s.trim(); });
-        panel.classList.add("full"); panel.innerHTML = head + (r.headline ? "<h3>" + esc(r.headline) + "</h3>" : "") + paras.map(function (s) { return "<p>" + esc(s.trim()) + "</p>"; }).join("") + ((r.references || []).length ? "<details><summary>What this draws on</summary>" + r.references.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join("") + "</details>" : "");
+        panel.classList.add("full"); panel.innerHTML = head + (r.headline ? "<h3>" + esc(r.headline) + "</h3>" : "") + window.kyeDayHtml(r).paras + window.kyeDayHtml(r).list;
       };
       var have = readSavedDays()[dk]; if (have) { show(have); return; }
       if (auto && !email) {

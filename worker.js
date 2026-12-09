@@ -1370,7 +1370,7 @@ Work in this order.
 OUTPUT
 Return only this JSON object, with no text around it:
 {
-  "body": "The reading in short paragraphs separated by a blank line, one theme per paragraph, the best-supported theme first.",
+  "body": "The reading in short paragraphs separated by a blank line, one theme per paragraph, the best-supported theme first. Start each sentence that rests on one or more references with that reference's number in square brackets, for example [3] or [2][5]. The number is the entry's position in the references list, counting from 1. Never cite the Left out entry.",
   "references": ["Every data item behind the themes you wrote, in short technical shorthand with the orb in degrees, one per entry. Then one final entry beginning \"Left out:\" that lists the data items you did not use, or \"Left out: nothing\"."]
 }`;
 
@@ -1383,9 +1383,11 @@ The readers know none of these systems. Write in plain words, with warmth and a 
 
 Interpret the data by established meanings. Do not make anything up.
 
+Match the strength of your language to the strength of the evidence. When many data items point to one theme, say it in strong, direct terms, as something that is happening that day. When only one or two point to it, say it more lightly, as something that comes up. Never state a count of data items and never name an aspect in the body; put those details in the references. Where a Human Design gate or channel is part of a theme, you may name it with its meaning, as long as the sentence says what is actually happening between them. Use no intensifiers that add no information (such as really, very, incredibly, deeply, truly). Do not close a paragraph with advice or a summarizing line, and do not write paired contrasts such as "not A, but B". Always name each person's Personal Day and Personal Month by number, with what each means for that person that day, once, in the reading.
+
 Write about romance, dating or sex only in a romantic relationship where both people are 18 or older on that date.
 
-Return one JSON object only: \`body\` (the reading) and \`references\` (short technical shorthand for what the reading draws on).`;
+Return one JSON object only: \`body\` (the reading) and \`references\` (short technical shorthand for what the reading draws on, one data item per entry, with the orb in degrees, then one final entry beginning "Left out:" that lists the data items you did not use, or "Left out: nothing"). Start each sentence in the body that rests on one or more references with that reference's number in square brackets, for example [3] or [2][5]. The number is the entry's position in the references list, counting from 1. Never cite the Left out entry.`;
 
 const DAY_SIGNS = [ "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces" ];
 

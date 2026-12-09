@@ -31,6 +31,12 @@
 .device-note p{margin:0.15rem 0;}
 .util-link{background:none;border:0;padding:0.5rem 0.7rem;margin:0 0.2rem;font:inherit;font-weight:700;text-decoration:underline;color:#1C2CA9;cursor:pointer;min-height:44px;min-width:44px;}
 .util-msg{min-height:1.2em;font-style:italic;}
+
+/* numbered references in day readings */
+sup.rf{font-size:.62em;font-weight:700;vertical-align:super;line-height:0;margin:0 1px 0 0;padding:0 1px;color:#0b0b10;cursor:pointer;position:relative}
+sup.rf::before{content:"";position:absolute;inset:-9px -7px}
+.rfl .rfn{font-weight:700;margin-right:4px}
+.rfl.on{font-weight:700;text-decoration:underline}
 </style>
 <meta name="description" content="Your unique design described by three separate systems — astrology, numerology, and Human Design — from just your name and birth details.">
 <meta name="theme-color" content="#F7F3EA">
@@ -4805,6 +4811,30 @@ function rlShowCurrent() {
   rlSelected = "cur";
 }
 
+// Day readings: the model puts [n] at the start of a sentence for the numbered reference behind it. Each valid [n] becomes a tiny raised number; tapping it opens the references list at that entry.
+function kyeDayHtml(r) {
+  const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const refs = (r.references || []).map(String), n = refs.length;
+  const paras = String(r.body || "").split(/\n\s*\n/).filter(x => x.trim()).map(x =>
+    "<p>" + e(x.trim()).replace(/(\s?)((?:\[\d+\]\s*)+)/g, (m, sp, marks) => sp + (marks.match(/\d+/g) || []).filter(k => +k >= 1 && +k <= n).map(k => `<sup class="rf" data-r="${k}">${k}</sup>`).join("")) + "</p>").join("");
+  const list = n ? '<details class="rfd"><summary>What this draws on</summary>' + refs.map((x, i) => `<div class="rfl" data-n="${i + 1}"><span class="rfn">${i + 1}</span> ${e(x)}</div>`).join("") + "</details>" : "";
+  return { paras, list };
+}
+document.addEventListener("click", ev => {
+  const s = ev.target.closest && ev.target.closest("sup.rf");
+  if (!s) return;
+  ev.stopPropagation();
+  const box = s.closest(".tl-day") || document;
+  const d = box.querySelector("details.rfd");
+  if (!d) return;
+  d.open = true;
+  const it = d.querySelector('.rfl[data-n="' + s.dataset.r + '"]');
+  if (!it) return;
+  d.querySelectorAll(".rfl.on").forEach(x => x.classList.remove("on"));
+  it.classList.add("on");
+  it.scrollIntoView({ block: "center", behavior: "smooth" });
+}, true);
+
 function rlShowDay(it) {
   let r = null;
   try { r = (JSON.parse(localStorage.getItem(DAY_READINGS_KEY) || "{}") || {})[it.key]; } catch (_) {}
@@ -4818,7 +4848,7 @@ function rlShowDay(it) {
   const paras = String(r.body || "").split(/\n\s*\n/).filter(x => x.trim());
   const panel = document.createElement("div");
   panel.className = "tl-day full past";
-  panel.innerHTML = '<div class="dt">' + escapeHtml(it.label) + "</div>" + (r.headline ? "<h3>" + escapeHtml(r.headline) + "</h3>" : "") + paras.map(x => "<p>" + escapeHtml(x.trim()) + "</p>").join("") + ((r.references || []).length ? "<details><summary>What this draws on</summary>" + r.references.map(x => "<div>" + escapeHtml(x) + "</div>").join("") + "</details>" : "") + '<button type="button" class="tl-chip" id="tlToday">Back to the current reading</button>';
+  panel.innerHTML = '<div class="dt">' + escapeHtml(it.label) + "</div>" + (r.headline ? "<h3>" + escapeHtml(r.headline) + "</h3>" : "") + kyeDayHtml(r).paras + kyeDayHtml(r).list + '<button type="button" class="tl-chip" id="tlToday">Back to the current reading</button>';
   panel.querySelector("#tlToday").onclick = () => { if (window.kyeShowDayReading) window.kyeShowDayReading(); rlSelected = null; renderReadingList(); };
   host.insertBefore(panel, host.querySelector(".tl-info"));
   host.classList.add("has-day");
@@ -4985,6 +5015,6 @@ document.addEventListener("click", e => {
 <script type="module">if(document.documentElement.classList.contains("obsidian"))import("./obsidian.js");</script>
 <div class="site-foot">&copy; 2026 Know Your Energy &middot; <a href="/terms.html">Terms</a> &middot; <a href="/privacy.html">Privacy</a></div>
 <style>.site-foot{text-align:center;font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;padding:18px 12px 26px}.site-foot a{color:#fff;font-weight:500}.tiny-contact{font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;text-align:center;margin:6px 0 0}.tiny-contact a{color:#fff}</style>
-<script src="extras.js?v=45" defer></script>
+<script src="extras.js?v=46" defer></script>
 </body>
 </html>
