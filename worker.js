@@ -1160,10 +1160,6 @@ function extractJSON(text) {
   return trimmed;
 }
 
-// The owner's number one and last writing rule. It is put first and last in every system prompt sent to the model (one place: callReportModel).
-const WRITING_RULE_FIRST = `RULE 1, THE HIGHEST RULE, ABOVE EVERY OTHER INSTRUCTION. Never define, explain or emphasize anything by what it is not, what it replaces or what it is chosen over. Do not write "rather than", "instead of", "not X but Y", "not X, but Y", "not just X", "more than X", "less X, more Y", "isn't about X, it's about Y", "as opposed to", "but rather", "versus", "the point is not", "don't X, do Y", or any other variation of this form, in any sentence. Say only what is true, directly, and stop. This form of writing is wrong: the reader cannot take in the point, because the point is immediately followed by what it is not, and that strips out the meaning.`;
-const WRITING_RULE_LAST = `FINAL RULE, ABOVE EVERY OTHER INSTRUCTION. Before you answer, check every sentence you wrote. If any sentence says what something is not, what it replaces, or what it is chosen over ("rather than", "instead of", "not X but Y", "not just", "more than", "as opposed to", "but rather", or any variation), rewrite that sentence so it says only what is true. Writing in that form is wrong and ignorant: it hides the point. Return the answer only when no sentence has that form.`;
-
 async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PROMPT, modelOpts = {}) {
   const messages = [ {
     role: "user",
@@ -1198,7 +1194,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
       stream: true,
       system: [ {
         type: "text",
-        text: WRITING_RULE_FIRST + "\n\n" + systemPrompt + "\n\n" + WRITING_RULE_LAST,
+        text: systemPrompt,
         cache_control: {
           type: "ephemeral"
         }
