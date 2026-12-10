@@ -2,6 +2,44 @@
 
 The owner does not code. Do not explain how you did things. Say what happened and what you need from them.
 
+## READ THIS FIRST: state at the end of the Dec 9-10 thread (where this conflicts with older sections below, THIS wins)
+
+### What the owner is really asking for (said many times, in their words)
+- **The background is half of every design.** When the owner says the site must feel made of a material, with lighting, depth and layers, they mean the BACKGROUND as much as the objects on it. Never show cards, buttons or frames on a background the owner has not accepted. Never default to the current flat deep green: they have rejected it for about a year.
+- **Show a real range, 2 or 3 at once, never more.** Truly different looks, not variations of one. Take them from real reference photos, not from your own invented textures. The owner said: "I thought you would, with care and precision, do the best job you could possibly do." Work carefully: choose a palette first (sample it from the real reference photo), decide which colour does which job (background, frame, face, lettering), check harmony, and only then render. Do not throw random materials together and hope.
+- **Reword before building.** The owner asked for this: say in your own words what you think they are asking, and let them confirm, before any render. They also hate obvious questions. Use judgement: reword when the request is a design direction, just do it when it is a clear instruction.
+- **When the owner interrupts, stop and read it.** It is always relevant. Do not carry on with the old plan.
+- **They cannot name what is wrong with a design.** You must name the problems yourself (flat, washed out, pale lettering on a pale face, colours that fight) and fix them before showing anything. Rate your own work honestly; the owner rated this thread's previews about 3 out of 10 and wants 9 to 10.
+- **Do not generalise.** Apply what they say to exactly what they said. Their "no" is specific.
+- **Never say something is live unless the deploy finished.** Check `gh api repos/kamiwinther22-source/Know-your-energy/actions/runs` and the live site, and tell the owner when it finishes. They were angry when told "live" about work that was still a draft.
+- **Bans clarified today:** NOT banned: blue, purple, any colour. BANNED: the look of an "esoteric night sky". Also banned: soft fabric looks, veined marble, the old cream "paper" look, ropes/cords, rectangles (the owner hates rectangles; the site's button shape is the faceted silver ingot, see img/k3/rbtn.png), glass buttons mixed with other materials, a sheen that washes colour out, shortcuts (straightening the frame outline, one highlight line down a frame edge, CSS gradients). "Do not apply that rule right now" about panels behind words was only for the label-plate exploration.
+- **Frames:** keep the wavy outline shape (img/results/cord-champ-188x300.webp) but they may be thinner than the champagne ones, not wire thin. Frame colour depends on the background, so decide the background first.
+
+### The look exploration (not live, nothing decided)
+- The owner was shown 8 real reference objects (Met Museum public domain photos, sheet in `tools/render/ref/finish_options.jpg`): 1 fired enamel (cloisonne), 2 mother-of-pearl inlay, 3 iridescent art glass, 4 gold and set stones, 5 stone inlay (pietra dura), 6 glazed porcelain, 7 gilt metal and shell, 8 embroidered silk velvet. They asked me to pick two and apply them to the results page including frames, card faces, buttons, lighting and words. I picked mother-of-pearl and fired enamel, rendered them on the old dark green, and the owner rejected the result as ugly and as built on a background they did not want.
+- The last thing proposed and NOT yet approved: pick one look, sample its palette from the real photo (the enamel vase was suggested), mark the role of each colour, and show a small palette board before any render. The owner has not chosen a look. Start by asking nothing obvious: propose the palette board for 2 or 3 truly different looks, each with a matching BACKGROUND, from the 8 references.
+- Render pipeline (Blender `bpy` 5.3 works in the cloud session, Cycles CPU, about 35 seconds at 585 px wide, 5 minutes at 1170 px): `tools/render/results_preview.py` (usage `python results_preview.py -- <P|E> out.png <width> <samples>`; env BG=G/N/E picks the ground; needs the Alex Brush font, downloadable from github.com/google/fonts ofl/alexbrush). Lessons: metal needs dark and bright reflections, so use reflection-only emissive cards; a big visible overhead light veils flat glossy tops; domed (cabochon) tops look far better than flat ones; the frame band needs smooth distance fields or the silver breaks into dashes at the waist.
+- Free real material scans exist at Poly Haven (api.polyhaven.com, CC0). Met Open Access API works (collectionapi.metmuseum.org/public/collection/v1.1). Wikimedia search returns poor results; Pexels is blocked.
+
+### Colours the owner approved (NOT yet applied in the site code)
+- Metallic number colours: 1 red, 2 hot pink, 3 lemon yellow, 4 black, 5 copper, 6 sky blue, 7 violet, 8 green, 9 pearl white; 11 = 2, 22 = 4, 33 = 6. No brown anywhere. The reference render is `scratchpad` file metal/v18_w.png (may be gone); the table above is the source of truth.
+- Planets take the colour of their number: Sun 1, Moon 2, Jupiter 3, Uranus 4, Mercury 5, Venus 6, Neptune 7, Saturn 8, Mars 9. Pluto, the Nodes, Chiron and Lilith are undecided.
+- The live site still has the OLD flat number colours in `extras.js` (`var NC`, 8 is brown #935734) for the Timeline, and a rejected set of 14 distinct planet colours in `index.html` (`PLANET_COLOR`). The owner wants the approved metals as real lit metal, on the words and symbols (not discs), and said coloured words must stay legible: pearl 9 and lemon 3 are pale on a pale card and need a design answer (do not drop them).
+- Sign colours (Human Design wheel and Astrology wheel should match): proposal on the table, each sign takes its ruling planet's number colour (Aries 9, Taurus and Libra 6, Gemini and Virgo 5, Cancer 2, Leo 1, Sagittarius 3, Capricorn 8, Aquarius 4, Pisces 7, Scorpio open). The owner has not decided whether signs need colour at all.
+- The owner also asked for planet symbols to be larger or thicker (they are very thin lines). Not done.
+
+### Live this thread (all on main, deploys checked)
+- Results page: bigger cards in a playing-card fan, thumb-slide to reorder, Reading / Globe / Timeline row between the two people, small Today card (centred), Reading card shows only the names.
+- Opened Astrology report: planet row left with its colour, larger than the sign; house row under it, smaller; tap anywhere on a row; the wheels sit at the bottom of the opened Astrology and Human Design reports. 48 new house texts for North Node, South Node, Chiron, Lilith (from CafeAstrology pages; the owner knows they are not from books).
+- Day reading prompts (single and two-person) rewritten with the owner's changes; numbered references on the lines; the ban on the "this instead of that / rather than / not X but Y" form is in all prompts and all site text.
+- Bot check (Turnstile) is enforced: the secret is saved in Cloudflare and fake tokens are refused. A real phone unlock has NOT been tested yet.
+- Not live: larger/bolder wheels (half-finished on a local branch and a patch), anything from the look exploration.
+
+### Open decisions waiting for the owner
+- Free-reading abuse: my recommendation was a per-connection limit of 5 new unlocks per day counted only on completed unlocks (not 2, which would block a family), plus a site-wide daily cap. Do not block VPNs. The owner has not said go. Readings are NOT stored on the server: people save their own through Save / Print.
+- Combined sign-in-house meanings: back burner, after the payment processor. Year 7 and the other Personal Years: not now.
+- The owner's own words for the next thread's first message should be answered in a few words before work starts.
+
 ## NO GREY (rule, not a taste signal)
 Never use flat grey as a main, background or large-area colour anywhere (maps, panels, frames, text blocks). Grey is not silver: silver is metallic with real light and depth, flat grey is not. The owner judges grey by eye. Do not run, use or quote any automatic grey score; the owner never asked for one. The line under "What the owner reacted against" is this same rule.
 
