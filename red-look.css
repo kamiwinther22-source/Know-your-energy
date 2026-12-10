@@ -484,12 +484,12 @@ html.red .site-foot,html.red .site-foot a{font-size:16px !important;white-space:
 /* ================= results page look ================= */
 html.red #resultsWrap .ttl,html.red #resultsWrap .xpass .h,html.red #resultsWrap .fan-name,html.red #resultsWrap .xglobe .gl{color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important}
 /* ---- results page: ribbon frames. The frame image is the card's background; the white face sits BEHIND it (negative z-index), so the ribbon is always in front. ---- */
-html.red .fan-card>.quad-item{background:url(img/results/cord-champ-188x300.webp?v=70) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
-html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-champ-107x204.webp?v=70) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-card>.quad-item{background:url(img/results/cord-champ-188x300.webp?v=71) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
+html.red .fan-reading>.panel-auto,html.red .fan-reading>.panel-error{background:url(img/results/cord-champ-107x204.webp?v=71) 0 0/100% 100% no-repeat !important;clip-path:none !important;border-radius:0 !important}
 html.red .fan-card,html.red .fan-reading{isolation:isolate}
 html.red .fan-card>.quad-item::before,html.red .fan-reading>.panel-auto::before,html.red .fan-reading>.panel-error::before{display:block !important;content:"" !important;position:absolute !important;inset:12px !important;background:#fff !important;border-radius:16px !important;clip-path:none !important;box-shadow:none !important;z-index:-1 !important}
 html.red .fan-card>.quad-item{padding:34px 32px 24px !important}
-html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-champ-107x204.webp?v=70) 0 0/100% 100% no-repeat !important;clip-path:none !important;z-index:3 !important;pointer-events:none}
+html.red #resultsWrap .xcard>i{display:block !important;background:url(img/results/cord-champ-107x204.webp?v=71) 0 0/100% 100% no-repeat !important;clip-path:none !important;z-index:3 !important;pointer-events:none}
 html.red #resultsWrap .xcard>b{margin:12px !important;height:176px !important;border-radius:16px !important;clip-path:none !important;padding:8px 6px 4px !important;position:relative;z-index:2}
 html.red #resultsWrap .xcard::after{display:none !important}
 
@@ -622,13 +622,6 @@ html.red body #resultsWrap .xpass .pw{gap:20px !important;margin-bottom:0 !impor
 html.red body #resultsWrap .xlinks{filter:none !important}
 html.red body #resultsWrap .xlinks .rb-wrap{width:230px;max-width:100%;margin:0 auto 18px}
 html.red body #resultsWrap .xlinks .rb-wrap a{width:100%;flex:none;display:flex}
-
-/* ---- results page cards: path-traced thick champagne frame with a pearl-ivory face (tools/render/card_frame.py). The face is part of the picture. ---- */
-html.red body .fan-card>.quad-item{background-image:url(img/results/card-188x300.webp?v=17) !important}
-html.red body .fan-reading>.panel-auto,html.red body .fan-reading>.panel-error,html.red body #resultsWrap .xcard>i{background-image:url(img/results/card-107x204.webp?v=17) !important}
-html.red body .fan-card>.quad-item::before,html.red body .fan-reading>.panel-auto::before,html.red body .fan-reading>.panel-error::before{display:none !important}
-html.red body #resultsWrap .xcard>b{background:transparent !important}
-html.red body #resultsWrap .xcard>i{z-index:1 !important}
 
 /* ---- results page (owner's edits, Dec 2) ---- */
 /* wordmark: one line, much larger, scales with the screen width so it never wraps */
