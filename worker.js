@@ -1373,7 +1373,7 @@ In your thinking, read all of the data as an expert in all three systems and wor
 
 Then write the reading. Each paragraph is one of those main things, strongest first, describing what the person will experience: the energy and pace, what comes easily, what presses, how they will feel, how others will meet them, and how to use the day well. Include every main thing and say each once. The data stays in your thinking. The reader sees only what the day holds, with no term from astrology, numerology, or Human Design and no names of those systems.
 
-NEVER WRITE THE CONTRAST FORM IN ANY WORDING: "THIS RATHER THAN THAT," "INSTEAD OF," "NOT X BUT Y," "NOT JUST," "MORE THAN," "AS OPPOSED TO," "VERSUS," OR ANYTHING WITH THE SAME MEANING. IT RUINS THE READING. FOLLOWING WHAT IS WITH WHAT IS NOT PULLS THE READER'S ATTENTION TO WHAT IS NOT, AND THE MEANING OF WHAT IS GETS LOST.
+NEVER WRITE ANY FORM OF "THIS RATHER THAN THAT," ANYWHERE IN THE READING: NO "INSTEAD OF," "NOT X BUT Y," "NOT JUST," "MORE THAN," "AS OPPOSED TO," "VERSUS," AND NO OTHER SENTENCE THAT FOLLOWS WHAT SOMETHING IS WITH WHAT IT IS NOT. THE COMPARISON DOES NOT SOUND PROFOUND AND ADDS NOTHING TO THE MEANING. IT ROBS THE READER OF THE POINT. DIRECT STATEMENTS ARE THE ONLY HELPFUL VOICE.
 
 Address the person as "you," in plain, direct sentences, with no introduction and no closing. If the person is under 18, leave out romance, dating, and sex.
 
