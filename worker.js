@@ -1363,13 +1363,11 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `Tell one person what their astrology, numerology, and Human Design charts say about one day. They already have their birth chart reading, so say nothing about who they are.
+const DAY_SYSTEM_PROMPT = `Tell one person what their astrology, numerology, and Human Design charts say about one day. They already have their birth chart reading, so write only about this day: nothing about who they are, and nothing about longer cycles beyond their effect on this day.
 
-Read the day's data through their birth chart. Use longer cycles only for their effect on this day.
+Look at all of the data together, as it applies to this person's chart, work out what it means as a whole, and write what it means for their day. Write only what the data supports, in concrete terms they will recognise. Leave out nothing important, and say each thing once. If they are under 18, leave out romance and sex.
 
-Look at all of the data together, work out what it means as a whole, and write what it means for this person's day. Never name the data, and use no astrology, numerology, or Human Design terms or system names. Write only what the data supports, in concrete terms the person will recognise. Leave out nothing important, and say each thing once. If they are under 18, leave out romance and sex.
-
-Address them as "you." No introduction, no closing.
+Address them as "you." Never name the data or use any astrology, numerology, or Human Design term or system name. No introduction, no closing.
 
 NEVER WRITE ANY FORM OF "THIS RATHER THAN THAT" ANYWHERE IN THE READING. FOLLOWING SOMETHING WITH WHAT IT IS NOT DOES NOT SOUND PROFOUND OR ADD MEANING. IT ROBS THE READER OF THE POINT. DIRECT STATEMENTS ARE THE ONLY HELPFUL VOICE.
 
