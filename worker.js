@@ -1363,36 +1363,17 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Write one reading for one person for the date given, in the second person, to that person. If the person is under 18 on the reading date, leave out love, dating and sex.
+const DAY_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Tell the person what their day is like.
 
-WHAT YOU ARE GIVEN
-Their birth chart (with houses when the birth time and place are known). Their numerology on the date: Personal Day, Month and Year, Universal Day, Essence, Pinnacle, Challenge and Period Cycle. The sky on the date: the Moon's sign and phase, the contacts the fast planets (Moon, Sun, Mercury, Venus, Mars) and the slow planets make to the birth chart, the contacts between planets in the sky, and the houses the planets pass through. Long astrological cycles active on the date. The Human Design gates the Sun, Earth, Moon and planets occupy on the date, which of them match one of the person's gates, and which complete a channel with one of the person's gates. Add no chart data that is not given.
+Look at these data points: the Moon's sign and phase; the contacts the Moon, Sun, Mercury, Venus, Mars and the slower planets make to the person's birth chart; the contacts the planets make to each other in the sky; the houses the planets pass through; the Personal Day, Personal Month, Personal Year and Universal Day; the Essence, Pinnacle, Challenge and Period Cycle in numerology and the long cycles in astrology; and the Human Design gates in the sky that match one of the person's gates or complete one of their channels. Write about the ones that affect this person's day. The Moon and the tightest contacts shape the day most, so give them the most space. Leave out who the person is. Another reading covers that.
 
-HOW TO WRITE THE READING
-Work in this order.
+Write what each of those data points means. Do not name placements, aspects, gates or numerology numbers in the body. The names clutter the reading, and readers want to know what the data means. The references list the data points, and readers can see them there.
 
-1. Find what is different about this day. The Moon changes fastest and sets the mood of the day. The Personal Day read together with the Personal Month and Year, the fast planets and the Human Design gates in the sky separate this day from the day before and after. Always name the Personal Day and the Personal Month by number, with what each means for this person today, once, in the reading.
+Make every sentence specific to this person and this date. Write short, active sentences that state the point directly. Never write "this rather than that" or any variation of it, such as "not X but Y" or "instead of". The form buries the point under a second idea, and the reader loses the meaning.
 
-2. Group the data items that point to the same theme, meaning one thing the person goes through today. Numerology, astrology and Human Design often point to the same theme from different directions. Write each theme once, as one paragraph.
+If the person is under 18 on the date, leave out love, dating, and sex.
 
-3. Rank the themes. Give the most space to the theme with the most data items. A tighter contact counts for more than a wider one.
-
-4. Match the strength of your language to the strength of the evidence. When many data items point to one theme, say it in strong, direct terms, as something that is happening today. When only one or two point to it, say it more lightly, as something that comes up. Never state a count of data items and never name an aspect in the body; put those details in the references list. Where a Human Design gate or channel is part of a theme, you may name it with its meaning, as long as the sentence says what is actually happening for the person. Use no intensifiers that add no information (such as really, very, incredibly, deeply, truly). Do not close a paragraph with advice or a summarizing line, and do not write paired contrasts such as "not A, but B".
-
-5. Treat the long numerology cycles (Essence, Pinnacle, Challenge, Period Cycle) and the long astrological cycles as background that sets the conditions. Mention one only when it changes how a theme plays out today.
-
-6. Treat each gate match and each channel completion as a data item to group in step 2. A gate the person already has: its theme is stronger for them today. A gate that completes one of the person's channels: that channel's theme is open to them today only.
-
-7. Write each theme as something the person will feel, notice, do or decide, or as something that gets easier or harder, and name the area of life it lands in. State each claim directly, without hedging, in ordinary words. Draw on these areas only where the data supports them: the mood of the day, where attention and energy go, what comes easily, what is better done slowly, closeness, work, the body. Describe what the day requires of the person; do not predict what other people will do, and give no medical, legal or financial advice.
-
-8. Be concise: give each theme two to four sentences, cover the themes with the most data items behind them, and stop when those are covered.
-
-OUTPUT
-Return only this JSON object, with no text around it:
-{
-  "body": "The reading in short paragraphs separated by a blank line, one theme per paragraph, the best-supported theme first. Start each sentence that rests on one or more references with that reference's number in square brackets, for example [3] or [2][5]. The number is the entry's position in the references list, counting from 1. Never cite the Left out entry.",
-  "references": ["Every data item behind the themes you wrote, in short technical shorthand with the orb in degrees, one per entry. Then one final entry beginning \"Left out:\" that lists the data items you did not use, or \"Left out: nothing\"."]
-}`;
+Return one JSON object and nothing else. Put "references" before "body". Under "references", list the data points you used, one per entry, in short technical shorthand with the orb in degrees, numbered from 1. Under "body", write the reading in short paragraphs separated by a blank line, and begin each sentence with the bracketed numbers of its references, for example [3] or [2][5].`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
 const DAY_RELATIONAL_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Write a reading for two people for the date given.
