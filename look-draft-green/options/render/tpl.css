@@ -1,0 +1,21 @@
+html.red,html.red body{background:@BG@ !important;background-attachment:fixed !important}
+html.red #hookStep,html.red .content{background:transparent !important}
+html.red #hookStep>*:not(.hero-illustration):not(.deco){width:304px !important;max-width:304px !important;margin-left:auto !important;margin-right:auto !important}
+html.red #hookStep .r-sys{width:100% !important;max-width:340px !important;font-size:11px !important;letter-spacing:.13em !important;white-space:nowrap !important}
+html.red #hookStep .r-fcr{font-size:30px !important}
+html.red #hookStep .r-b22 li:before,html.red #hookStep .r-b22:after{display:none !important}
+html.red #hookStep .r-b22 li{font-size:16px !important;text-transform:none !important;letter-spacing:.01em !important;line-height:1.4 !important}
+html.red #hookStep .r-b22 li .ln{display:block}
+html.red #hookStep .r-b22{margin-top:22px !important}
+html.red #hookStep .r-b22.r-b22-2{margin-top:22px !important}
+html.red #hookStep .r-free{margin-top:22px !important}
+html.red #hookStep .r-free .r-free-lead{font-size:14px !important;letter-spacing:.3em !important}
+html.red #hookStep .r-free .r-free-word .free3d{width:304px !important}
+/* one plain solid colour, no shadow, no gradient */
+html.red #hookStep .r-h1,html.red .r-h1,html.red #hookStep .chrome,html.red #hookStep .r-fcr,html.red #hookStep .r-sys,html.red #hookStep .r-free-lead,html.red #hookStep .r-b22 li{
+ background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:@TXT@ !important;-webkit-text-fill-color:@TXT@ !important;-webkit-text-stroke:0 !important;text-shadow:none !important;filter:none !important}
+html.red #hookStep .rb-wrap{display:flex;justify-content:center}
+html.red #hookStep .hero-continue-btn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:260px;height:64px;background:url(http://kye.test/__m/btn.png) center/100% 100% no-repeat !important;filter:none !important;box-shadow:none !important}
+html.red #hookStep .hero-continue-btn:before,html.red #hookStep .hero-continue-btn:after{display:none !important}
+html.red #hookStep .hero-continue-btn .hero-continue-label{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:100% !important;height:100%;font-family:"Fraunces",serif !important;font-weight:700 !important;font-size:26px !important;filter:none !important;-webkit-text-stroke:0 !important;letter-spacing:.02em !important;background:none !important;color:@BTN@ !important;-webkit-text-fill-color:@BTN@ !important;text-shadow:none !important}
+html.red #hookStep .deco{position:absolute !important;left:50%;top:0;width:412px !important;max-width:none !important;height:auto;transform:translateX(-50%);z-index:-1;pointer-events:none;margin:0 !important}
