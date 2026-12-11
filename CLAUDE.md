@@ -6,6 +6,7 @@
 - Grey is only for depth on 3D objects and as part of silver. It is never text or fonts, and never a main colour or a background. Grey that is not made into silver and is left flat is never on the page. Silver is metallic, with real light and depth, and is fine.
 - The only shadows are the ones that make an object look 3D, tight up against the object that casts them. No other shadow, and no dark layer, fade or darkened edge, over any part of the page or any word, at any size. The words are always crystal clear.
 - The owner judges grey by eye. Do not run, use or quote any automatic grey score; the owner never asked for one.
+- Quality floor: the home page as it stood on 11 December 2026 (the white satin pearl sun with silver and gem orbit rings, the 3D "FREE!" lettering, the silver "Unlock" bar). Nowhere on the website is lower quality than that page. It is the minimum, and the work is to improve on it drastically.
 
 ## HOW TO WORK (owner). Rules, not taste notes.
 - Never use credits doing anything the owner has not specifically told you to do. The one case where "specifically" does not apply is when they ask for possibilities or things they have not been shown before. Even then, tell them what you are about to do first: for example how many previews you will make, and whether it is on the live page or only a sketch.
