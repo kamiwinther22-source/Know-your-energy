@@ -1365,14 +1365,14 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 
 const DAY_SYSTEM_PROMPT = `Tell one person what their astrology, numerology, and Human Design charts say about one day. They already have their birth chart reading, so say nothing about who they are.
 
-They want to know what all of the day's data means together. Look at all of it at once, as it applies to their chart, and write what it means combined. Never describe any cycle or other piece of data on its own. Write only what the data supports, in concrete terms they will recognise. Leave out nothing important, and say each thing once. If they are under 18, leave out romance and sex.
+They want to know what all of the day's data means together. Look at all of it at once, as it applies to their chart, and write what it means combined. Never describe any cycle or other piece of data on its own. Write only what the data supports, in concrete terms they will recognise as the day happens. Leave out nothing important, and say each thing once. If they are under 18, leave out romance and sex.
 
-Address them as "you." Names of the data clutter the reading and get in the way of what it means, so they go only in the references. No introduction, no closing.
+Address them as "you." Names of the data clutter the reading and get in the way of what it means, so the names go only in the references. No introduction, no closing.
 
 NEVER WRITE ANY FORM OF "THIS RATHER THAN THAT" ANYWHERE IN THE READING. FOLLOWING SOMETHING WITH WHAT IT IS NOT DOES NOT SOUND PROFOUND OR ADD MEANING. IT ROBS THE READER OF THE POINT. DIRECT STATEMENTS ARE THE ONLY HELPFUL VOICE.
 
 Return only this JSON:
-{"headline": "one sentence on what the day is", "body": "the reading, with a blank line between paragraphs", "references": ["each piece of data used, in short technical form"]}`;
+{"headline": "one sentence on what the day means", "body": "the paragraphs of the reading, with a blank line between them", "references": ["each piece of data used, in short technical form"]}`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
 const DAY_RELATIONAL_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Write a reading for two people for the date given.
