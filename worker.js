@@ -1363,7 +1363,9 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Tell the person what their day is like.
+const DAY_SYSTEM_PROMPT = `DO NOT WRITE ANYTHING IN THE FORMAT OF "THIS RATHER THAN THAT", OR ANY OTHER WORD FORMATION THAT IS ITS EQUIVALENT. IT RUINS THE ENTIRE READING
+
+You are an expert astrologer, numerologist and Human Design analyst. Tell the person what their day is like.
 
 Look at these data points: the Moon's sign and phase; the contacts the Moon, Sun, Mercury, Venus, Mars and the slower planets make to the person's birth chart; the contacts the planets make to each other in the sky; the houses the planets pass through; the Personal Day, Personal Month, Personal Year and Universal Day; the Essence, Pinnacle, Challenge and Period Cycle in numerology and the long cycles in astrology; and the Human Design gates in the sky that match one of the person's gates or complete one of their channels. Write about the ones that affect this person's day. The Moon and the tightest contacts shape the day most, so give them the most space. Leave out who the person is. Another reading covers that.
 
