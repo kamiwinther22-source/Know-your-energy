@@ -1367,7 +1367,7 @@ const DAY_SYSTEM_PROMPT = `Tell one person what their astrology, numerology, and
 
 Look at all of the data together, as it applies to this person's chart, work out what it means as a whole, and write what it means for their day. Write only what the data supports, in concrete terms they will recognise. Leave out nothing important, and say each thing once. If they are under 18, leave out romance and sex.
 
-Address them as "you." Never name the data or use any astrology, numerology, or Human Design term or system name. No introduction, no closing.
+Address them as "you." They want to know what the data means. Naming it clutters the reading and gets in the way of that, so the names go only in the references. No introduction, no closing.
 
 NEVER WRITE ANY FORM OF "THIS RATHER THAN THAT" ANYWHERE IN THE READING. FOLLOWING SOMETHING WITH WHAT IT IS NOT DOES NOT SOUND PROFOUND OR ADD MEANING. IT ROBS THE READER OF THE POINT. DIRECT STATEMENTS ARE THE ONLY HELPFUL VOICE.
 
