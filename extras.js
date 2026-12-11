@@ -490,6 +490,8 @@
 
   // The owner's colours for the numbers. A master number takes the colour of its reduced digit.
   var NUM_COLOR = { 1: "#e9313d", 2: "#ffb43a", 3: "#ffe474", 4: "#28c487", 5: "#28d0d3", 6: "#4a8aee", 7: "#bc71e8", 8: "#f7c1b7", 9: "#eb3aaf" };
+  // Planets with a number (Cheiro): Jupiter 3, Uranus 4, Neptune 7, Saturn 8. Their bars take that number's colour.
+  var PLANET_NUM = { jupiter: 3, uranus: 4, neptune: 7, saturn: 8 };
   NUM_COLOR[0] = "#f2f2f4"; NUM_COLOR[11] = NUM_COLOR[2]; NUM_COLOR[22] = NUM_COLOR[4]; NUM_COLOR[33] = NUM_COLOR[6];
   // The glossy finish: light computed on the shape's own rounded edge (diffuse shading plus a specular highlight).
   function gelFilter(id, blur, scale) {
@@ -568,8 +570,8 @@
       var colW = 100 / COLS.length, html = '<div class="tl-body" style="height:' + total + 'px">';
       if (me.zoom) { var c0 = new Date(me.selDate), my = c0.getUTCFullYear() * 12 + c0.getUTCMonth(); for (var mm = my - 36; mm <= my + 36; mm++) { var yr = Math.floor(mm / 12), mo = mm % 12, t0 = Date.UTC(yr, mo, 1), t1 = Date.UTC(yr, mo + 1, 1); if (t1 <= birthMs || t0 >= endMs) continue; if (mo === 0) html += '<div class="tl-tick yr" style="top:' + ypos(t0) + 'px">' + yr + "</div>"; } }
       else for (var yy = dob.y + 1; yy <= dob.y + years; yy++) html += '<div class="tl-tick yr" style="top:' + ypos(Date.UTC(yy, 0, 1)) + 'px">' + yy + "</div>";
-      items.forEach(function (it, ix) { var ci = KEYS.indexOf(it.col); if (ci < 0) return; var top = ypos(it.b), h = Math.max(5, ypos(it.a) - top - 3), c = it.ev ? PC[it.col] : [NUM_COLOR[it.n] || NUM_COLOR[8], "#000"], cls = "tl-bar" + (it.ev ? " ev" : " gel") + (it.ev && h < 78 ? (me.zoom ? " out" : " nolab") : "") + (h >= 160 ? " tall" : "") + (c[1] === "#fff" && !(it.ev && h < 78) ? " wt" : "");
-        html += '<div class="' + cls + '" data-i="' + ix + (it.ev ? "" : '" data-c="' + c[0]) + '" style="left:calc(' + ci * colW + '% + 2px);width:calc(' + colW + '% - 4px);top:' + top + 'px;height:' + h + 'px;' + (it.ev ? "background:" + c[0] : "--gel:" + gelTile(c[0])) + ";color:" + c[1] + (it.small ? ";font-size:15px" : "") + '"><span>' + esc(it.label) + "</span></div>"; });
+      items.forEach(function (it, ix) { var ci = KEYS.indexOf(it.col); if (ci < 0) return; var top = ypos(it.b), h = Math.max(5, ypos(it.a) - top - 3), gl = !it.ev || PLANET_NUM[it.col], c = !it.ev ? [NUM_COLOR[it.n] || NUM_COLOR[8], "#000"] : PLANET_NUM[it.col] ? [NUM_COLOR[PLANET_NUM[it.col]], "#000"] : PC[it.col], cls = "tl-bar" + (it.ev ? " ev" : "") + (gl ? " gel" : "") + (it.ev && h < 78 ? (me.zoom ? " out" : " nolab") : "") + (h >= 160 ? " tall" : "") + (c[1] === "#fff" && !(it.ev && h < 78) ? " wt" : "");
+        html += '<div class="' + cls + '" data-i="' + ix + (gl ? '" data-c="' + c[0] : "") + '" style="left:calc(' + ci * colW + '% + 2px);width:calc(' + colW + '% - 4px);top:' + top + 'px;height:' + h + 'px;' + (gl ? "--gel:" + gelTile(c[0]) : "background:" + c[0]) + ";color:" + c[1] + (it.small ? ";font-size:15px" : !it.ev && String(it.label).length > 1 ? ";font-size:15px;letter-spacing:-.04em" : "") + '"><span>' + esc(it.label) + "</span></div>"; });
       var nowY = ypos(me.selDate); html += '<div class="tl-now" id="tlNow" style="top:' + nowY + 'px"></div></div>';
       me.items = items; me.birthMs = birthMs;
       var head = '<div class="tl-head">' + COLS.map(function (c) { return "<div>" + c + "</div>"; }).join("") + "</div>";
