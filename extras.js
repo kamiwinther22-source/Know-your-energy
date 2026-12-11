@@ -489,7 +489,7 @@
   }
 
   // The owner's colours for the numbers. A master number takes the colour of its reduced digit.
-  var NUM_COLOR = { 1: "#e9313d", 2: "#ffb43a", 3: "#ffe474", 4: "#28c487", 5: "#28d0d3", 6: "#4a8aee", 7: "#bc71e8", 8: "#f7c1b7", 9: "#eb3aaf" };
+  var NUM_COLOR = { 1: "#e9313d", 2: "#f2f2f4", 3: "#ffe474", 4: "#28c487", 5: "#28d0d3", 6: "#4a8aee", 7: "#bc71e8", 8: "#f7c1b7", 9: "#eb3aaf" };
   // Planets with a number (Cheiro): Jupiter 3, Uranus 4, Neptune 7, Saturn 8. Their bars take that number's colour.
   var PLANET_NUM = { jupiter: 3, uranus: 4, neptune: 7, saturn: 8 };
   NUM_COLOR[0] = "#f2f2f4"; NUM_COLOR[11] = NUM_COLOR[2]; NUM_COLOR[22] = NUM_COLOR[4]; NUM_COLOR[33] = NUM_COLOR[6];
