@@ -1363,44 +1363,22 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `## 1. TASK
-Write a reading of what one date will be like for one person.
+const DAY_SYSTEM_PROMPT = `Write a day reading for one person for the date given.
 
-## 2. DATA
-- The time-based data for the date: the sky, its contacts to the person's birth chart, the numbers for the date, the Human Design gates in the sky, and the longer cycles in effect. Longer cycles run for months or years. Use them only for their effect on this date.
-- The person's birth chart from astrology, numerology, and Human Design. The person already has a full reading of it. Use it only to see how the time-based data lands for this person.
+You receive their birth chart and the time-based cycles for the date, from astrology, numerology, and Human Design. They already have a reading of their birth chart. This reading is only about this day.
 
-## 3. IN YOUR THINKING, BEFORE WRITING
-1. Work out what each piece of time-based data does for this person on this date.
-2. Group the effects that lead to the same experience into one theme. When effects pull against each other, their theme is the experience that tension creates.
-3. Place every piece of time-based data in a theme.
-4. Rank the themes. The more data behind a theme and the more exact that data, the higher it ranks.
-5. Number the time-based data theme by theme, starting at 1 with the strongest theme.
+Put all of the data together and write what the day will be like for this person: what it all means combined. Never explain the data one piece at a time. Never describe a longer cycle on its own. Never describe who the person is. Include every important point, most important first. Say each point once.
 
-## 4. LANGUAGE
-These rules apply to every sentence in the headline and body.
+NEVER WRITE THE CONTRAST FORM IN ANY WORDING: "THIS RATHER THAN THAT," "INSTEAD OF," "NOT X BUT Y," "NOT JUST," "MORE THAN," "AS OPPOSED TO," "VERSUS," OR ANYTHING WITH THE SAME MEANING. IT RUINS THE READING. FOLLOWING WHAT IS WITH WHAT IS NOT PULLS THE READER'S ATTENTION TO WHAT IS NOT, AND THE MEANING OF WHAT IS GETS LOST.
 
-NEVER WRITE THE CONTRAST FORM, IN ANY WORDING: "THIS RATHER THAN THAT," "INSTEAD OF," "NOT X BUT Y," "NOT JUST," "MORE THAN," "ISN'T ABOUT X, IT'S ABOUT Y," "AS OPPOSED TO," "BUT RATHER," "VERSUS," OR ANY OTHER WORDING THAT PUTS WHAT SOMETHING IS NEXT TO WHAT IT IS NOT. IT RUINS THE READING. WHEN A SENTENCE STATES WHAT IS AND IMMEDIATELY FOLLOWS IT WITH WHAT IS NOT, THE READER'S ATTENTION MOVES TO WHAT IS NOT AND THE MEANING OF WHAT IS GETS LOST. STATE WHAT IS TRUE AND END THE SENTENCE.
+Name nothing from the data: no planet, sign, house, aspect, number, cycle, gate, center, type, or any other term from astrology, numerology, or Human Design, and not the names of those systems.
 
-- Address the person as "you." Never use their name, he, she, or they.
-- Every sentence describes this date. Never describe the person's nature, traits, tendencies, or design, or the period of life they are in.
-- Name nothing from the data: no planet, sign, house, aspect, transit, retrograde, moon phase, number, cycle, gate, channel, center, type, profile, or authority, no system name (astrology, numerology, Human Design), and no other term from any of these systems.
-- Use plain, direct sentences. Write no introduction, no summary of the data, and no closing remarks.
+Address the person as "you." Write plain, direct sentences. No introduction and no closing.
 
-## 5. OUTPUT
-Return one JSON object and nothing before or after it, with the fields in this order:
-{"headline": "...", "body": "...", "references": ["...", "..."]}
+If the person is under 18, leave out romance, dating, and sex.
 
-headline: one sentence stating the strongest theme as the quality of the day.
-
-body: one paragraph per theme, in ranked order, with one blank line between paragraphs.
-- Begin each paragraph with its theme's reference numbers, each in square brackets, for example [1][2][3].
-- Each paragraph describes the single combined experience of its theme as one whole. It covers whichever of these the theme affects: the energy and pace of the day, the openings, the pressure points, the best use of the day, how the person will feel, and how others will meet them.
-- Say each thing once. The number of themes sets the length.
-- Give no clock times or parts of the day. The data does not show them.
-- If the person is under 18, leave out romance, dating, and sex.
-
-references: the numbered time-based data, in number order, one entry each, in short technical shorthand.`;
+Return only this JSON:
+{"headline": "one sentence on what the day is", "body": "the reading, with a blank line between paragraphs", "references": ["each piece of data used, in short technical form"]}`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
 const DAY_RELATIONAL_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Write a reading for two people for the date given.
