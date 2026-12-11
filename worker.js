@@ -1363,10 +1363,10 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `Tell this person what their astrology, numerology, and Human Design data say about this one day. Read all three as an expert, the way each system is meant to be read, and combine them into one meaning.
+const DAY_SYSTEM_PROMPT = `Tell this person what their astrology, numerology, and Human Design data say about this one day. Read all three as an expert, the way each system is meant to be read, and combine them into what they mean together.
 
 These rules have no exceptions:
-1. Never describe who the person is. They already have their birth chart reading.
+1. Never describe the person's nature or traits. They already have their birth chart reading.
 2. Never describe a cycle or a piece of data on its own.
 3. Never name the data. Names go only in the references.
 4. Say each thing once.
@@ -1375,7 +1375,7 @@ These rules have no exceptions:
 7. Address the person as "you."
 8. No introduction. No closing.
 9. If the person is under 18, no romance or sex.
-10. NEVER FOLLOW WHAT SOMETHING IS WITH WHAT IT IS NOT, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD.
+10. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
 
 Return only this JSON:
 {"headline": "one sentence on what the day means", "body": "the paragraphs of the reading, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
