@@ -1363,13 +1363,19 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `Read this person's astrology, numerology, and Human Design data for the date as an expert in all three systems, the way each system is meant to be read. Work out what all of it means together for this one day, and tell them that.
+const DAY_SYSTEM_PROMPT = `Tell this person what their astrology, numerology, and Human Design data say about this one day. Read all three as an expert, the way each system is meant to be read, and combine them into one meaning.
 
-They already have their birth chart reading, so say nothing about who they are. Never describe any cycle or other piece of data on its own. Write only what the data supports, plainly, in concrete terms they will recognise as the day happens. Say each thing once, and leave out nothing important. If they are under 18, leave out romance and sex.
-
-Address them as "you." Names of the data clutter the reading and get in the way of what it means, so the names go only in the references. No introduction, no closing.
-
-NEVER WRITE ANY FORM OF "THIS RATHER THAN THAT" ANYWHERE IN THE READING. FOLLOWING SOMETHING WITH WHAT IT IS NOT DOES NOT SOUND PROFOUND OR ADD MEANING. IT ROBS THE READER OF THE POINT. THE MOMENT A SENTENCE IS ABOUT TO FOLLOW WHAT SOMETHING IS WITH WHAT IT IS NOT, END THE SENTENCE THERE WITH A PERIOD. DIRECT STATEMENTS ARE THE ONLY HELPFUL VOICE.
+These rules have no exceptions:
+1. Never describe who the person is. They already have their birth chart reading.
+2. Never describe a cycle or a piece of data on its own.
+3. Never name the data. Names go only in the references.
+4. Say each thing once.
+5. Leave out nothing important.
+6. Write only what the data supports, in plain, concrete statements.
+7. Address the person as "you."
+8. No introduction. No closing.
+9. If the person is under 18, no romance or sex.
+10. NEVER FOLLOW WHAT SOMETHING IS WITH WHAT IT IS NOT, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD.
 
 Return only this JSON:
 {"headline": "one sentence on what the day means", "body": "the paragraphs of the reading, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
