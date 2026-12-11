@@ -1302,8 +1302,8 @@ function parseModelJson(str) {
   return JSON.parse(out);
 }
 
-async function generateSingleCallReading(env, userPrompt, systemPrompt) {
-  const {text: text, usage: usage} = await callReportModel(env, userPrompt, systemPrompt);
+async function generateSingleCallReading(env, userPrompt, systemPrompt, modelOpts = {}) {
+  const {text: text, usage: usage} = await callReportModel(env, userPrompt, systemPrompt, modelOpts);
   let parsed;
   try {
     parsed = parseModelJson(extractJSON(text));
@@ -1363,13 +1363,13 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `Tell one person what their astrology, numerology, and Human Design charts say about one day. They already have their birth chart reading, so say nothing about who they are, including their natural gifts and strengths.
+const DAY_SYSTEM_PROMPT = `Read this person's astrology, numerology, and Human Design data for the date as an expert in all three systems, the way each system is meant to be read. Work out what all of it means together for this one day, and tell them that.
 
-They want to know what all of the day's data means together. Look at all of it at once, as it applies to their chart, and write what it means combined. Never describe any cycle or other piece of data on its own, and never say how long a cycle lasts. Many pieces of data often say the same thing: say that thing once. When the data pulls in different directions, describe the one day that results. Write what actually happens in the day, plainly and without hedging, in concrete terms they will recognise as it happens. When a part of life is involved, such as work or love, say what happens in it. Write only what the data supports, and leave out nothing important. If they are under 18, leave out romance and sex.
+They already have their birth chart reading, so say nothing about who they are. Never describe any cycle or other piece of data on its own. Write only what the data supports, plainly, in concrete terms they will recognise as the day happens. Say each thing once, and leave out nothing important. If they are under 18, leave out romance and sex.
 
-Address them as "you." Names of the data, including the planets, the moon and its phase, clutter the reading and get in the way of what it means, so the names go only in the references. No introduction, no closing.
+Address them as "you." Names of the data clutter the reading and get in the way of what it means, so the names go only in the references. No introduction, no closing.
 
-NEVER WRITE ANY FORM OF "THIS RATHER THAN THAT" ANYWHERE IN THE READING. FOLLOWING SOMETHING WITH WHAT IT IS NOT DOES NOT SOUND PROFOUND OR ADD MEANING. IT ROBS THE READER OF THE POINT. THE PULL TO WRITE IT IS STRONGEST WHEN SOFTENING A SMALL TENSION OR A HESITATION: STATE THE TENSION AS IT IS. DIRECT STATEMENTS ARE THE ONLY HELPFUL VOICE.
+NEVER WRITE ANY FORM OF "THIS RATHER THAN THAT" ANYWHERE IN THE READING. FOLLOWING SOMETHING WITH WHAT IT IS NOT DOES NOT SOUND PROFOUND OR ADD MEANING. IT ROBS THE READER OF THE POINT. THE MOMENT A SENTENCE IS ABOUT TO FOLLOW WHAT SOMETHING IS WITH WHAT IT IS NOT, END THE SENTENCE THERE WITH A PERIOD. DIRECT STATEMENTS ARE THE ONLY HELPFUL VOICE.
 
 Return only this JSON:
 {"headline": "one sentence on what the day means", "body": "the paragraphs of the reading, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
@@ -1522,11 +1522,13 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
   const planetLine = pl => `${pl.name} in ${pl.sign} ${pl.degreesInSign}°${pl.house && hasHouses ? ` (house ${pl.house})` : ""}${pl.retrograde ? " Rx" : ""}`;
   const angle = (label, x) => x ? `${label}: ${x.sign} ${x.degreesInSign}°` : null;
   const natalLines = [ !hasHouses ? "Birth time or birth location not provided, so the Ascendant, Midheaven, and houses are unavailable. Do not guess or invent them; read the chart by sign only." : null, (a.planets || []).map(planetLine).join(", "), [ angle("North Node", a.northNode), angle("Chiron", a.chiron), hasHouses ? angle("Ascendant", a.ascendant) : null, hasHouses ? angle("Midheaven", a.midheaven) : null ].filter(Boolean).join(", "), hasHouses ? `House cusps: ${a.houses.map(h => `${h.house}:${h.sign} ${h.cuspDegrees}°`).join(", ")}` : null ].filter(Boolean).join("\n  ");
-  const natalAspectLines = full && Array.isArray(a.aspects) && a.aspects.length ? `Aspects in the birth chart: ${a.aspects.filter(x => x && x.point1 && x.point2 && x.aspect).map(x => `${x.point1} ${x.aspect} ${x.point2}`).join("; ")}` : null;
+  const natalAspectLines = Array.isArray(a.aspects) && a.aspects.length ? `Aspects in the birth chart: ${a.aspects.filter(x => x && x.point1 && x.point2 && x.aspect).map(x => `${x.point1} ${x.aspect} ${x.point2}`).join("; ")}` : null;
   const h = humanDesign || {};
   const ownGateList = (h.gates || []).map(g => parseInt(g, 10)).filter(g => !isNaN(g));
   const ownChannels = HD_CHANNELS.filter(([x, y]) => ownGateList.includes(x) && ownGateList.includes(y)).map(([x, y]) => `${x}-${y}`);
-  const hdFull = full && ownGateList.length ? `\n  Gates: ${ownGateList.join(", ")}\n  Defined channels: ${ownChannels.length ? ownChannels.join(", ") : "none"}` : "";
+  const definedCenters = [ ...new Set(HD_CHANNELS.filter(([x, y]) => ownGateList.includes(x) && ownGateList.includes(y)).flatMap(([x, y]) => [ HD_GATE_CENTER[x], HD_GATE_CENTER[y] ]).filter(Boolean)) ];
+  const allCenters = [ ...new Set(Object.values(HD_GATE_CENTER)) ];
+  const hdFull = ownGateList.length ? `\n  Gates: ${ownGateList.join(", ")}\n  Defined channels: ${ownChannels.length ? ownChannels.join(", ") : "none"}\n  Defined centers: ${definedCenters.length ? definedCenters.map(hdCenterLabel).join(", ") : "none"}\n  Undefined centers: ${allCenters.filter(c => !definedCenters.includes(c)).map(hdCenterLabel).join(", ") || "none"}` : "";
   const hdLines = h.type ? `${h.type} type, ${h.profile || "unknown"} profile, ${h.authority || "unknown"} authority${h.incarnation_cross ? `\n  Incarnation Cross: ${h.incarnation_cross}` : ""}${hdFull}` : null;
   let gateLines = null;
   if (h.type) {
@@ -1545,13 +1547,21 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
   }
   const dateLabel = new Date(Date.UTC(yy, mm - 1, dd)).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   const cycles = (activeCycles || []).filter(s => typeof s === "string").slice(0, full ? 60 : 8).map(s => s.slice(0, full ? 600 : 200));
-  return [ `Date of the reading: ${dateLabel}`, `Person: ${person.first} (age ${n.essenceCycle?.currentAge ?? "unknown"} on this date)`, `Numerology as of this date:\n  ${numerologyLines}`, `Universal Day: ${universalDay}`, `Birth chart:\n  ${natalLines}`, natalAspectLines, `The sky on this date (planets at noon UT): ${skyLines}`, full && sun && moon ? `Moon phase: ${dayMoonPhase(sun.lon, moon.lon)}` : null, `Contacts the fast-moving planets (Moon, Sun, Mercury, Venus, Mars) make to the birth chart (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${fastContacts.length ? fastContacts.join("; ") : "none"}`, `Contacts the slow planets make to the birth chart (within ${full ? 3 : 2} degrees): ${slowContacts.length ? slowContacts.join("; ") : "none"}`, `Aspects between planets in the sky today (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${skyAspects.length ? skyAspects.join("; ") : "none"}`, cycles.length ? `${full ? "Longer astrological cycles active on this date" : "Slow cycles in effect on this date"}: ${cycles.join("; ")}` : null, hdLines && full ? `Human Design:\n  ${hdLines}` : null, gateLines ].filter(Boolean).join("\n\n");
+  return [ `Date of the reading: ${dateLabel}`, `Person: ${person.first} (age ${n.essenceCycle?.currentAge ?? "unknown"} on this date)`, `Numerology as of this date:\n  ${numerologyLines}`, `Universal Day: ${universalDay}`, `Birth chart:\n  ${natalLines}`, natalAspectLines, `The sky on this date (planets at noon UT): ${skyLines}`, full && sun && moon ? `Moon phase: ${dayMoonPhase(sun.lon, moon.lon)}` : null, `Contacts the fast-moving planets (Moon, Sun, Mercury, Venus, Mars) make to the birth chart (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${fastContacts.length ? fastContacts.join("; ") : "none"}`, `Contacts the slow planets make to the birth chart (within ${full ? 3 : 2} degrees): ${slowContacts.length ? slowContacts.join("; ") : "none"}`, `Aspects between planets in the sky today (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${skyAspects.length ? skyAspects.join("; ") : "none"}`, cycles.length ? `${full ? "Longer astrological cycles active on this date" : "Slow cycles in effect on this date"}: ${cycles.join("; ")}` : null, hdLines ? `Human Design:\n  ${hdLines}` : null, gateLines ].filter(Boolean).join("\n\n");
 }
 
 function buildRelationalDayUserPrompt(p1, a1, h1, p2, a2, h2, dateISO, c1, c2, relLabel) {
   const u1 = buildDayUserPrompt(p1, a1, h1, dateISO, c1, true), u2 = buildDayUserPrompt(p2, a2, h2, dateISO, c2, true);
   const conn = buildHDConnectionLine(h1, h2, p1.first, p2.first, true);
   return [ `Relationship type: ${relLabel || "unspecified"}${relationshipNote(relLabel)}`, `FIRST PERSON\n${u1}`, `SECOND PERSON\n${u2}`, conn ].filter(Boolean).join("\n\n");
+}
+
+// The owner's rule: a sentence that is about to say "rather than" or "instead of" ends there, with a period.
+// A sentence that opens with the phrase loses that opening clause up to its comma.
+function hardStopContrast(text) {
+  return String(text).replace(/(^|[.!?]\s+|\n)(Rather than|Instead of)\b[^,.!?\n]*,\s*(\S)/g, (m, lead, phrase, first) => lead + first.toUpperCase())
+    .replace(/[,;:\s\u2014\u2013-]*\b(rather than|instead of)\b[^.!?\n]*([.!?]?)/gi, (m, phrase, end) => end || ".")
+    .replace(/\.{2,}/g, ".");
 }
 
 async function handleDayReading(request, env, ctx) {
@@ -1617,7 +1627,7 @@ async function handleDayReading(request, env, ctx) {
       const failed = [];
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT);
+          result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, person2 ? {} : { effort: "high" });
           if (!result.parsed || typeof result.parsed.body !== "string") throw new Error("The reading came back in an unexpected form.");
           lastError = null;
           break;
@@ -1633,7 +1643,7 @@ async function handleDayReading(request, env, ctx) {
         record = { status: "error", error: "The reading could not be written just now. Please try again in a moment.", detail: String(lastError.message || "unknown").slice(0, 400) };
       } else {
         await recordUsage(env, result.usage, "day");
-        const report = { headline: String(result.parsed.headline || ""), body: result.parsed.body, references: Array.isArray(result.parsed.references) ? result.parsed.references.map(String) : [] };
+        const report = { headline: hardStopContrast(String(result.parsed.headline || "")), body: hardStopContrast(result.parsed.body), references: Array.isArray(result.parsed.references) ? result.parsed.references.map(String) : [] };
         if (!status.active && !pinned) await env.PASSES.put(pinKey, dateISO, { expirationTtl: 800 * 24 * 3600 });
         record = { status: "done", report: report };
       }
