@@ -1373,7 +1373,7 @@ Write one paragraph per point. Include every point, and make each one once. Writ
 
 Use no term from astrology, numerology, or Human Design, and no names of those systems. Address the person as "you." Write no introduction and no closing.
 
-NEVER WRITE ANY FORM OF "THIS RATHER THAN THAT," ANYWHERE IN THE READING: NO "INSTEAD OF," "NOT X BUT Y," "NOT JUST," "MORE THAN," "AS OPPOSED TO," "VERSUS," AND NO OTHER SENTENCE THAT FOLLOWS WHAT SOMETHING IS WITH WHAT IT IS NOT. THE COMPARISON DOES NOT SOUND PROFOUND AND ADDS NOTHING TO THE MEANING. IT ROBS THE READER OF THE POINT. DIRECT STATEMENTS ARE THE ONLY HELPFUL VOICE.
+NEVER WRITE ANY FORM OF "THIS RATHER THAN THAT." WHEN SOMETHING IS IMMEDIATELY FOLLOWED BY WHAT IT IS NOT, AS A COMPARISON, IT DOES NOT SOUND PROFOUND OR ADD TO THE MEANING. IT ROBS THE READER OF THE POINT. NO SENTENCE ANYWHERE IN THE READING FOLLOWS WHAT SOMETHING IS WITH WHAT IT IS NOT. DIRECT STATEMENTS ARE THE ONLY HELPFUL VOICE.
 
 Return only this JSON:
 {"headline": "one sentence on what the day is", "body": "the reading, with a blank line between paragraphs", "references": ["each piece of data used, in short technical form"]}`;
