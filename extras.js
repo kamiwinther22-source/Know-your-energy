@@ -112,6 +112,13 @@
       ".tl-bar.out span{position:absolute;bottom:100%;margin-bottom:3px;top:auto;color:#000 !important}",
       "#cardExpand .tl .tl-bar.wt span{color:#fff !important}",
       ".tl-bar.sel{outline:3px solid #000;outline-offset:1px}",
+      ".tl-ring{display:block;width:min(250px,74%);margin:0 auto 10px;overflow:visible}",
+      ".tl-ring .tl-rm{font:800 15px 'Fraunces',Georgia,serif;fill:#000}",
+      ".tl-ring .tl-rn{font:900 18px 'Fraunces',Georgia,serif;fill:#000}",
+      ".tl-ring .tl-rd{font:900 50px 'Fraunces',Georgia,serif;fill:#000}",
+      ".tl-bar.gel::before{content:\"\";position:absolute;inset:0;border-style:solid;border-color:transparent;border-width:12px 7px;border-image-source:var(--gel);border-image-slice:24 14 fill;border-image-width:12px 7px;border-image-repeat:stretch;pointer-events:none}",
+      ".tl-bar.gel span{position:relative;z-index:1}",
+      ".tl-bar.gel.tall span{position:sticky}",
       ".tl-now{position:absolute;left:-38px;right:0;height:3px;background:#0b0b10;z-index:5;pointer-events:none}",
       /* map overlay */
       "#mapOverlay{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#bd224b 0%,#6a0e28 14%,#340513 46%,#4b0a1d 80%,#8b1d3d 100%);display:none;flex-direction:column;isolation:isolate}",
@@ -481,6 +488,59 @@
     } catch (e) {}
   }
 
+  // The owner's colours for the numbers. A master number takes the colour of its reduced digit.
+  var NUM_COLOR = { 1: "#e9313d", 2: "#ffb43a", 3: "#ffe474", 4: "#28c487", 5: "#28d0d3", 6: "#4a8aee", 7: "#bc71e8", 8: "#f7c1b7", 9: "#eb3aaf" };
+  NUM_COLOR[0] = "#f2f2f4"; NUM_COLOR[11] = NUM_COLOR[2]; NUM_COLOR[22] = NUM_COLOR[4]; NUM_COLOR[33] = NUM_COLOR[6];
+  // The glossy finish: light computed on the shape's own rounded edge (diffuse shading plus a specular highlight).
+  function gelFilter(id, blur, scale) {
+    return '<filter id="' + id + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
+      '<feGaussianBlur in="SourceAlpha" stdDeviation="' + blur + '" result="h"/>' +
+      '<feDiffuseLighting in="h" surfaceScale="' + scale + '" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>' +
+      '<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="0.55" k2="0.58" result="sh"/>' +
+      '<feSpecularLighting in="h" surfaceScale="' + scale + '" specularConstant="1.6" specularExponent="70" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="55"/></feSpecularLighting>' +
+      '<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>' +
+      '<feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3="1"/></filter>';
+  }
+  // A bar's finish as a small tile, stretched along its middle (nine-slice), so the rounded lit edge keeps its shape at any length.
+  var GEL_TILES = {};
+  function gelTile(color) {
+    if (GEL_TILES[color]) return GEL_TILES[color];
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="160" viewBox="0 0 20 80"><defs>' + gelFilter("g", 1.6, 3) + '</defs>' +
+      '<rect x="0.3" y="0.3" width="19.4" height="79.4" rx="7" fill="#121212"/>' +
+      '<rect x="1.6" y="1.6" width="16.8" height="76.8" rx="5.8" fill="' + color + '" filter="url(#g)"/></svg>';
+    var src = "data:image/svg+xml," + encodeURIComponent(svg);
+    GEL_TILES[color] = "url('" + src.replace(/'/g, "%27") + "')";
+    var img = new Image();
+    img.onload = function () {
+      var cv = document.createElement("canvas"); cv.width = 40; cv.height = 160;
+      cv.getContext("2d").drawImage(img, 0, 0, 40, 160);
+      GEL_TILES[color] = "url('" + cv.toDataURL("image/png") + "')";
+      [].forEach.call(document.querySelectorAll('.tl-bar.gel[data-c="' + color + '"]'), function (b) { b.style.setProperty("--gel", GEL_TILES[color]); });
+    };
+    img.src = src;
+    return GEL_TILES[color];
+  }
+  Object.keys(NUM_COLOR).forEach(function (k) { gelTile(NUM_COLOR[k]); });
+  // The months of the chosen year in a circle, each coloured by the person's Personal Month; the Personal Day in the middle.
+  function monthRing(dob, selDate) {
+    var d = new Date(selDate), yr = d.getUTCFullYear(), py = personalYear(dob, yr);
+    var pm = function (m) { return redMaster(py + m); }, pd = redMaster(pm(d.getUTCMonth() + 1) + d.getUTCDate());
+    var R = 138, r = 84, e = 7, gap = 6, Ro = R - e, Ri = r + e, pt = function (rad, a) { return (rad * Math.sin(a)).toFixed(2) + " " + (-rad * Math.cos(a)).toFixed(2); };
+    var out = '<svg class="tl-ring" viewBox="-150 -150 300 300" role="img" aria-label="Personal Months of ' + yr + ' and the Personal Day ' + pd + '"><defs>' + gelFilter("kyeGelR", 3.4, 5) + '</defs>';
+    for (var m = 0; m < 12; m++) {
+      var a0 = m * Math.PI / 6, a1 = a0 + Math.PI / 6, am = (a0 + a1) / 2, io = (gap / 2 + e) / Ro, ii = (gap / 2 + e) / Ri, n = pm(m + 1), c = NUM_COLOR[n] || NUM_COLOR[9];
+      var path = "M" + pt(Ro, a0 + io) + " A" + Ro + " " + Ro + " 0 0 1 " + pt(Ro, a1 - io) + " L" + pt(Ri, a1 - ii) + " A" + Ri + " " + Ri + " 0 0 0 " + pt(Ri, a0 + ii) + "Z";
+      var mx = ((R + r) / 2 * Math.sin(am)).toFixed(1), my = (-(R + r) / 2 * Math.cos(am)).toFixed(1);
+      out += '<path d="' + path + '" fill="#121212" stroke="#121212" stroke-width="' + (2 * e + 5) + '" stroke-linejoin="round"/>' +
+        '<path d="' + path + '" fill="' + c + '" stroke="' + c + '" stroke-width="' + 2 * e + '" stroke-linejoin="round" filter="url(#kyeGelR)"/>' +
+        '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm">' + MONTHS[m] + '</text>' +
+        '<text x="' + mx + '" y="' + (+my + 14) + '" text-anchor="middle" class="tl-rn">' + n + "</text>";
+    }
+    var pc = NUM_COLOR[pd] || NUM_COLOR[9];
+    out += '<circle r="62" fill="#121212"/><circle r="59.5" fill="' + pc + '" filter="url(#kyeGelR)"/><text y="17" text-anchor="middle" class="tl-rd">' + pd + "</text></svg>";
+    return out;
+  }
+
   function openTimeline(people) {
     addStyles();
     var nowD = new Date(), me = { idx: 0, data: null, sel: null, selDate: Date.UTC(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()) };
@@ -506,16 +566,16 @@
       (me.events || []).forEach(function (e) { var nm = e.pl === "northnode" ? "North Node" : e.pl.charAt(0).toUpperCase() + e.pl.slice(1), lo = Math.floor((e.a - birthMs) / MS_YEAR), hi = Math.ceil((e.b - birthMs) / MS_YEAR);
         items.push({ col: e.col, a: e.a, b: e.b, label: nm + " " + e.phase, ev: true, title: nm + " " + e.phase.toLowerCase() + " · ages " + lo + " to " + hi + " · " + fmtDate(e.a) + " to " + fmtDate(e.b) + " · in " + e.sign + (e.house ? ", house " + e.house : ""), text: e.text }); });
       var colW = 100 / COLS.length, html = '<div class="tl-body" style="height:' + total + 'px">';
-      if (me.zoom) { var c0 = new Date(me.selDate), my = c0.getUTCFullYear() * 12 + c0.getUTCMonth(); for (var mm = my - 36; mm <= my + 36; mm++) { var yr = Math.floor(mm / 12), mo = mm % 12, t0 = Date.UTC(yr, mo, 1), t1 = Date.UTC(yr, mo + 1, 1); if (t1 <= birthMs || t0 >= endMs) continue; html += '<div class="tl-tick' + (mo === 0 ? " yr" : "") + '" style="top:' + (ypos((t0 + t1) / 2)) + 'px">' + (mo === 0 ? yr : MONTHS[mo]) + "</div>"; } }
+      if (me.zoom) { var c0 = new Date(me.selDate), my = c0.getUTCFullYear() * 12 + c0.getUTCMonth(); for (var mm = my - 36; mm <= my + 36; mm++) { var yr = Math.floor(mm / 12), mo = mm % 12, t0 = Date.UTC(yr, mo, 1), t1 = Date.UTC(yr, mo + 1, 1); if (t1 <= birthMs || t0 >= endMs) continue; if (mo === 0) html += '<div class="tl-tick yr" style="top:' + ypos(t0) + 'px">' + yr + "</div>"; } }
       else for (var yy = dob.y + 1; yy <= dob.y + years; yy++) html += '<div class="tl-tick yr" style="top:' + ypos(Date.UTC(yy, 0, 1)) + 'px">' + yy + "</div>";
-      items.forEach(function (it, ix) { var ci = KEYS.indexOf(it.col); if (ci < 0) return; var top = ypos(it.b), h = Math.max(5, ypos(it.a) - top - 3), c = it.ev ? PC[it.col] : (NC[it.n] || NC[8]), cls = "tl-bar" + (it.ev ? " ev" : "") + (!it.ev && (it.n === 2 || it.n === 11) ? " n2" : "") + (it.ev && h < 78 ? (me.zoom ? " out" : " nolab") : "") + (h >= 160 ? " tall" : "") + (c[1] === "#fff" && !(it.ev && h < 78) ? " wt" : "");
-        html += '<div class="' + cls + '" data-i="' + ix + '" style="left:calc(' + ci * colW + '% + 2px);width:calc(' + colW + '% - 4px);top:' + top + 'px;height:' + h + 'px;background:' + c[0] + ";color:" + c[1] + (it.small ? ";font-size:15px" : "") + '"><span>' + esc(it.label) + "</span></div>"; });
+      items.forEach(function (it, ix) { var ci = KEYS.indexOf(it.col); if (ci < 0) return; var top = ypos(it.b), h = Math.max(5, ypos(it.a) - top - 3), c = it.ev ? PC[it.col] : [NUM_COLOR[it.n] || NUM_COLOR[8], "#000"], cls = "tl-bar" + (it.ev ? " ev" : " gel") + (it.ev && h < 78 ? (me.zoom ? " out" : " nolab") : "") + (h >= 160 ? " tall" : "") + (c[1] === "#fff" && !(it.ev && h < 78) ? " wt" : "");
+        html += '<div class="' + cls + '" data-i="' + ix + (it.ev ? "" : '" data-c="' + c[0]) + '" style="left:calc(' + ci * colW + '% + 2px);width:calc(' + colW + '% - 4px);top:' + top + 'px;height:' + h + 'px;' + (it.ev ? "background:" + c[0] : "--gel:" + gelTile(c[0])) + ";color:" + c[1] + (it.small ? ";font-size:15px" : "") + '"><span>' + esc(it.label) + "</span></div>"; });
       var nowY = ypos(me.selDate); html += '<div class="tl-now" id="tlNow" style="top:' + nowY + 'px"></div></div>';
       me.items = items; me.birthMs = birthMs;
       var head = '<div class="tl-head">' + COLS.map(function (c) { return "<div>" + c + "</div>"; }).join("") + "</div>";
       var chips = people.length > 1 ? people.map(function (q, i) { return '<button class="tl-chip' + (i === me.idx ? " on" : "") + '" data-p="' + i + '">' + esc(q.first) + "</button>"; }).join("") : "";
       var ds = new Date(me.selDate), iso = ds.getUTCFullYear() + "-" + String(ds.getUTCMonth() + 1).padStart(2, "0") + "-" + String(ds.getUTCDate()).padStart(2, "0");
-      body.innerHTML = '<div class="tl"><div class="tl-ctl"><label for="tlDate" id="tlDateLab">' + (me.pass ? "Type a date" : "Today") + '</label><input type="date" id="tlDate" value="' + iso + '"' + (me.pass ? "" : " disabled") + '>' + chips + (me.zoom ? '<button class="tl-chip" id="tlWhole">Whole life</button>' : "") + '</div><div class="tl-info" id="tlInfo"></div>' + '<div class="tl-frame">' + head + '<div class="tl-scroll" id="tlScroll">' + html + "</div></div></div>";
+      body.innerHTML = '<div class="tl"><div class="tl-ctl"><label for="tlDate" id="tlDateLab">' + (me.pass ? "Type a date" : "Today") + '</label><input type="date" id="tlDate" value="' + iso + '"' + (me.pass ? "" : " disabled") + '>' + chips + (me.zoom ? '<button class="tl-chip" id="tlWhole">Whole life</button>' : "") + '</div><div class="tl-info" id="tlInfo"></div>' + monthRing(dob, me.selDate) + '<div class="tl-frame">' + head + '<div class="tl-scroll" id="tlScroll">' + html + "</div></div></div>";
       showActive();
       var sc = document.getElementById("tlScroll"); var go = function () { sc.style.setProperty("--stk", Math.round(sc.clientHeight * 0.42) + "px"); sc.scrollTop = Math.max(0, nowY - sc.clientHeight / 2); }; go(); setTimeout(go, 120); setTimeout(go, 450);
       sc.addEventListener("click", function (e) { var bar = e.target.closest(".tl-bar"); if (!bar) return; var tl = body.querySelector(".tl"), shown = [].filter.call(body.querySelectorAll(".tl-day"), function (x) { return x.style.display !== "none"; }); if (shown.length) me.lastPanel = shown[0]; [].forEach.call(body.querySelectorAll(".tl-day"), function (x) { x.style.display = "none"; }); tl.classList.remove("has-day"); var it = me.items[+bar.dataset.i]; [].forEach.call(sc.querySelectorAll(".tl-bar.sel"), function (x) { x.classList.remove("sel"); }); bar.classList.add("sel"); document.getElementById("tlInfo").innerHTML = '<button type="button" class="tl-chip" id="tlBack">Back to the reading</button><br><span class="tt">' + esc(it.title) + "</span>" + esc(it.text || "").replace(/\n/g, "<br>"); document.getElementById("tlBack").onclick = function () { showReading(); }; });
