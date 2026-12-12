@@ -1527,10 +1527,10 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
   const skyLines = skyPts.map(p => `${p.name} ${dayLonLabel(p.lon)}${!full && p.name === "Moon" && sun ? ` ${dayMoonPhase(sun.lon, p.lon)}` : ""}${p.rx ? " Rx" : ""}${hasHouses ? ` (natal house ${dayHouseOf(p.lon, a.houses)})` : ""}`).join(", ");
   const fastSky = skyPts.filter(p => DAY_FAST.includes(p.name)), slowSky = skyPts.filter(p => !DAY_FAST.includes(p.name));
   const fmtContact = c => `${c.t.name} ${c.name} natal ${c.n.name}, orb ${c.orb.toFixed(1)}°`;
-  const fastOrbFn = t => t.name === "Moon" ? 6 : 3;
+  const fastOrbFn = full ? (t => t.name === "Moon" ? 6 : 3) : dayFastOrb;
   const fastContacts = dayAspects(fastSky, natalPts, fastOrbFn).slice(0, 200).map(fmtContact);
-  const slowContacts = dayAspects(slowSky, natalPts, () => 3).slice(0, 200).map(fmtContact);
-  const skyAspects = daySkyAspects(skyPts, true).slice(0, 200).map(c => `${c.a.name} ${c.name} ${c.b.name}, orb ${c.orb.toFixed(1)}°`);
+  const slowContacts = dayAspects(slowSky, natalPts, full ? (() => 3) : undefined).slice(0, 200).map(fmtContact);
+  const skyAspects = daySkyAspects(skyPts, full).slice(0, 200).map(c => `${c.a.name} ${c.name} ${c.b.name}, orb ${c.orb.toFixed(1)}°`);
   const universalDay = dayReduceNumber(String(mm).split("").reduce((t, d) => t + +d, 0) + String(dd).split("").reduce((t, d) => t + +d, 0) + String(yy).split("").reduce((t, d) => t + +d, 0));
   const pinnacle = x => x ? `${x.value} (${x.ageRange})` : "unknown";
   const stage = dayCurrentStage(n);
@@ -1564,7 +1564,7 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
   }
   const dateLabel = new Date(Date.UTC(yy, mm - 1, dd)).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   const cycles = (activeCycles || []).filter(s => typeof s === "string").slice(0, 60).map(s => s.slice(0, 600));
-  return [ `Date of the reading: ${dateLabel}`, `Person: ${person.first} (age ${n.essenceCycle?.currentAge ?? "unknown"} on this date)`, `Numerology as of this date:\n  ${numerologyLines}`, `Universal Day: ${universalDay}`, `Birth chart:\n  ${natalLines}`, natalAspectLines, `The sky on this date (planets at noon UT): ${skyLines}`, full && sun && moon ? `Moon phase: ${dayMoonPhase(sun.lon, moon.lon)}` : null, `Contacts the fast-moving planets (Moon, Sun, Mercury, Venus, Mars) make to the birth chart (Moon within 6 degrees, the others within 3): ${fastContacts.length ? fastContacts.join("; ") : "none"}`, `Contacts the slow planets make to the birth chart (within 3 degrees): ${slowContacts.length ? slowContacts.join("; ") : "none"}`, `Aspects between planets in the sky today (Moon within 6 degrees, the others within 3): ${skyAspects.length ? skyAspects.join("; ") : "none"}`, cycles.length ? `${full ? "Longer astrological cycles active on this date" : "Slow cycles in effect on this date"}: ${cycles.join("; ")}` : null, hdLines ? `Human Design:\n  ${hdLines}` : null, gateLines ].filter(Boolean).join("\n\n");
+  return [ `Date of the reading: ${dateLabel}`, `Person: ${person.first} (age ${n.essenceCycle?.currentAge ?? "unknown"} on this date)`, `Numerology as of this date:\n  ${numerologyLines}`, `Universal Day: ${universalDay}`, `Birth chart:\n  ${natalLines}`, natalAspectLines, `The sky on this date (planets at noon UT): ${skyLines}`, full && sun && moon ? `Moon phase: ${dayMoonPhase(sun.lon, moon.lon)}` : null, `Contacts the fast-moving planets (Moon, Sun, Mercury, Venus, Mars) make to the birth chart (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${fastContacts.length ? fastContacts.join("; ") : "none"}`, `Contacts the slow planets make to the birth chart (within ${full ? 3 : 2} degrees): ${slowContacts.length ? slowContacts.join("; ") : "none"}`, `Aspects between planets in the sky today (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${skyAspects.length ? skyAspects.join("; ") : "none"}`, cycles.length ? `${full ? "Longer astrological cycles active on this date" : "Slow cycles in effect on this date"}: ${cycles.join("; ")}` : null, hdLines ? `Human Design:\n  ${hdLines}` : null, gateLines ].filter(Boolean).join("\n\n");
 }
 
 function buildRelationalDayUserPrompt(p1, a1, h1, p2, a2, h2, dateISO, c1, c2, relLabel) {
