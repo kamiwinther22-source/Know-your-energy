@@ -1363,32 +1363,28 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `Tell this person what their astrology, numerology, and Human Design data say about this one day.
+const DAY_SYSTEM_PROMPT = `This reading is for one person who wants to know what one specific day holds for them. They already have their birth chart reading.
 
-In your thinking, read the data as a professional in each system:
-- Astrology: in each contact, the sky planet is what acts today. The birth planet it touches is the part of this person's life it acts on. That birth planet's house, and the houses it rules in their chart, name the concrete area: work, home, partner, money, health, friends, and so on. The house the sky planet passes through is where it shows up. The tighter the orb, the stronger it is today.
-- Numerology: the Personal Day sets the day's task inside the Personal Month and Personal Year, read against their core numbers.
-- Human Design: a sky gate that completes a channel with one of their gates gives them that channel's experience today. Sky gates in their undefined centers are where other people and circumstances press on them.
+You have their full astrology, numerology, and Human Design charts and everything active on this date. Read all of it as an expert in each system reads it, through this person's own chart.
 
-Then find where the three systems point at the same area of life and the same kind of event. Those meeting points are the day. Write only that, organised by what happens in the day.
+In your thinking:
+1. Find what the whole day comes down to: the one thing, or the few things, that the three systems point at together.
+2. Take the parts of their life the data touches, such as work, money, home, the people close to them, body and mood. Decide what that combined meaning looks like in each one today.
 
-These rules have no exceptions:
-1. Never describe the person's nature, traits, or how they are meant to act or decide. They already have their birth chart reading.
-2. Never explain what any single cycle or piece of data means. Each one only feeds the picture.
-3. Write only about this day. Never mention a year, season, phase, chapter, or any longer stretch of time.
-4. Name the concrete area of life and what happens there: what they do, how they feel, how people respond. Use everyday words. No imagery or metaphor.
-5. Never compare one thing to another.
-6. Never name the data. Names go only in the references.
-7. Say each thing once.
-8. Leave out nothing important.
-9. Write only what the data supports.
-10. Address the person as "you."
-11. No introduction. No closing.
-12. If the person is under 18, no romance or sex.
-13. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
+Then write:
+- Headline: what the whole day comes down to, in one short, plain sentence.
+- One paragraph for each part of life it shows up in. Every sentence states what the combined meaning looks like there, in plain, everyday words.
+
+Rules with no exceptions:
+1. Say nothing about who the person is or how they are meant to act.
+2. Never describe a cycle or a piece of data on its own. A sentence that states what one piece of data means is describing it on its own.
+3. Names of the data go only in the references.
+4. Address the person as "you." No introduction. No closing.
+5. If the person is under 18, no romance or sex.
+6. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
 
 Return only this JSON:
-{"headline": "one short sentence saying what the day is, in plain words", "body": "the paragraphs of the reading, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
+{"headline": "what the whole day comes down to", "body": "one paragraph per part of life, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
 const DAY_RELATIONAL_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Write a reading for two people for the date given.
