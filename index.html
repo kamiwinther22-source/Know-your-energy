@@ -641,6 +641,9 @@ body{
 .rl-row.ask .yn button{text-decoration:underline;margin-left:.6rem;color:#000;}
 .card-expand-title{max-width:760px;margin:0 auto 0.9rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:0.02em;text-transform:uppercase;color:#000000;clear:both;}
 .card-expand-body{max-width:600px;margin:0 auto;font-size:1.25rem;}
+.ce-share{display:flex;justify-content:center;margin:1.6rem auto 0;width:max-content}
+.ce-share-msg{text-align:center;margin:0.8rem auto 0;max-width:600px;font-size:1rem}
+.ce-share-msg:empty{display:none}
 .card-expand-body .dplist{overflow:visible;}
 .card-expand-body .dph{font-size:1.05rem;padding:0.5rem 0.3rem;}
 .card-expand-body .dpr{font-size:1.4rem;padding:0.45rem 0.3rem;gap:0.2rem 0.9rem;}
@@ -1358,6 +1361,8 @@ animateHourglass(document.getElementById("loading"));
     <div class="yrl" id="cardExpandReadings"></div>
     <div class="card-expand-title" id="cardExpandTitle"></div>
     <div class="card-expand-body" id="cardExpandBody"></div>
+    <div class="rb-wrap ce-share"><button type="button" class="rbtn hero-continue-btn" id="cardExpandShare" aria-label="Share this reading"><span class="hero-continue-label eng">Share</span></button></div>
+    <p class="ce-share-msg" id="cardExpandShareMsg" aria-live="polite"></p>
   </div></div>
 </div>
 
@@ -3999,6 +4004,26 @@ async function readingFileHtml(color) {
   return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Know Your Energy reading</title><style>" + fonts + css + "html,body{background:#fff!important;color:#000!important;margin:0!important;padding:0!important;min-height:0!important;display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}" + (color ? "" : "html{filter:grayscale(1)}") + "@page{margin:12mm}.main-grid{display:block!important;max-width:100%!important;padding:0!important}.quad-item,.panel-auto{margin:0 auto 1rem!important;position:static!important;transform:none!important;border:0!important;box-shadow:none!important;break-after:auto!important;page-break-after:auto!important;break-inside:auto!important;max-width:640px!important}.quad-item .quad-wheel{max-width:3.2in!important;margin:0 auto!important}.quad-item .quad-wheel svg{max-width:100%;height:auto}</style></head><body><div class=\"main-grid\">" + items + "</div></body></html>";
 }
 
+// shares only the reading that is open: its title and its text, with the site address at the end
+async function shareOpenReading() {
+  const msg = document.getElementById("cardExpandShareMsg");
+  if (msg) msg.textContent = "";
+  const title = (document.getElementById("cardExpandTitle").textContent || "").trim();
+  const body = document.getElementById("cardExpandBody");
+  const hid = [ ...body.querySelectorAll("sup.rf,details,svg,canvas,script,button,.wheel-wrap,.reading-tap-hint") ].filter(x => x.style.display !== "none");
+  hid.forEach(x => x.style.display = "none");
+  const txt = body.innerText.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  hid.forEach(x => x.style.display = "");
+  const text = (title ? title + "\n\n" : "") + txt + "\n\nknow-your-energy.com";
+  track("share_reading");
+  if (navigator.share) {
+    try { await navigator.share({ title: title || "Know Your Energy reading", text: text }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(text); if (msg) msg.textContent = "Copied. Paste it wherever you want to share it."; }
+  catch (e) { if (msg) msg.textContent = "Sharing isn't available in this browser."; }
+}
+
 function readingFileName() {
   const names = String(window.readingNames || "").replace(/&/g, "and").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-");
   return "Know-Your-Energy" + (names ? "-" + names : "") + ".html";
@@ -5015,6 +5040,7 @@ document.addEventListener("click", e => {
     }
     return;
   }
+  if (e.target.closest("#cardExpandShare")) { shareOpenReading(); return; }
   const closeExpand = e.target.closest("#cardExpandClose");
   if (closeExpand) {
       document.getElementById("cardExpand").classList.remove("open");
