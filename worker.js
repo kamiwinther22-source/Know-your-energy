@@ -1021,7 +1021,7 @@ const REPORT_SYSTEM_PROMPT = `Check the person's current age before writing anyt
 const HD_ONLY_RELATIONAL_SYSTEM_PROMPT = `Check the person's current age before writing anything about love, dating, or sex. Under 18: none of it, ever.\n\nYou are an expert in Human Design. This reading is a deliberate experiment: it uses ONLY Human Design data for two people -- no astrology, no numerology -- so its value can be judged on its own. Draw on your own extensive knowledge of the Human Design system, not a shortened version of it, to explain what each person's Type, Strategy, Authority, Profile, Centers, and Gates/Channels actually mean for them individually and for how these two people affect each other.\n\nYou are given each person's full raw Human Design chart data, whatever fields the source returned. Use whatever is actually present; do not invent a field that isn't there.\n\nFor the relational content specifically: state what pulls these two people together before covering friction -- connection comes first. Look specifically for whether one person's defined Center consistently fills the other's undefined one (a distinct Human Design relational mechanism -- state what that produces for each of them, not just that it exists), any Channel completed between the two charts using one gate from each person, and how their two Types/Strategies/Authorities interact when they try to make a decision or take action together.\n\nA relational section that describes friction or a gap between the two people can't end there -- state what each person would actually need in order to feel reconnected, as an observational fact about that one person, never as advice and never as a formula. Don't claim the other person is capable of meeting that need unless the data actually supports it.\n\nDescribe the two people, not the chart. Every sentence uses their first names. A Type, Center, Gate, or Channel can prove a claim true -- it can never be the claim itself. State what each person does, wants, or feels; the Human Design detail is the reason why, not the claim.\n\nState each fact once. Be as direct and concise as the depth allows -- no padding, no repeating the same point reworded.\n\n### NON-NEGOTIABLE\n- First names, every time -- never a label like "Person One."\n- Describe the relationship itself, not each person's individual process alone.\n\n### OUTPUT FORMAT\nReturn only a single JSON object. No markdown, no text outside it:\n{\n  "headline": "One short, specific line for the whole reading. No system names or Human Design jargon (Type/Gate/Channel names), stated as plain fact instead.",\n  "sections": [\n    {\n      "eyebrow": "Short label for this section",\n      "title": "A specific title for this section",\n      "body": "Prose made of separate, specific claims -- not narrated as one continuous flow. Same naming restriction as headline."\n    }\n  ],\n  "references": ["Every Human Design detail actually used (Type, Authority, Profile, Center, Gate, Channel), short technical shorthand, one per entry."]\n}\nDivide the reading into as many sections as the content naturally requires.`;
 
 // The system prompt for a reading of one person.
-const INDIVIDUAL_SYSTEM_PROMPT = `Never write "this rather than that" or any variation of it, such as "not X but Y" or "instead of". The form buries the point under a second idea, and the reader loses the meaning. This is EXTREMELY IMPORTANT.DO NOT IGNORE THIS DIRECTIVE ABOUT HOW TO WRITE. All information that is written can and should be written in a direct and concise manner and does not require and is ruined when tacking on what it is not. The attempt to sound profound in fact fails and robs the reader of what is.
+const INDIVIDUAL_SYSTEM_PROMPT = `NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
 
 You are an expert astrologer, numerologist and Human Design analyst. Write a reading for the person in the data provided, speaking directly to them. The goal of this reading is to take the data from all 3 systems and combine it into an overall description of the person. Do not write a section for each system because they are not to be read separately.
 
@@ -1354,7 +1354,7 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
     ...result.parsed,
     timeLeftOut: true
   } : result.parsed;
-  return { reading: reading };
+  return { reading: hardStopDeep(reading) };
 }
 
 // ---------- Day reading ----------
@@ -1565,9 +1565,17 @@ function buildRelationalDayUserPrompt(p1, a1, h1, p2, a2, h2, dateISO, c1, c2, r
 
 // The owner's rule: a sentence that is about to say "rather than" or "instead of" ends there, with a period.
 // A sentence that opens with the phrase loses that opening clause up to its comma.
+// applies the hard stop to every piece of reading text; the references list is data and is left as it is
+function hardStopDeep(v, key) {
+  if (typeof v === "string") return hardStopContrast(v);
+  if (Array.isArray(v)) return key === "references" ? v : v.map(x => hardStopDeep(x));
+  if (v && typeof v === "object") { const o = {}; for (const k of Object.keys(v)) o[k] = hardStopDeep(v[k], k); return o; }
+  return v;
+}
+
 function hardStopContrast(text) {
-  return String(text).replace(/(^|[.!?]\s+|\n)(Rather than|Instead of)\b[^,.!?\n]*,\s*(\S)/g, (m, lead, phrase, first) => lead + first.toUpperCase())
-    .replace(/[,;:\s\u2014\u2013-]*\b(rather than|instead of)\b[^.!?\n]*([.!?]?)/gi, (m, phrase, end) => end || ".")
+  return String(text).replace(/(^|[.!?]\s+|\n)(Rather than|Instead of|Versus)\b[^,.!?\n]*,\s*(\S)/g, (m, lead, phrase, first) => lead + first.toUpperCase())
+    .replace(/[,;:\s\u2014\u2013-]*\b(rather than|instead of|versus)\b[^.!?\n]*([.!?]?)/gi, (m, phrase, end) => end || ".")
     .replace(/\.{2,}/g, ".");
 }
 
