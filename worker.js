@@ -1181,7 +1181,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
   } ];
   const {max_tokens: max_tokens = 72e3, thinking: thinking = {
     type: "adaptive"
-  }, effort: effort = "medium"} = modelOpts;
+  }, effort: effort = "medium", model: model = "claude-sonnet-5"} = modelOpts;
   const controller = new AbortController;
   const STALL_MS = 9e4;
   let stallTimer;
@@ -1199,7 +1199,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: "claude-sonnet-5",
+      model: model,
       max_tokens: max_tokens,
       thinking: thinking,
       output_config: {
@@ -1363,23 +1363,32 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `Tell this person what their astrology, numerology, and Human Design data say about this one day. Read all three as an expert, the way each system is meant to be read. In your thinking, combine all of it into one picture of this day. Write only that picture.
+const DAY_SYSTEM_PROMPT = `Tell this person what their astrology, numerology, and Human Design data say about this one day.
+
+In your thinking, read the data as a professional in each system:
+- Astrology: in each contact, the sky planet is what acts today. The birth planet it touches is the part of this person's life it acts on. That birth planet's house, and the houses it rules in their chart, name the concrete area: work, home, partner, money, health, friends, and so on. The house the sky planet passes through is where it shows up. The tighter the orb, the stronger it is today.
+- Numerology: the Personal Day sets the day's task inside the Personal Month and Personal Year, read against their core numbers.
+- Human Design: a sky gate that completes a channel with one of their gates gives them that channel's experience today. Sky gates in their undefined centers are where other people and circumstances press on them.
+
+Then find where the three systems point at the same area of life and the same kind of event. Those meeting points are the day. Write only that, organised by what happens in the day.
 
 These rules have no exceptions:
-1. Never describe the person's nature or traits. They already have their birth chart reading.
+1. Never describe the person's nature, traits, or how they are meant to act or decide. They already have their birth chart reading.
 2. Never explain what any single cycle or piece of data means. Each one only feeds the picture.
 3. Write only about this day. Never mention a year, season, phase, chapter, or any longer stretch of time.
-4. Never name the data. Names go only in the references.
-5. Say each thing once.
-6. Leave out nothing important.
-7. Write only what the data supports, in plain, concrete statements.
-8. Address the person as "you."
-9. No introduction. No closing.
-10. If the person is under 18, no romance or sex.
-11. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
+4. Name the concrete area of life and what happens there: what they do, how they feel, how people respond. Use everyday words. No imagery or metaphor.
+5. Never compare one thing to another.
+6. Never name the data. Names go only in the references.
+7. Say each thing once.
+8. Leave out nothing important.
+9. Write only what the data supports.
+10. Address the person as "you."
+11. No introduction. No closing.
+12. If the person is under 18, no romance or sex.
+13. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
 
 Return only this JSON:
-{"headline": "one sentence on what the day means", "body": "the paragraphs of the reading, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
+{"headline": "one short sentence saying what the day is, in plain words", "body": "the paragraphs of the reading, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
 const DAY_RELATIONAL_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Write a reading for two people for the date given.
@@ -1518,10 +1527,10 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
   const skyLines = skyPts.map(p => `${p.name} ${dayLonLabel(p.lon)}${!full && p.name === "Moon" && sun ? ` ${dayMoonPhase(sun.lon, p.lon)}` : ""}${p.rx ? " Rx" : ""}${hasHouses ? ` (natal house ${dayHouseOf(p.lon, a.houses)})` : ""}`).join(", ");
   const fastSky = skyPts.filter(p => DAY_FAST.includes(p.name)), slowSky = skyPts.filter(p => !DAY_FAST.includes(p.name));
   const fmtContact = c => `${c.t.name} ${c.name} natal ${c.n.name}, orb ${c.orb.toFixed(1)}°`;
-  const fastOrbFn = full ? (t => t.name === "Moon" ? 6 : 3) : dayFastOrb;
-  const fastContacts = dayAspects(fastSky, natalPts, fastOrbFn).slice(0, full ? 200 : 12).map(fmtContact);
-  const slowContacts = dayAspects(slowSky, natalPts, full ? (() => 3) : undefined).slice(0, full ? 200 : 10).map(fmtContact);
-  const skyAspects = daySkyAspects(skyPts, full).slice(0, full ? 200 : 12).map(c => `${c.a.name} ${c.name} ${c.b.name}, orb ${c.orb.toFixed(1)}°`);
+  const fastOrbFn = t => t.name === "Moon" ? 6 : 3;
+  const fastContacts = dayAspects(fastSky, natalPts, fastOrbFn).slice(0, 200).map(fmtContact);
+  const slowContacts = dayAspects(slowSky, natalPts, () => 3).slice(0, 200).map(fmtContact);
+  const skyAspects = daySkyAspects(skyPts, true).slice(0, 200).map(c => `${c.a.name} ${c.name} ${c.b.name}, orb ${c.orb.toFixed(1)}°`);
   const universalDay = dayReduceNumber(String(mm).split("").reduce((t, d) => t + +d, 0) + String(dd).split("").reduce((t, d) => t + +d, 0) + String(yy).split("").reduce((t, d) => t + +d, 0));
   const pinnacle = x => x ? `${x.value} (${x.ageRange})` : "unknown";
   const stage = dayCurrentStage(n);
@@ -1543,7 +1552,8 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
     const sunP = pick("Sun");
     const skyGates = [];
     if (sunP) { skyGates.push([ "Sun", dayGateOf(sunP.lon) ], [ "Earth", dayGateOf(sunP.lon + 180) ]); }
-    [ "Moon", "Mercury", "Venus", "Mars" ].forEach(nm => { const q = pick(nm); if (q) skyGates.push([ nm, dayGateOf(q.lon) ]); });
+    [ "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto" ].forEach(nm => { const q = pick(nm); if (q) skyGates.push([ nm, dayGateOf(q.lon) ]); });
+    if (sky.northNode && typeof sky.northNode.absoluteDegrees === "number") skyGates.push([ "North Node", dayGateOf(sky.northNode.absoluteDegrees) ], [ "South Node", dayGateOf(sky.northNode.absoluteDegrees + 180) ]);
     const own = new Set((h.gates || []).map(g => parseInt(g, 10)).filter(g => !isNaN(g)));
     const matches = [], completes = [];
     if (own.size) skyGates.forEach(([nm, g]) => {
@@ -1553,8 +1563,8 @@ function buildDayUserPrompt(person, natalAstro, humanDesign, dateISO, activeCycl
     gateLines = [ `Human Design gates in the sky today: ${skyGates.map(([nm, g]) => `${nm} ${g}`).join(", ")}`, own.size ? `${full ? "Gates in the sky today that match the person's own gates" : "Sky gates landing on gates in the person's chart"}: ${matches.length ? matches.join(", ") : "none"}. Gates that complete a channel with one of the person's gates: ${completes.length ? completes.join(", ") : "none"}` : null ].filter(Boolean).join("\n\n");
   }
   const dateLabel = new Date(Date.UTC(yy, mm - 1, dd)).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-  const cycles = (activeCycles || []).filter(s => typeof s === "string").slice(0, full ? 60 : 8).map(s => s.slice(0, full ? 600 : 200));
-  return [ `Date of the reading: ${dateLabel}`, `Person: ${person.first} (age ${n.essenceCycle?.currentAge ?? "unknown"} on this date)`, `Numerology as of this date:\n  ${numerologyLines}`, `Universal Day: ${universalDay}`, `Birth chart:\n  ${natalLines}`, natalAspectLines, `The sky on this date (planets at noon UT): ${skyLines}`, full && sun && moon ? `Moon phase: ${dayMoonPhase(sun.lon, moon.lon)}` : null, `Contacts the fast-moving planets (Moon, Sun, Mercury, Venus, Mars) make to the birth chart (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${fastContacts.length ? fastContacts.join("; ") : "none"}`, `Contacts the slow planets make to the birth chart (within ${full ? 3 : 2} degrees): ${slowContacts.length ? slowContacts.join("; ") : "none"}`, `Aspects between planets in the sky today (Moon within ${full ? 6 : 3} degrees, the others within ${full ? 3 : 2}): ${skyAspects.length ? skyAspects.join("; ") : "none"}`, cycles.length ? `${full ? "Longer astrological cycles active on this date" : "Slow cycles in effect on this date"}: ${cycles.join("; ")}` : null, hdLines ? `Human Design:\n  ${hdLines}` : null, gateLines ].filter(Boolean).join("\n\n");
+  const cycles = (activeCycles || []).filter(s => typeof s === "string").slice(0, 60).map(s => s.slice(0, 600));
+  return [ `Date of the reading: ${dateLabel}`, `Person: ${person.first} (age ${n.essenceCycle?.currentAge ?? "unknown"} on this date)`, `Numerology as of this date:\n  ${numerologyLines}`, `Universal Day: ${universalDay}`, `Birth chart:\n  ${natalLines}`, natalAspectLines, `The sky on this date (planets at noon UT): ${skyLines}`, full && sun && moon ? `Moon phase: ${dayMoonPhase(sun.lon, moon.lon)}` : null, `Contacts the fast-moving planets (Moon, Sun, Mercury, Venus, Mars) make to the birth chart (Moon within 6 degrees, the others within 3): ${fastContacts.length ? fastContacts.join("; ") : "none"}`, `Contacts the slow planets make to the birth chart (within 3 degrees): ${slowContacts.length ? slowContacts.join("; ") : "none"}`, `Aspects between planets in the sky today (Moon within 6 degrees, the others within 3): ${skyAspects.length ? skyAspects.join("; ") : "none"}`, cycles.length ? `${full ? "Longer astrological cycles active on this date" : "Slow cycles in effect on this date"}: ${cycles.join("; ")}` : null, hdLines ? `Human Design:\n  ${hdLines}` : null, gateLines ].filter(Boolean).join("\n\n");
 }
 
 function buildRelationalDayUserPrompt(p1, a1, h1, p2, a2, h2, dateISO, c1, c2, relLabel) {
@@ -1642,7 +1652,7 @@ async function handleDayReading(request, env, ctx) {
       const failed = [];
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, person2 ? {} : { effort: "high" });
+          result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, person2 ? {} : { effort: "high", model: "claude-sonnet-5-5" });
           if (!result.parsed || typeof result.parsed.body !== "string") throw new Error("The reading came back in an unexpected form.");
           lastError = null;
           break;
