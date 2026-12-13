@@ -492,7 +492,7 @@
   var NUM_COLOR = { 1: "#e9313d", 2: "#f2f2f4", 3: "#ffe474", 4: "#28c487", 5: "#28d0d3", 6: "#4a8aee", 7: "#bc71e8", 8: "#f7c1b7", 9: "#eb3aaf" };
   // Planets with a number (Cheiro): Jupiter 3, Uranus 4, Neptune 7, Saturn 8. Their bars take that number's colour.
   var PLANET_NUM = { jupiter: 3, uranus: 4, neptune: 7, saturn: 8 };
-  var PLANET_GEL = { pluto: ["#08080b", "#fff"], chiron: ["#a8743a", "#000"], northnode: ["#1c2f7a", "#fff"] };
+  var PLANET_GEL = { pluto: ["#08080b", "#fff"], chiron: ["#a8743a", "#000"], northnode: ["#4e1f66", "#fff"] };
   NUM_COLOR[0] = "#3a2fa0"; NUM_COLOR[11] = NUM_COLOR[2]; NUM_COLOR[22] = NUM_COLOR[4]; NUM_COLOR[33] = NUM_COLOR[6];
   // Metal finish: each shape is drawn flat, then lit per pixel. The surface normal comes from the distance to the shape's edge
   // (a bevel at the edge and a gentle dome over the face), and the colour is the reflection of a studio environment tinted by the metal.
