@@ -116,7 +116,7 @@
       ".tl-ring .tl-rm{font:800 15px 'Fraunces',Georgia,serif;fill:#000}",
       ".tl-ring .tl-rn{font:900 18px 'Fraunces',Georgia,serif;fill:#000}",
       ".tl-ring .tl-rd{font:900 50px 'Fraunces',Georgia,serif;fill:#000}",
-      ".tl-bar.gel::before{content:\"\";position:absolute;inset:0;border-style:solid;border-color:transparent;border-width:12px 7px;border-image-source:var(--gel);border-image-slice:24 14 fill;border-image-width:12px 7px;border-image-repeat:stretch;pointer-events:none}",
+      ".tl-bar.gel::before{content:\"\";position:absolute;inset:0;border-style:solid;border-color:transparent;border-width:12px 7px;border-image-source:var(--gel);border-image-slice:48 28 fill;border-image-width:12px 7px;border-image-repeat:stretch;pointer-events:none}",
       ".tl-bar.gel span{position:relative;z-index:1}",
       ".tl-bar.gel.tall span{position:sticky}",
       ".tl-now{position:absolute;left:-38px;right:0;height:3px;background:#0b0b10;z-index:5;pointer-events:none}",
@@ -494,53 +494,85 @@
   var PLANET_NUM = { jupiter: 3, uranus: 4, neptune: 7, saturn: 8 };
   var PLANET_GEL = { pluto: ["#08080b", "#fff"], chiron: ["#a8743a", "#000"], northnode: ["#1c2f7a", "#fff"] };
   NUM_COLOR[0] = "#3a2fa0"; NUM_COLOR[11] = NUM_COLOR[2]; NUM_COLOR[22] = NUM_COLOR[4]; NUM_COLOR[33] = NUM_COLOR[6];
-  // The glossy finish: light computed on the shape's own rounded edge (diffuse shading plus a specular highlight).
-  function gelFilter(id, blur, scale) {
-    return '<filter id="' + id + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
-      '<feGaussianBlur in="SourceAlpha" stdDeviation="' + blur + '" result="h"/>' +
-      '<feDiffuseLighting in="h" surfaceScale="' + scale + '" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>' +
-      '<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="0.55" k2="0.58" result="sh"/>' +
-      '<feSpecularLighting in="h" surfaceScale="' + scale + '" specularConstant="1.6" specularExponent="70" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="55"/></feSpecularLighting>' +
-      '<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>' +
-      '<feComposite in="sh" in2="s2" operator="arithmetic" k2="1" k3="1"/></filter>';
+  // Metal finish: each shape is drawn flat, then lit per pixel. The surface normal comes from the distance to the shape's edge
+  // (a bevel at the edge and a gentle dome over the face), and the colour is the reflection of a studio environment tinted by the metal.
+  function metalShade(ctx, w, h, bev, rim) {
+    var id = ctx.getImageData(0, 0, w, h), d = id.data, n = w * h, D = new Float32Array(n), BIG = 1e6, i, x, y;
+    for (i = 0; i < n; i++) D[i] = d[i * 4 + 3] >= 128 ? BIG : 0;
+    var A = 1, B = Math.SQRT2;
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { i = y * w + x; if (!D[i]) continue; var v = D[i];
+      if (x > 0) v = Math.min(v, D[i - 1] + A); if (y > 0) { v = Math.min(v, D[i - w] + A); if (x > 0) v = Math.min(v, D[i - w - 1] + B); if (x < w - 1) v = Math.min(v, D[i - w + 1] + B); } D[i] = v; }
+    for (y = h - 1; y >= 0; y--) for (x = w - 1; x >= 0; x--) { i = y * w + x; if (!D[i]) continue; var u = D[i];
+      if (x < w - 1) u = Math.min(u, D[i + 1] + A); if (y < h - 1) { u = Math.min(u, D[i + w] + A); if (x < w - 1) u = Math.min(u, D[i + w + 1] + B); if (x > 0) u = Math.min(u, D[i + w - 1] + B); } D[i] = u; }
+    var sm = function (a, b, t) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
+    var lin = function (c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    var srgb = function (c) { c = Math.max(0, Math.min(1, c)); return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; };
+    var env = function (rx, ry) { var e = 0.74 + 0.40 * ry;
+      e += 1.25 * sm(0.18, 0.32, ry) * (1 - sm(0.62, 0.78, ry)) * (1 - sm(0.15, 0.45, rx));
+      e += 0.9 * sm(0.70, 0.86, rx) * (1 - sm(-0.1, 0.25, Math.abs(ry)));
+      e -= 0.34 * (1 - sm(0.0, 0.16, Math.abs(ry + 0.24))); return Math.max(0.02, e); };
+    var dome = bev * 3.2, H = new Float32Array(n), T = new Float32Array(n);
+    for (i = 0; i < n; i++) { var tt = D[i]; if (!tt) continue;
+      var ub = Math.max(0, Math.min(1, (tt - rim) / bev)), ud = Math.min(tt, dome) / dome;
+      H[i] = bev * 0.62 * Math.sin(ub * Math.PI / 2) + dome * 0.19 * (1 - (1 - ud) * (1 - ud)); }
+    var rb = Math.max(1, Math.round(bev * 0.3));
+    var blur = function (src, dst, step, len, lines, lstep) { for (var L = 0; L < lines; L++) { var o = L * lstep, acc = 0, c = 0, q;
+      for (q = 0; q <= rb && q < len; q++) { acc += src[o + q * step]; c++; }
+      for (q = 0; q < len; q++) { dst[o + q * step] = acc / c; var add = q + rb + 1, sub = q - rb;
+        if (add < len) { acc += src[o + add * step]; c++; } if (sub >= 0) { acc -= src[o + sub * step]; c--; } } } };
+    for (var pass = 0; pass < 2; pass++) { blur(H, T, 1, w, h, w); blur(T, H, w, h, w, 1); }
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { i = y * w + x; var t = D[i]; if (!t) continue; var k = i * 4;
+      var hx = (H[x < w - 1 ? i + 1 : i] - H[x > 0 ? i - 1 : i]) / 2, hy = (H[y < h - 1 ? i + w : i] - H[y > 0 ? i - w : i]) / 2;
+      var nx = -hx, ny = -hy, nz = 1, nl = Math.hypot(nx, ny, nz); nx /= nl; ny /= nl; nz /= nl;
+      var rx = 2 * nz * nx, ry = -(2 * nz * ny), e = env(rx, ry), fres = 0.04 + 0.96 * Math.pow(1 - nz, 5);
+      var base = [lin(d[k] / 255), lin(d[k + 1] / 255), lin(d[k + 2] / 255)], dark = (base[0] + base[1] + base[2]) / 3 < 0.03, spec = Math.max(0, e - 1);
+      var o = base.map(function (b) { var tn = b * (dark ? 0.85 : 1); return tn * Math.min(e, 1) * 1.12 + spec * (0.35 + 0.65 * tn) + fres * 0.25 * e; });
+      if (t < rim) { var m = t / rim; o = o.map(function (v, j2) { return base[j2] * 0.18 * (1 - m) + v * m * 0.4 + base[j2] * 0.08; }); }
+      d[k] = Math.round(255 * srgb(o[0])); d[k + 1] = Math.round(255 * srgb(o[1])); d[k + 2] = Math.round(255 * srgb(o[2]));
+    }
+    ctx.putImageData(id, 0, 0);
   }
-  // A bar's finish as a small tile, stretched along its middle (nine-slice), so the rounded lit edge keeps its shape at any length.
+  // A bar's metal finish as a small tile, stretched along its middle (nine-slice), so the lit edge keeps its shape at any length.
   var GEL_TILES = {};
   function gelTile(color) {
     if (GEL_TILES[color]) return GEL_TILES[color];
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="160" viewBox="0 0 20 80"><defs>' + gelFilter("g", 1.6, 3) + '</defs>' +
-      '<rect x="0.3" y="0.3" width="19.4" height="79.4" rx="7" fill="#121212"/>' +
-      '<rect x="1.6" y="1.6" width="16.8" height="76.8" rx="5.8" fill="' + color + '" filter="url(#g)"/></svg>';
-    var src = "data:image/svg+xml," + encodeURIComponent(svg);
-    GEL_TILES[color] = "url('" + src.replace(/'/g, "%27") + "')";
-    var img = new Image();
-    img.onload = function () {
-      var cv = document.createElement("canvas"); cv.width = 40; cv.height = 160;
-      cv.getContext("2d").drawImage(img, 0, 0, 40, 160);
-      GEL_TILES[color] = "url('" + cv.toDataURL("image/png") + "')";
-      [].forEach.call(document.querySelectorAll('.tl-bar.gel[data-c="' + color + '"]'), function (b) { b.style.setProperty("--gel", GEL_TILES[color]); });
-    };
-    img.src = src;
+    var S = 2, W = 40 * S, H = 160 * S, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var g = cv.getContext("2d"), rr = function (x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); g.fill(); };
+    g.fillStyle = color; rr(3 * S, 3 * S, W - 6 * S, H - 6 * S, 11.6 * S);
+    metalShade(g, W, H, 7 * S, 1.2 * S);
+    g.globalCompositeOperation = "destination-over"; g.fillStyle = "#121212"; rr(0.6 * S, 0.6 * S, W - 1.2 * S, H - 1.2 * S, 14 * S);
+    GEL_TILES[color] = "url('" + cv.toDataURL("image/png") + "')";
     return GEL_TILES[color];
   }
   Object.keys(NUM_COLOR).forEach(function (k) { gelTile(NUM_COLOR[k]); }); Object.keys(PLANET_GEL).forEach(function (k) { gelTile(PLANET_GEL[k][0]); });
+  // The circle's metal: the twelve month pieces and the centre drawn flat, then lit as one picture under the text.
+  var RING_IMG = {};
+  function ringMetal(paths, cols, pc, e) {
+    var key = cols.join() + "|" + pc; if (RING_IMG[key]) return RING_IMG[key];
+    var S = 3, N = 300 * S, cv = document.createElement("canvas"); cv.width = N; cv.height = N;
+    var g = cv.getContext("2d"); g.setTransform(S, 0, 0, S, 150 * S, 150 * S); g.lineJoin = "round";
+    paths.forEach(function (p, j) { var P = new Path2D(p); g.fillStyle = g.strokeStyle = cols[j]; g.lineWidth = 2 * e; g.fill(P); g.stroke(P); });
+    g.beginPath(); g.arc(0, 0, 59.5, 0, 2 * Math.PI); g.fillStyle = pc; g.fill();
+    g.setTransform(1, 0, 0, 1, 0, 0); metalShade(g, N, N, 8 * S, 1.2 * S);
+    return (RING_IMG[key] = cv.toDataURL("image/png"));
+  }
   // The months of the chosen year in a circle, each coloured by the person's Personal Month; the Personal Day in the middle.
   function monthRing(dob, selDate) {
     var d = new Date(selDate), yr = d.getUTCFullYear(), py = personalYear(dob, yr);
     var pm = function (m) { return redMaster(py + m); }, pd = redMaster(pm(d.getUTCMonth() + 1) + d.getUTCDate());
     var R = 138, r = 84, e = 7, gap = 6, Ro = R - e, Ri = r + e, pt = function (rad, a) { return (rad * Math.sin(a)).toFixed(2) + " " + (-rad * Math.cos(a)).toFixed(2); };
-    var out = '<svg class="tl-ring" viewBox="-150 -150 300 300" role="img" aria-label="Personal Months of ' + yr + ' and the Personal Day ' + pd + '"><defs>' + gelFilter("kyeGelR", 3.4, 5) + '</defs>';
+    var out = '<svg class="tl-ring" viewBox="-150 -150 300 300" role="img" aria-label="Personal Months of ' + yr + ' and the Personal Day ' + pd + '">', paths = [], cols = [], txt = "";
     for (var m = 0; m < 12; m++) {
       var a0 = m * Math.PI / 6, a1 = a0 + Math.PI / 6, am = (a0 + a1) / 2, io = (gap / 2 + e) / Ro, ii = (gap / 2 + e) / Ri, n = pm(m + 1), c = NUM_COLOR[n] || NUM_COLOR[9];
       var path = "M" + pt(Ro, a0 + io) + " A" + Ro + " " + Ro + " 0 0 1 " + pt(Ro, a1 - io) + " L" + pt(Ri, a1 - ii) + " A" + Ri + " " + Ri + " 0 0 0 " + pt(Ri, a0 + ii) + "Z";
       var mx = ((R + r) / 2 * Math.sin(am)).toFixed(1), my = (-(R + r) / 2 * Math.cos(am)).toFixed(1);
-      out += '<path d="' + path + '" fill="#121212" stroke="#121212" stroke-width="' + (2 * e + 5) + '" stroke-linejoin="round"/>' +
-        '<path d="' + path + '" fill="' + c + '" stroke="' + c + '" stroke-width="' + 2 * e + '" stroke-linejoin="round" filter="url(#kyeGelR)"/>' +
-        '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm">' + MONTHS[m] + '</text>' +
+      paths.push(path); cols.push(c);
+      out += '<path d="' + path + '" fill="#121212" stroke="#121212" stroke-width="' + (2 * e + 5) + '" stroke-linejoin="round"/>';
+      txt += '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm">' + MONTHS[m] + '</text>' +
         '<text x="' + mx + '" y="' + (+my + 14) + '" text-anchor="middle" class="tl-rn">' + n + "</text>";
     }
     var pc = NUM_COLOR[pd] || NUM_COLOR[9];
-    out += '<circle r="62" fill="#121212"/><circle r="59.5" fill="' + pc + '" filter="url(#kyeGelR)"/><text y="17" text-anchor="middle" class="tl-rd">' + pd + "</text></svg>";
+    out += '<circle r="62" fill="#121212"/><image href="' + ringMetal(paths, cols, pc, e) + '" x="-150" y="-150" width="300" height="300"/>' + txt + '<text y="17" text-anchor="middle" class="tl-rd">' + pd + "</text></svg>";
     return out;
   }
 
