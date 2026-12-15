@@ -315,9 +315,6 @@ async function getHDTimezone(env, cityName) {
 }
 
 async function resolveHDDatetime(env, dateStr, timeStr, timezone) {
-  const cacheKey = `hddt:${dateStr}|${timeStr}|${timezone}`;
-  const cached = await env.PASSES.get(cacheKey);
-  if (cached !== null) return cached === "" ? null : cached;
   try {
     const res = await fetch("https://api.humandesignhub.app/v2/timezone/resolve", {
       method: "POST",
@@ -333,9 +330,7 @@ async function resolveHDDatetime(env, dateStr, timeStr, timezone) {
     });
     if (!res.ok) return null;
     const data = await res.json();
-    const datetime = data.datetime || data.resolved_datetime || null;
-    await env.PASSES.put(cacheKey, datetime || "");
-    return datetime;
+    return data.datetime || data.resolved_datetime || null;
   } catch (_) {
     return null;
   }
@@ -356,9 +351,6 @@ async function getHumanDesign(env, dob, timeStr, ampm, city, state, tzFallback) 
   if (!datetime) {
     throw new Error(`Could not resolve a timezone for "${cityName}". Human Design needs the exact UTC moment of birth. Choose a time zone under the city box, or pick the nearest larger city.`);
   }
-  const chartCacheKey = `hdchart:${datetime}`;
-  const cachedChart = await env.PASSES.get(chartCacheKey);
-  if (cachedChart !== null) return JSON.parse(cachedChart);
   let lastErr;
   for (let attempt = 0; attempt < 2; attempt++) {
     const res = await fetch("https://api.humandesignhub.app/v2/simple-bodygraph", {
@@ -372,9 +364,7 @@ async function getHumanDesign(env, dob, timeStr, ampm, city, state, tzFallback) 
       })
     });
     if (res.ok) {
-      const json = await res.json();
-      await env.PASSES.put(chartCacheKey, JSON.stringify(json));
-      return json;
+      return await res.json();
     }
     const errText = await res.text();
     lastErr = new Error(`Human Design API ${res.status}: ${errText}`);
@@ -1875,8 +1865,23 @@ async function start() {
 start();`);
 }
 
+// Birth data is never kept. This removes what was saved before that rule, once.
+async function purgeBirthData(env) {
+  if (await env.PASSES.get("purged:birthdata:v1")) return;
+  for (const prefix of ["hddt:", "hdchart:"]) {
+    let cursor;
+    do {
+      const page = await env.PASSES.list({ prefix, cursor });
+      for (const k of page.keys) await env.PASSES.delete(k.name);
+      cursor = page.list_complete ? null : page.cursor;
+    } while (cursor);
+  }
+  await env.PASSES.put("purged:birthdata:v1", "1");
+}
+
 export default {
   async fetch(request, env, ctx) {
+    if (ctx) ctx.waitUntil(purgeBirthData(env));
     if (request.method === "OPTIONS") {
       return new Response(null, {
         headers: {
