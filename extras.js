@@ -495,7 +495,7 @@
   // The approved metals (10 December), rendered in Blender under the site's studio lighting: one tile per metal for the bars
   // (img/tl/bar_*.webp) and one whole circle per metal (img/tl/ring_*.webp). 11, 22 and 33 take the metals of 2, 4 and 6.
   // 0 is silver, Pluto aubergine, Chiron turquoise, the North Node cobalt. The number colour on each metal was measured for contrast.
-  var TL_IMG = "img/tl/", TL_V = ".webp?v=2";
+  var TL_IMG = "img/tl/", TL_V = ".webp?v=3";
   var METAL_TEXT = { 1: "#fff", 4: "#fff", pluto: "#fff", northnode: "#fff" };
   var PLANET_NUM = { jupiter: 3, uranus: 4, neptune: 7, saturn: 8 };
   var PLANET_OWN = { pluto: 1, chiron: 1, northnode: 1 };
