@@ -1370,7 +1370,7 @@ Return only one JSON object. Put "references" before "body". Under "references",
 
 // The two-person day prompt: one reading about how the two people interact on the date.
 const DAY_RELATIONAL_SYSTEM_PROMPT = `For the date given, write three paragraphs about these two people:
-1. How they will relate to each other.
+1. What happens between them today: what they say and do with each other, where it goes well, and where it goes wrong.
 2. What the first person in the data needs from the second, and how likely the second is to meet that need.
 3. What the second person needs from the first, and how likely the first is to meet that need.
 
