@@ -525,7 +525,7 @@
       var mx = (111 * Math.sin(am)).toFixed(1), my = (-111 * Math.cos(am)).toFixed(1);
       var piece = img(n, id + m) + '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm" style="fill:' + fill + '">' + MONTHS[m] + '</text>' +
         '<text x="' + mx + '" y="' + (+my + 14) + '" text-anchor="middle" class="tl-rn" style="fill:' + fill + '">' + n + "</text>";
-      if (m === cm) { var ox = (16 * Math.sin(am)).toFixed(1), oy = (-16 * Math.cos(am)).toFixed(1); curG = '<g transform="translate(' + ox + " " + oy + ") translate(" + mx + " " + my + ") scale(1.22) translate(" + (-mx) + " " + (-my) + ')">' + piece + "</g>"; }
+      if (m === cm) { var ox = (-18.6 * Math.sin(am)).toFixed(1), oy = (18.6 * Math.cos(am)).toFixed(1); curG = '<g transform="translate(' + ox + " " + oy + ')">' + piece + "</g>"; }
       else body += piece;
     }
     body += curG;
