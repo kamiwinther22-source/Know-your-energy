@@ -1383,7 +1383,7 @@ If a system is missing from the data, leave it out.
 Write the shortest reading that carries the full meaning. Each sentence states one new fact about this day, in plain literal words. Each fact appears once, in the paragraph where it matters most.
 
 Rules with no exceptions:
-1. Names of the data clutter the reading and bury the meaning, so planet, sign, house, aspect, cycle, number, type, authority, gate, channel, and center names appear only in the references.
+1. Names of the data clutter the reading and bury the meaning, so planet, sign, house, aspect, cycle, number, type, authority, gate, channel, and center names appear only in the references. The reading says what all of the aspects mean.
 2. Use each person's first name. Never use "you".
 3. No introduction. No closing.
 4. Romance, dating, and sex appear only when the relationship is romantic and both people are 18 or older on the date.
