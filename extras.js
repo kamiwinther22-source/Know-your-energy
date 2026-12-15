@@ -111,7 +111,7 @@
       ".tl-bar.tall span{position:sticky;top:var(--stk,120px)}",
       ".tl-bar.ev span{writing-mode:vertical-rl;transform:rotate(180deg)}",
       ".tl-bar.out span{position:absolute;bottom:100%;margin-bottom:3px;top:auto;color:#000 !important}",
-      "#cardExpand .tl .tl-bar.wt span{color:#fff !important}",
+      "#cardExpand .tl .tl-bar.wt span{color:#fff !important;-webkit-text-stroke:2px #000;paint-order:stroke fill}",
       ".tl-bar.sel{outline:3px solid #000;outline-offset:1px}",
       ".tl-ring{display:block;width:min(250px,74%);margin:0 auto 10px;overflow:visible}",
       ".tl-ring .tl-rm{font:800 15px 'Fraunces',Georgia,serif;fill:#000}",
@@ -495,7 +495,7 @@
   // The approved metals (10 December), rendered in Blender under the site's studio lighting: one tile per metal for the bars
   // (img/tl/bar_*.webp) and one whole circle per metal (img/tl/ring_*.webp). 11, 22 and 33 take the metals of 2, 4 and 6.
   // 0 is silver, Pluto aubergine, Chiron turquoise, the North Node cobalt. The number colour on each metal was measured for contrast.
-  var TL_IMG = "img/tl/", TL_V = ".webp?v=1";
+  var TL_IMG = "img/tl/", TL_V = ".webp?v=2";
   var METAL_TEXT = { 1: "#fff", 4: "#fff", pluto: "#fff", northnode: "#fff" };
   var PLANET_NUM = { jupiter: 3, uranus: 4, neptune: 7, saturn: 8 };
   var PLANET_OWN = { pluto: 1, chiron: 1, northnode: 1 };
@@ -518,19 +518,21 @@
     var d = new Date(selDate), yr = d.getUTCFullYear(), py = personalYear(dob, yr);
     var pm = function (m) { return redMaster(py + m); }, pd = redMaster(pm(d.getUTCMonth() + 1) + d.getUTCDate());
     var id = "kyeR" + (++RING_SEQ), pt = function (rad, a) { return (rad * Math.sin(a)).toFixed(2) + "," + (-rad * Math.cos(a)).toFixed(2); };
-    var img = function (n, clip) { return '<image href="' + TL_IMG + "ring_" + metalKey(n) + TL_V + '" x="-150" y="-150" width="300" height="300" clip-path="url(#' + clip + ')"/>'; };
-    var defs = "", body = "", txt = "";
+    var img = function (n, clip, lit) { return '<image href="' + TL_IMG + "ring_" + metalKey(n) + (lit ? "_lit" : "") + TL_V + '" x="-150" y="-150" width="300" height="300" clip-path="url(#' + clip + ')"/>'; };
+    var defs = "", body = "", txt = "", curPiece = "";
     for (var m = 0; m < 12; m++) {
       var a0 = m * Math.PI / 6, a1 = a0 + Math.PI / 6, am = (a0 + a1) / 2, n = pm(m + 1), fill = METAL_TEXT[metalKey(n)] || "#000";
-      defs += '<clipPath id="' + id + m + '"><polygon points="0,0 ' + pt(170, a0) + " " + pt(170, am) + " " + pt(170, a1) + '"/></clipPath>';
-      body += img(n, id + m);
-      var mx = (111 * Math.sin(am)).toFixed(1), my = (-111 * Math.cos(am)).toFixed(1);
-      txt += '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm" style="fill:' + fill + '">' + MONTHS[m] + '</text>' +
-        '<text x="' + mx + '" y="' + (+my + 14) + '" text-anchor="middle" class="tl-rn" style="fill:' + fill + '">' + n + "</text>";
+      defs += '<clipPath id="' + id + m + '"><polygon points="' + pt(78, a0) + " " + pt(170, a0) + " " + pt(170, am) + " " + pt(170, a1) + " " + pt(78, a1) + '"/></clipPath>';
+      var cur = m === d.getUTCMonth(), cx = (111 * Math.sin(am)).toFixed(1), cy = (-111 * Math.cos(am)).toFixed(1), lift = cur ? ' transform="translate(' + cx + "," + cy + ') scale(1.14) translate(' + (-cx) + "," + (-cy) + ')"' : "";
+      var piece = "<g" + lift + ">" + img(n, id + m, cur);
+      var mx = (111 * Math.sin(am)).toFixed(1), my = (-111 * Math.cos(am)).toFixed(1), txtStart = txt.length;
+      txt += '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm" style="fill:' + fill + (fill === "#fff" ? ';stroke:#000;stroke-width:2.4px;paint-order:stroke' : "") + '">' + MONTHS[m] + '</text>' +
+        '<text x="' + mx + '" y="' + (+my + 14) + '" text-anchor="middle" class="tl-rn" style="fill:' + fill + (fill === "#fff" ? ';stroke:#000;stroke-width:2.4px;paint-order:stroke' : "") + '">' + n + "</text>";
+      if (cur) { curPiece = piece + txt.slice(txtStart) + "</g>"; txt = txt.slice(0, txtStart); } else body += piece + "</g>";
     }
     defs += '<clipPath id="' + id + 'c"><circle r="73"/></clipPath>';
-    return '<svg class="tl-ring" viewBox="-150 -150 300 300" role="img" aria-label="Personal Months of ' + yr + ' and the Personal Day ' + pd + '"><defs>' + defs + "</defs>" + body + img(pd, id + "c") + txt +
-      '<text y="17" text-anchor="middle" class="tl-rd" style="fill:' + (METAL_TEXT[metalKey(pd)] || "#000") + '">' + pd + "</text></svg>";
+    return '<svg class="tl-ring" viewBox="-150 -150 300 300" role="img" aria-label="Personal Months of ' + yr + ' and the Personal Day ' + pd + '"><defs>' + defs + "</defs>" + body + img(pd, id + "c") + txt + curPiece +
+      '<text y="17" text-anchor="middle" class="tl-rd" style="fill:' + (METAL_TEXT[metalKey(pd)] || "#000") + (METAL_TEXT[metalKey(pd)] ? ';stroke:#000;stroke-width:3px;paint-order:stroke' : "") + '">' + pd + "</text></svg>";
   }
 
   function openTimeline(people) {
