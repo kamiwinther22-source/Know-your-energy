@@ -1382,8 +1382,8 @@ Write the shortest reading that carries the full meaning. Each sentence states o
 
 Rules with no exceptions:
 1. Write only about this day between these two people.
-2. Never describe a cycle or a piece of data on its own, and never describe a stretch of time longer than today. The long cycles shape what today means. The reading is about what happens between the two of them today.
-3. Never describe either person's type, nature, traits, or phase of life. They already have their birth chart readings.
+2. Use all the data, the long cycles included, to decide what happens between them today.
+3. Never describe either person's type, nature, or traits. They already have their birth chart readings.
 4. Write only what the data means. They want to know what it means. Names of the data clutter the reading and bury the meaning, so planet, sign, house, aspect, cycle, number, type, authority, gate, channel, and center names appear only in the references.
 5. Use each person's first name. Never use "you".
 6. No introduction. No closing.
