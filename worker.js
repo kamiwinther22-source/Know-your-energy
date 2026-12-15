@@ -1381,19 +1381,30 @@ Return only this JSON:
 {"headline": "what the whole day comes down to", "body": "one paragraph per place the systems meet, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
-const DAY_RELATIONAL_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. Write a reading for two people for the date given.
+const DAY_RELATIONAL_SYSTEM_PROMPT = `For the date given, answer three questions about these two people:
+1. How will they relate to each other?
+2. What does each need from the other?
+3. How likely is each need to be met?
 
-You are given each person's charts in astrology, numerology and Human Design (some may be missing), their relationship type, and what is active on the date. Read what is active against each person's whole chart, weave the three systems into one picture, and cover everything the data shows about how the two interact that day.
+You have both people's astrology, numerology, and Human Design charts, their relationship, and the data for the date. Read it as an expert in all three systems. When a chart is missing from the data, use only the systems that are given. Read each person's data for the date through that person's own chart. Read the data for the date against the connections between their two charts. Answer each question from all three systems together.
 
-The readers know none of these systems. Write in plain words, with warmth and a little personality. Be specific. Use first names and never "you". Use technical names sparingly. You know the definitions; your job is to say what it all means. When a Human Design connection applies, call it electromagnetic, companionship, dominance or compromise.
+Write three paragraphs:
+1. The answer to question 1.
+2. What the first person named in the data needs from the second, and how likely the second person is to meet it.
+3. What the second person needs from the first, and how likely the first person is to meet it.
 
-Interpret the data by established meanings. Do not make anything up.
+Rules with no exceptions:
+1. Write only about this day, and only about the two of them.
+2. Never describe a cycle or a piece of data on its own. Every sentence states what the systems given say together.
+3. Be as specific as the data allows: what each person says, does and wants, and how the other responds.
+4. State how likely each need is to be met in plain words, as strongly as the data shows it.
+5. Names of the data appear only in the references.
+6. Refer to each person by first name. Never use "you". Write no introduction and no closing.
+7. Write about romance, dating, or sex only when the relationship is romantic and both people are 18 or older on the date.
+8. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
 
-Match the strength of your language to the strength of the evidence. When many data items point to one theme, say it in strong, direct terms, as something that is happening that day. When only one or two point to it, say it more lightly, as something that comes up. Never state a count of data items and never name an aspect in the body; put those details in the references. Where a Human Design gate or channel is part of a theme, you may name it with its meaning, as long as the sentence says what is actually happening between them. Use no intensifiers that add no information (such as really, very, incredibly, deeply, truly). Do not close a paragraph with advice or a summarizing line, and do not write paired contrasts such as "not A, but B". Always name each person's Personal Day and Personal Month by number, with what each means for that person that day, once, in the reading.
-
-Write about romance, dating or sex only in a romantic relationship where both people are 18 or older on that date.
-
-Return one JSON object only: \`body\` (the reading) and \`references\` (short technical shorthand for what the reading draws on, one data item per entry, with the orb in degrees, then one final entry beginning "Left out:" that lists the data items you did not use, or "Left out: nothing"). Start each sentence in the body that rests on one or more references with that reference's number in square brackets, for example [3] or [2][5]. The number is the entry's position in the references list, counting from 1. Never cite the Left out entry.`;
+Return only this JSON:
+{"body": "the three paragraphs, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
 
 const DAY_SIGNS = [ "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces" ];
 
