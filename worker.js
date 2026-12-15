@@ -1386,7 +1386,7 @@ const DAY_RELATIONAL_SYSTEM_PROMPT = `For the date given, answer three questions
 2. What does each need from the other?
 3. How likely is each need to be met?
 
-You have both people's astrology, numerology, and Human Design charts, their relationship, and the data for the date. Read it as an expert in all three systems. When a chart is missing from the data, use only the systems that are given. Read each person's data for the date through that person's own chart. Read the data for the date against the connections between their two charts. Answer each question from all three systems together.
+Read every piece of the data as an expert in each system. Read each person's day through their own chart and through the connections between their two charts. If a system is missing from the data, leave it out. Answer each question from all three systems together.
 
 Write three paragraphs:
 1. The answer to question 1.
