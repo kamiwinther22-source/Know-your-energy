@@ -566,7 +566,7 @@
       var head = '<div class="tl-head">' + COLS.map(function (c) { return "<div>" + c + "</div>"; }).join("") + "</div>";
       var chips = people.length > 1 ? people.map(function (q, i) { return '<button class="tl-chip' + (i === me.idx ? " on" : "") + '" data-p="' + i + '">' + esc(q.first) + "</button>"; }).join("") : "";
       var ds = new Date(me.selDate), iso = ds.getUTCFullYear() + "-" + String(ds.getUTCMonth() + 1).padStart(2, "0") + "-" + String(ds.getUTCDate()).padStart(2, "0");
-      body.innerHTML = '<div class="tl"><div class="tl-ctl"><label for="tlDate" id="tlDateLab">' + (me.pass ? "Type a date" : "Today") + '</label><input type="date" id="tlDate" value="' + iso + '"' + (me.pass ? "" : " disabled") + '>' + chips + (me.zoom ? '<button class="tl-chip" id="tlWhole">Whole life</button>' : "") + '</div><div class="tl-info" id="tlInfo"></div>' + monthRing(dob, me.selDate) + '<div class="tl-frame">' + head + '<div class="tl-scroll" id="tlScroll">' + html + "</div></div></div>";
+      body.innerHTML = '<div class="tl"><div class="tl-ctl"><label for="tlDate" id="tlDateLab">' + (me.pass ? "Type a date" : "Today") + '</label><input type="date" id="tlDate" value="' + iso + '"' + (me.pass ? "" : " disabled") + '>' + (me.zoom ? '<button class="tl-chip" id="tlWhole">Whole life</button>' : "") + '</div><div class="tl-info" id="tlInfo"></div>' + monthRing(dob, me.selDate) + (chips ? '<div class="tl-ctl tl-who">' + chips + '</div>' : "") + '<div class="tl-frame">' + head + '<div class="tl-scroll" id="tlScroll">' + html + "</div></div></div>";
       showActive(); fitBars(body); if (!me.fitOn) { me.fitOn = 1; window.addEventListener("resize", function () { fitBars(document); }); }
       var sc = document.getElementById("tlScroll"); var go = function () { sc.style.setProperty("--stk", Math.round(sc.clientHeight * 0.30) + "px"); sc.scrollTop = Math.max(0, nowY - sc.clientHeight / 2); }; go(); setTimeout(go, 120); setTimeout(go, 450);
       sc.addEventListener("click", function (e) { var bar = e.target.closest(".tl-bar"); if (!bar) return; var tl = body.querySelector(".tl"), shown = [].filter.call(body.querySelectorAll(".tl-day"), function (x) { return x.style.display !== "none"; }); if (shown.length) me.lastPanel = shown[0]; [].forEach.call(body.querySelectorAll(".tl-day"), function (x) { x.style.display = "none"; }); tl.classList.remove("has-day"); var it = me.items[+bar.dataset.i]; [].forEach.call(sc.querySelectorAll(".tl-bar.sel"), function (x) { x.classList.remove("sel"); }); bar.classList.add("sel"); document.getElementById("tlInfo").innerHTML = '<button type="button" class="tl-chip" id="tlBack">Back to the reading</button><br><span class="tt">' + esc(it.title) + "</span>" + esc(it.text || "").replace(/\n/g, "<br>"); document.getElementById("tlBack").onclick = function () { showReading(); }; });
@@ -589,7 +589,7 @@
       [].forEach.call(host.querySelectorAll(".tl-day"), function (x) { x.remove(); });
       var panel = document.createElement("div"); panel.className = "tl-day cur"; me.lastPanel = null; host.insertBefore(panel, host.querySelector(".tl-info")); host.classList.add("has-day");
       var parts = iso.split("-"), lab = MONTHS[+parts[1] - 1] + " " + +parts[2] + ", " + parts[0], who = q ? p.first + " & " + q.first : p.first;
-      var head = '<div class="dt">' + esc(who) + " &middot; " + esc(lab) + "</div>";
+      var head = '<div class="dt">' + (q ? esc(lab) : esc(who) + " &middot; " + esc(lab)) + "</div>";
       var say = function (msg) { panel.innerHTML = head + "<p>" + esc(msg) + "</p>"; };
       var show = function (r) {
         if (!panel.parentNode) return;
@@ -623,7 +623,7 @@
     function passEmailNow() { try { var f = document.getElementById("pEmail"); return ((f && f.value) || "").trim() || localStorage.getItem("kye_passEmail") || ""; } catch (e) { return ""; } }
     function checkPassNow() { var em = passEmailNow(); if (!em || typeof checkPassStatus !== "function") { me.pass = false; return; } checkPassStatus(em).then(function (r) { me.pass = !!(r && r.active); var d = document.getElementById("tlDate"), l = document.getElementById("tlDateLab"); if (d) d.disabled = !me.pass; if (l) l.textContent = me.pass ? "Type a date" : "Today"; }).catch(function () {}); }
     function loadEvents() {
-      ttl.textContent = person().first + " · Timeline"; if (typeof setChartFrame === "function") setChartFrame("Numerology");
+      ttl.textContent = people.length > 1 ? people[0].first + " & " + people[1].first + " Dynamics" : person().first + " · Timeline"; if (typeof setChartFrame === "function") setChartFrame("Numerology");
       body.innerHTML = '<div class="tl"><div class="tl-info">Loading your timeline&hellip;</div></div>';
       checkPassNow();
       loadTransits().then(function (d) { me.events = computeEvents(person(), d); build(); }).catch(function (e) { body.innerHTML = '<div class="tl"><div class="tl-info">The timeline could not load. Reason: ' + esc(e && e.message ? e.message : String(e)) + "</div></div>"; });
