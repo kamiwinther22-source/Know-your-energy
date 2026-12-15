@@ -1378,10 +1378,12 @@ When the relationship is parent-child, the person born first is the parent. Writ
 
 Read all of the data together, as an expert in astrology, numerology, and Human Design. Read each person's data for the date through their own chart and through the connections between their two charts. If a system is missing from the data, leave it out.
 
+Write the shortest reading that carries the full meaning. Each sentence states one new fact about this day, in plain literal words. Each fact appears once, in the paragraph where it matters most.
+
 Rules with no exceptions:
 1. Write only about this day between these two people.
-2. Never describe a cycle or a piece of data on its own. The reading is about what happens between the two of them.
-3. Never describe either person's type, nature, or traits. They already have their birth chart readings.
+2. Never describe a cycle or a piece of data on its own, and never describe a stretch of time longer than today. The long cycles shape what today means. The reading is about what happens between the two of them today.
+3. Never describe either person's type, nature, traits, or phase of life. They already have their birth chart readings.
 4. Write only what the data means. They want to know what it means. Names of the data clutter the reading and bury the meaning, so planet, sign, house, aspect, cycle, number, type, authority, gate, channel, and center names appear only in the references.
 5. Use each person's first name. Never use "you".
 6. No introduction. No closing.
