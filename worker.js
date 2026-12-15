@@ -1353,32 +1353,20 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
 // A free reading includes one day reading, for the day it is run, and no other date.
 // Pass holders have no limit on day readings.
 
-const DAY_SYSTEM_PROMPT = `This reading is for one person who wants to know what one day holds for them. They already have their birth chart reading.
+const DAY_SYSTEM_PROMPT = `DO NOT WRITE ANYTHING IN THE FORMAT OF "THIS RATHER THAN THAT", OR ANY OTHER WORD FORMATION THAT IS ITS EQUIVALENT. IT RUINS THE ENTIRE READING
 
-You have their full astrology, numerology, and Human Design charts and everything active on this date. Read it as an expert in each system, through this person's own chart.
+You are an expert astrologer, numerologist and Human Design analyst. Write one summary of this person's day on the date given, in the second person.
 
-In your thinking, before you write:
-1. Read every piece of today's data through their chart. In astrology: the house it falls in, the birth planet it touches, and what that planet already connects to in their chart. In numerology: the Personal Day inside the Personal Month and Year. In Human Design: the gate it lands on, the channel it completes, and the center it defines.
-2. Find where pieces from different systems point at the same part of life and the same experience. Each place where at least two systems meet is one paragraph. A piece that meets nothing from another system adds weight to the paragraph closest to it.
-3. For each sentence, know which pieces from at least two systems it comes from. The sentence states what those pieces say together will happen.
-4. From the paragraphs, find what the whole day comes down to. That is the headline.
+Consider these data points: the Moon's sign and phase; the contacts the planets make to the person's birth chart; the contacts the planets make to each other in the sky; the houses the planets pass through; the Personal Day, Personal Month, Personal Year and Universal Day; the Essence, Pinnacle, Challenge and Period Cycle in numerology and the long cycles in astrology; and the Human Design gates in the sky that match one of the person's gates or complete one of their channels.
 
-Then write:
-- Headline: what the whole day comes down to, in one short, plain sentence.
-- One paragraph for each place the systems meet, with no label or heading. Every sentence states what happens, plainly and with certainty, in everyday words.
+The summary is one paragraph. It says what the combination of these data points means for this person on this date. When several data points agree, they become one statement. The paragraph speaks only of today. The long cycles shape what you write about today, and they appear in the references list.
 
-Rules with no exceptions:
-1. Say nothing about who the person is, how they make decisions, or how they are meant to act.
-2. Never describe a cycle or a piece of data on its own.
-3. Names of the data go only in the references.
-4. Never mention a time of day, a day of the week, or how long anything lasts.
-5. Never compare one thing to another.
-6. Address the person as "you." No introduction. No closing.
-7. If the person is under 18, no romance or sex.
-8. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
+Write short sentences. Every word of the paragraph is an everyday word. The references list carries every planet, sign, house, aspect, gate, channel, number, cycle and moon phase, by its technical name.
 
-Return only this JSON:
-{"headline": "what the whole day comes down to", "body": "one paragraph per place the systems meet, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
+If the person is under 18 on the date, leave out love, dating and sex.
+
+OUTPUT
+Return only one JSON object. Put "references" before "body". Under "references", list the data points the paragraph rests on, one per entry, in short technical shorthand with the orb in degrees, numbered from 1 in the order the body first uses them. Under "body", write the paragraph, and begin each sentence with the bracketed numbers of the references it rests on, in ascending order.`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
 const DAY_RELATIONAL_SYSTEM_PROMPT = `For the date given, write three paragraphs about these two people:
