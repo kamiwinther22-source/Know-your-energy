@@ -97,7 +97,7 @@
       ".tl-frame{border:3px solid #000;border-radius:18px;overflow:hidden;background:#fff}",
       ".tl-head{display:flex;margin-left:38px;border-bottom:1.5px solid #000}",
       ".tl-head div{flex:1;min-width:0;height:100px;display:flex;align-items:center;justify-content:flex-start;writing-mode:vertical-rl;transform:rotate(180deg);font:800 10.5px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#000;white-space:nowrap;padding-top:6px;box-sizing:border-box}",
-      ".tl-scroll{height:15vh;min-height:110px;overflow-y:auto;position:relative;-webkit-overflow-scrolling:touch;scrollbar-width:none}",
+      ".tl-scroll{height:30vh;min-height:220px;overflow-y:auto;position:relative;-webkit-overflow-scrolling:touch;scrollbar-width:none}",
       ".tl-body{position:relative;margin-left:38px}",
       ".tl-tick{position:absolute;left:-38px;width:34px;text-align:right;font:700 10px Arial,sans-serif;color:#000;transform:translateY(-6px)}",
       ".tl-tick.yr{font-size:11px;font-weight:800}",
@@ -518,15 +518,17 @@
     var pm = function (m) { return redMaster(py + m); }, pd = redMaster(pm(d.getUTCMonth() + 1) + d.getUTCDate());
     var id = "kyeR" + (++RING_SEQ), pt = function (rad, a) { return (rad * Math.sin(a)).toFixed(2) + "," + (-rad * Math.cos(a)).toFixed(2); };
     var img = function (n, clip) { return '<image href="' + TL_IMG + "ring_" + metalKey(n) + TL_V + '" x="-150" y="-150" width="300" height="300" clip-path="url(#' + clip + ')"/>'; };
-    var defs = "", body = "", txt = "";
+    var defs = "", body = "", txt = "", curG = "", cm = d.getUTCMonth();
     for (var m = 0; m < 12; m++) {
       var a0 = m * Math.PI / 6, a1 = a0 + Math.PI / 6, am = (a0 + a1) / 2, n = pm(m + 1), fill = METAL_TEXT[metalKey(n)] || "#000";
-      defs += '<clipPath id="' + id + m + '"><polygon points="0,0 ' + pt(170, a0) + " " + pt(170, am) + " " + pt(170, a1) + '"/></clipPath>';
-      body += img(n, id + m);
+      defs += '<clipPath id="' + id + m + '"><polygon points="' + pt(70, a0) + " " + pt(170, a0) + " " + pt(170, am) + " " + pt(170, a1) + " " + pt(70, a1) + '"/></clipPath>';
       var mx = (111 * Math.sin(am)).toFixed(1), my = (-111 * Math.cos(am)).toFixed(1);
-      txt += '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm" style="fill:' + fill + '">' + MONTHS[m] + '</text>' +
+      var piece = img(n, id + m) + '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm" style="fill:' + fill + '">' + MONTHS[m] + '</text>' +
         '<text x="' + mx + '" y="' + (+my + 14) + '" text-anchor="middle" class="tl-rn" style="fill:' + fill + '">' + n + "</text>";
+      if (m === cm) { var ox = (16 * Math.sin(am)).toFixed(1), oy = (-16 * Math.cos(am)).toFixed(1); curG = '<g transform="translate(' + ox + " " + oy + ") translate(" + mx + " " + my + ") scale(1.22) translate(" + (-mx) + " " + (-my) + ')">' + piece + "</g>"; }
+      else body += piece;
     }
+    body += curG;
     defs += '<clipPath id="' + id + 'c"><circle r="73"/></clipPath>';
     return '<svg class="tl-ring" viewBox="-150 -150 300 300" role="img" aria-label="Personal Months of ' + yr + ' and the Personal Day ' + pd + '"><defs>' + defs + "</defs>" + body + img(pd, id + "c") + txt +
       '<text y="17" text-anchor="middle" class="tl-rd" style="fill:' + (METAL_TEXT[metalKey(pd)] || "#000") + '">' + pd + "</text></svg>";
