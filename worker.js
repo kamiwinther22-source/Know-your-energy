@@ -1381,30 +1381,27 @@ Return only this JSON:
 {"headline": "what the whole day comes down to", "body": "one paragraph per place the systems meet, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
-const DAY_RELATIONAL_SYSTEM_PROMPT = `For the date given, answer three questions about these two people:
-1. How will they relate to each other?
-2. What does each need from the other?
-3. How likely is each need to be met?
+const DAY_RELATIONAL_SYSTEM_PROMPT = `For the date given, write three paragraphs about these two people:
+1. How they will relate to each other.
+2. What the first person in the data needs from the second, and how likely the second is to meet that need.
+3. What the second person needs from the first, and how likely the first is to meet that need.
 
-Read every piece of the data as an expert in each system. Read each person's day through their own chart and through the connections between their two charts. If a system is missing from the data, leave it out. Answer each question from all three systems together.
+When the relationship is parent-child, the person born first is the parent. Write two paragraphs: paragraph 1, then what the child needs from the parent and how likely the parent is to meet that need. Write nothing about what the parent needs from the child. It is not the child's job to meet the parent's needs.
 
-Write three paragraphs:
-1. The answer to question 1.
-2. What the first person named in the data needs from the second, and how likely the second person is to meet it.
-3. What the second person needs from the first, and how likely the first person is to meet it.
+Read all of the data together, as an expert in astrology, numerology, and Human Design. Read each person's data for the date through their own chart and through the connections between their two charts. If a system is missing from the data, leave it out.
 
 Rules with no exceptions:
-1. Write only about this day, and only about the two of them.
-2. Never describe a cycle or a piece of data on its own. Every sentence states what the systems given say together.
-3. Be as specific as the data allows: what each person says, does and wants, and how the other responds.
-4. State how likely each need is to be met in plain words, as strongly as the data shows it.
-5. Names of the data appear only in the references.
-6. Refer to each person by first name. Never use "you". Write no introduction and no closing.
-7. Write about romance, dating, or sex only when the relationship is romantic and both people are 18 or older on the date.
-8. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
+1. Write only about this day between these two people.
+2. Never describe a cycle or a piece of data on its own. The reading is about what happens between the two of them.
+3. Never describe either person's type, nature, or traits. They already have their birth chart readings.
+4. Write only what the data means. They want to know what it means. Names of the data clutter the reading and bury the meaning, so planet, sign, house, aspect, cycle, number, type, authority, gate, channel, and center names appear only in the references.
+5. Use each person's first name. Never use "you".
+6. No introduction. No closing.
+7. Romance, dating, and sex appear only when the relationship is romantic and both people are 18 or older on the date.
+8. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, OR NEXT TO WHAT IT IS COMPARED WITH, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
 
 Return only this JSON:
-{"body": "the three paragraphs, with a blank line between them", "references": ["the data behind the reading, one item per entry, in short technical form"]}`;
+{"body": "the paragraphs, with a blank line between them", "references": ["each piece of data the reading uses, one per entry, in short technical form"]}`;
 
 const DAY_SIGNS = [ "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces" ];
 
@@ -1653,7 +1650,7 @@ async function handleDayReading(request, env, ctx) {
       const failed = [];
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, person2 ? {} : { effort: "high", model: "claude-sonnet-5-5" });
+          result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, { effort: "high", model: "claude-sonnet-5-5" });
           if (!result.parsed || typeof result.parsed.body !== "string") throw new Error("The reading came back in an unexpected form.");
           lastError = null;
           break;
