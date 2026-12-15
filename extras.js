@@ -495,22 +495,26 @@
   // The approved metals (10 December), rendered in Blender under the site's studio lighting: one tile per metal for the bars
   // (img/tl/bar_*.webp) and one whole circle per metal (img/tl/ring_*.webp). 11, 22 and 33 take the metals of 2, 4 and 6.
   // 0 is silver, Pluto aubergine, Chiron turquoise, the North Node cobalt. The number colour on each metal was measured for contrast.
-  var TL_IMG = "img/tl/", TL_V = ".webp?v=3";
+  var TL_IMG = "img/tl/", TL_V = ".webp?v=4";
   var METAL_TEXT = { 1: "#fff", 4: "#fff", pluto: "#fff", northnode: "#fff" };
   var PLANET_NUM = { jupiter: 3, uranus: 4, neptune: 7, saturn: 8 };
   var PLANET_OWN = { pluto: 1, chiron: 1, northnode: 1 };
   function metalKey(n) { n = +n; n = n === 11 ? 2 : n === 22 ? 4 : n === 33 ? 6 : n; return n >= 0 && n <= 9 ? n : 8; }
   function barTile(key) { return "url('" + TL_IMG + "bar_" + key + TL_V + "')"; }
   var RING_SEQ = 0;
-  // Short bars take the render whose proportions are nearest to their own, shown whole; long bars stretch the long render's middle.
+  // Short bars take the render whose proportions are nearest to their own, shown whole. Long bars take the longest render
+  // that is no longer than they are, so only a small part of a true-length render is stretched.
   var BAR_FITS = [[1, "_s1"], [1.4, "_s2"], [2, "_s3"], [2.8, "_s4"], [4, ""]];
+  var BAR_LONG = [[4, ""], [6, "_l6"], [9, "_l9"], [13, "_l13"], [20, "_l20"], [30, "_l30"], [45, "_l45"]];
   function fitBars(root) {
     [].forEach.call(root.querySelectorAll(".tl-bar.gel[data-c]"), function (b) {
       var w = b.offsetWidth, h = b.offsetHeight; if (!w || !h) return;
       var r = h / w, best = null;
+      var long = "";
       if (r <= 4.8) BAR_FITS.forEach(function (f) { var d = Math.abs(Math.log(r / f[0])); if (!best || d < best[0]) best = [d, f[1]]; });
+      else BAR_LONG.forEach(function (f) { if (f[0] <= r) long = f[1]; });
       b.classList.toggle("whole", !!best);
-      b.style.setProperty("--gel", "url('" + TL_IMG + "bar_" + b.dataset.c + (best ? best[1] : "") + TL_V + "')");
+      b.style.setProperty("--gel", "url('" + TL_IMG + "bar_" + b.dataset.c + (best ? best[1] : long) + TL_V + "')");
     });
   }
   // The months of the chosen year in a circle, each coloured by the person's Personal Month; the Personal Day in the middle.
