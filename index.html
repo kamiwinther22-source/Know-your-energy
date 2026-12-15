@@ -3682,14 +3682,17 @@ const SAVED_RESULT_KEY = "kye_lastResult";
 
 function saveResult(p1, p2, r, reportErr, reportUsedFallback, fallbackReason) {
   try {
-    let t = Date.now();
+    let t = Date.now(), rel = relType;
     try {
       const old = JSON.parse(localStorage.getItem(SAVED_RESULT_KEY) || "null");
       if (old && old.t) t = old.t;
+      // a reading keeps the relationship type it was made with; a reading saved before this was kept has none
+      if (old) rel = old.relType || "";
     } catch (_) {}
     localStorage.setItem(SAVED_RESULT_KEY, JSON.stringify({
       p1: p1,
       p2: p2,
+      relType: p2 ? rel : "",
       r: r,
       reportErr: reportErr,
       reportUsedFallback: reportUsedFallback,
