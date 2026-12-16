@@ -3682,14 +3682,17 @@ const SAVED_RESULT_KEY = "kye_lastResult";
 
 function saveResult(p1, p2, r, reportErr, reportUsedFallback, fallbackReason) {
   try {
-    let t = Date.now();
+    let t = Date.now(), rel = relType;
     try {
       const old = JSON.parse(localStorage.getItem(SAVED_RESULT_KEY) || "null");
       if (old && old.t) t = old.t;
+      // a reading keeps the relationship type it was made with; a reading saved before this was kept has none
+      if (old) rel = old.relType || "";
     } catch (_) {}
     localStorage.setItem(SAVED_RESULT_KEY, JSON.stringify({
       p1: p1,
       p2: p2,
+      relType: p2 ? rel : "",
       r: r,
       reportErr: reportErr,
       reportUsedFallback: reportUsedFallback,
@@ -5102,6 +5105,6 @@ document.addEventListener("click", e => {
 </script>
 <div class="site-foot">&copy; 2026 Know Your Energy &middot; <a href="/terms.html">Terms</a> &middot; <a href="/privacy.html">Privacy</a></div>
 <style>.site-foot{text-align:center;font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;padding:18px 12px 26px}.site-foot a{color:#fff;font-weight:500}.tiny-contact{font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;text-align:center;margin:6px 0 0}.tiny-contact a{color:#fff}</style>
-<script src="extras.js?v=52" defer></script>
+<script src="extras.js?v=521" defer></script>
 </body>
 </html>

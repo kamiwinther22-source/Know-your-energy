@@ -448,7 +448,7 @@
     var again = function () { return (typeof kyeUnlock === "function" ? kyeUnlock(true) : Promise.resolve(null)).then(function (e2) { if (!e2) throw new Error("We could not confirm your phone just now. Please try again."); return e2; }); };
     var payload = function (em) {
       var b = { passEmail: em, date: iso, person: { first: p.first, mid: p.mid, last: p.last, dob: p.dob }, astrology: astOf(p), humanDesign: p.hd || null, activeCycles: cyclesOf(p, events) };
-      if (q) { b.person2 = { first: q.first, mid: q.mid, last: q.last, dob: q.dob }; b.astrology2 = astOf(q); b.humanDesign2 = q.hd || null; b.activeCycles2 = cyclesOf(q, qEvents); b.relLabel = typeof relType !== "undefined" ? relType : ""; }
+      if (q) { b.person2 = { first: q.first, mid: q.mid, last: q.last, dob: q.dob }; b.astrology2 = astOf(q); b.humanDesign2 = q.hd || null; b.activeCycles2 = cyclesOf(q, qEvents); b.relLabel = readingRel(); }
       return b;
     };
     var jk = "kye_dayJobId:" + dkey;
@@ -475,6 +475,8 @@
     job.catch(function () { delete window.__dayJobs[dkey]; });
     window.__dayJobs[dkey] = job; return job;
   }
+  // the relationship type the open reading was made with, never the form's current choice
+  function readingRel() { try { var o = JSON.parse(localStorage.getItem("kye_lastResult") || "null"); return (o && o.relType) || ""; } catch (e) { return ""; } }
   function prefetchDay(people) {
     try {
       var p = people && people[0], q = people && people[1] || null; if (!p || !p.numerology || !parseDob(p.dob) || (q && !parseDob(q.dob))) return;
