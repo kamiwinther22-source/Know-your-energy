@@ -95,9 +95,10 @@
       ".tl.has-day .tl-info{display:none}",
       ".tl-info .tt{font:800 13px 'DM Sans',sans-serif;display:block;margin-bottom:2px}",
       ".tl-frame{border:3px solid #000;border-radius:18px;overflow:hidden;background:#fff}",
+      ".tl-who{display:flex;gap:8px;justify-content:center;margin:0 0 8px}",
       ".tl-head{display:flex;margin-left:38px;border-bottom:1.5px solid #000}",
       ".tl-head div{flex:1;min-width:0;height:100px;display:flex;align-items:center;justify-content:flex-start;writing-mode:vertical-rl;transform:rotate(180deg);font:800 10.5px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#000;white-space:nowrap;padding-top:6px;box-sizing:border-box}",
-      ".tl-scroll{height:30vh;min-height:220px;overflow-y:auto;position:relative;-webkit-overflow-scrolling:touch;scrollbar-width:none}",
+      ".tl-scroll{height:15vh;min-height:110px;overflow-y:auto;position:relative;-webkit-overflow-scrolling:touch;scrollbar-width:none}",
       ".tl-body{position:relative;margin-left:38px}",
       ".tl-tick{position:absolute;left:-38px;width:34px;text-align:right;font:700 10px Arial,sans-serif;color:#000;transform:translateY(-6px)}",
       ".tl-tick.yr{font-size:11px;font-weight:800}",
@@ -110,7 +111,7 @@
       ".tl-bar.tall span{position:sticky;top:var(--stk,120px)}",
       ".tl-bar.ev span{writing-mode:vertical-rl;transform:rotate(180deg)}",
       ".tl-bar.out span{position:absolute;bottom:100%;margin-bottom:3px;top:auto;color:#000 !important}",
-      "#cardExpand .tl .tl-bar.wt span{color:#fff !important}",
+      "#cardExpand .tl .tl-bar.wt span{color:#fff !important;-webkit-text-stroke:2px #000;paint-order:stroke fill}",
       ".tl-bar.sel{outline:3px solid #000;outline-offset:1px}",
       ".tl-ring{display:block;width:min(250px,74%);margin:0 auto 10px;overflow:visible}",
       ".tl-ring .tl-rm{font:800 15px 'Fraunces',Georgia,serif;fill:#000}",
@@ -496,22 +497,26 @@
   // The approved metals (10 December), rendered in Blender under the site's studio lighting: one tile per metal for the bars
   // (img/tl/bar_*.webp) and one whole circle per metal (img/tl/ring_*.webp). 11, 22 and 33 take the metals of 2, 4 and 6.
   // 0 is silver, Pluto aubergine, Chiron turquoise, the North Node cobalt. The number colour on each metal was measured for contrast.
-  var TL_IMG = "img/tl/", TL_V = ".webp?v=1";
+  var TL_IMG = "img/tl/", TL_V = ".webp?v=8";
   var METAL_TEXT = { 1: "#fff", 4: "#fff", pluto: "#fff", northnode: "#fff" };
   var PLANET_NUM = { jupiter: 3, uranus: 4, neptune: 7, saturn: 8 };
   var PLANET_OWN = { pluto: 1, chiron: 1, northnode: 1 };
   function metalKey(n) { n = +n; n = n === 11 ? 2 : n === 22 ? 4 : n === 33 ? 6 : n; return n >= 0 && n <= 9 ? n : 8; }
   function barTile(key) { return "url('" + TL_IMG + "bar_" + key + TL_V + "')"; }
   var RING_SEQ = 0;
-  // Short bars take the render whose proportions are nearest to their own, shown whole; long bars stretch the long render's middle.
+  // Short bars take the render whose proportions are nearest to their own, shown whole. Long bars take the longest render
+  // that is no longer than they are, so only a small part of a true-length render is stretched.
   var BAR_FITS = [[1, "_s1"], [1.4, "_s2"], [2, "_s3"], [2.8, "_s4"], [4, ""]];
+  var BAR_LONG = [[4, ""], [6, "_l6"], [9, "_l9"], [13, "_l13"], [20, "_l20"], [30, "_l30"], [45, "_l45"]];
   function fitBars(root) {
     [].forEach.call(root.querySelectorAll(".tl-bar.gel[data-c]"), function (b) {
       var w = b.offsetWidth, h = b.offsetHeight; if (!w || !h) return;
       var r = h / w, best = null;
+      var long = "";
       if (r <= 4.8) BAR_FITS.forEach(function (f) { var d = Math.abs(Math.log(r / f[0])); if (!best || d < best[0]) best = [d, f[1]]; });
+      else BAR_LONG.forEach(function (f) { if (f[0] <= r) long = f[1]; });
       b.classList.toggle("whole", !!best);
-      b.style.setProperty("--gel", "url('" + TL_IMG + "bar_" + b.dataset.c + (best ? best[1] : "") + TL_V + "')");
+      b.style.setProperty("--gel", "url('" + TL_IMG + "bar_" + b.dataset.c + (best ? best[1] : long) + TL_V + "')");
     });
   }
   // The months of the chosen year in a circle, each coloured by the person's Personal Month; the Personal Day in the middle.
@@ -519,21 +524,21 @@
     var d = new Date(selDate), yr = d.getUTCFullYear(), py = personalYear(dob, yr);
     var pm = function (m) { return redMaster(py + m); }, pd = redMaster(pm(d.getUTCMonth() + 1) + d.getUTCDate());
     var id = "kyeR" + (++RING_SEQ), pt = function (rad, a) { return (rad * Math.sin(a)).toFixed(2) + "," + (-rad * Math.cos(a)).toFixed(2); };
-    var img = function (n, clip) { return '<image href="' + TL_IMG + "ring_" + metalKey(n) + TL_V + '" x="-150" y="-150" width="300" height="300" clip-path="url(#' + clip + ')"/>'; };
-    var defs = "", body = "", txt = "", curG = "", cm = d.getUTCMonth();
+    var img = function (n, clip, lit) { return '<image href="' + TL_IMG + "ring_" + metalKey(n) + (lit ? "_lit" : "") + TL_V + '" x="-150" y="-150" width="300" height="300" clip-path="url(#' + clip + ')"/>'; };
+    var defs = "", body = "", txt = "", curPiece = "";
     for (var m = 0; m < 12; m++) {
       var a0 = m * Math.PI / 6, a1 = a0 + Math.PI / 6, am = (a0 + a1) / 2, n = pm(m + 1), fill = METAL_TEXT[metalKey(n)] || "#000";
-      defs += '<clipPath id="' + id + m + '"><polygon points="' + pt(70, a0) + " " + pt(170, a0) + " " + pt(170, am) + " " + pt(170, a1) + " " + pt(70, a1) + '"/></clipPath>';
-      var mx = (111 * Math.sin(am)).toFixed(1), my = (-111 * Math.cos(am)).toFixed(1);
-      var piece = img(n, id + m) + '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm" style="fill:' + fill + '">' + MONTHS[m] + '</text>' +
-        '<text x="' + mx + '" y="' + (+my + 14) + '" text-anchor="middle" class="tl-rn" style="fill:' + fill + '">' + n + "</text>";
-      if (m === cm) { var ox = (-18.6 * Math.sin(am)).toFixed(1), oy = (18.6 * Math.cos(am)).toFixed(1); curG = '<g transform="translate(' + ox + " " + oy + ')">' + piece + "</g>"; }
-      else body += piece;
+      defs += '<clipPath id="' + id + m + '"><polygon points="' + pt(78, a0) + " " + pt(170, a0) + " " + pt(170, am) + " " + pt(170, a1) + " " + pt(78, a1) + '"/></clipPath>';
+      var cur = m === d.getUTCMonth(), cx = (111 * Math.sin(am)).toFixed(1), cy = (-111 * Math.cos(am)).toFixed(1), lift = cur ? ' transform="translate(' + cx + "," + cy + ') scale(1.14) translate(' + (-cx) + "," + (-cy) + ')"' : "";
+      var piece = "<g" + lift + ">" + img(n, id + m, cur);
+      var mx = (111 * Math.sin(am)).toFixed(1), my = (-111 * Math.cos(am)).toFixed(1), txtStart = txt.length;
+      txt += '<text x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" class="tl-rm" style="fill:' + fill + (fill === "#fff" ? ';stroke:#000;stroke-width:2.4px;paint-order:stroke' : "") + '">' + MONTHS[m] + '</text>' +
+        '<text x="' + mx + '" y="' + (+my + 14) + '" text-anchor="middle" class="tl-rn" style="fill:' + fill + (fill === "#fff" ? ';stroke:#000;stroke-width:2.4px;paint-order:stroke' : "") + '">' + n + "</text>";
+      if (cur) { curPiece = piece + txt.slice(txtStart) + "</g>"; txt = txt.slice(0, txtStart); } else body += piece + "</g>";
     }
-    body += curG;
     defs += '<clipPath id="' + id + 'c"><circle r="73"/></clipPath>';
-    return '<svg class="tl-ring" viewBox="-150 -150 300 300" role="img" aria-label="Personal Months of ' + yr + ' and the Personal Day ' + pd + '"><defs>' + defs + "</defs>" + body + img(pd, id + "c") + txt +
-      '<text y="17" text-anchor="middle" class="tl-rd" style="fill:' + (METAL_TEXT[metalKey(pd)] || "#000") + '">' + pd + "</text></svg>";
+    return '<svg class="tl-ring" viewBox="-150 -150 300 300" role="img" aria-label="Personal Months of ' + yr + ' and the Personal Day ' + pd + '"><defs>' + defs + "</defs>" + body + img(pd, id + "c") + txt + curPiece +
+      '<text y="17" text-anchor="middle" class="tl-rd" style="fill:' + (METAL_TEXT[metalKey(pd)] || "#000") + (METAL_TEXT[metalKey(pd)] ? ';stroke:#000;stroke-width:3px;paint-order:stroke' : "") + '">' + pd + "</text></svg>";
   }
 
   function openTimeline(people) {
@@ -570,7 +575,7 @@
       var head = '<div class="tl-head">' + COLS.map(function (c) { return "<div>" + c + "</div>"; }).join("") + "</div>";
       var chips = people.length > 1 ? people.map(function (q, i) { return '<button class="tl-chip' + (i === me.idx ? " on" : "") + '" data-p="' + i + '">' + esc(q.first) + "</button>"; }).join("") : "";
       var ds = new Date(me.selDate), iso = ds.getUTCFullYear() + "-" + String(ds.getUTCMonth() + 1).padStart(2, "0") + "-" + String(ds.getUTCDate()).padStart(2, "0");
-      body.innerHTML = '<div class="tl"><div class="tl-ctl"><label for="tlDate" id="tlDateLab">' + (me.pass ? "Type a date" : "Today") + '</label><input type="date" id="tlDate" value="' + iso + '"' + (me.pass ? "" : " disabled") + '>' + (me.zoom ? '<button class="tl-chip" id="tlWhole">Whole life</button>' : "") + '</div><div class="tl-info" id="tlInfo"></div>' + monthRing(dob, me.selDate) + (chips ? '<div class="tl-ctl tl-who">' + chips + '</div>' : "") + '<div class="tl-frame">' + head + '<div class="tl-scroll" id="tlScroll">' + html + "</div></div></div>";
+      body.innerHTML = '<div class="tl"><div class="tl-ctl"><label for="tlDate" id="tlDateLab">' + (me.pass ? "Type a date" : "Today") + '</label><input type="date" id="tlDate" value="' + iso + '"' + (me.pass ? "" : " disabled") + '>' + (me.zoom ? '<button class="tl-chip" id="tlWhole">Whole life</button>' : "") + '</div><div class="tl-info" id="tlInfo"></div>' + monthRing(dob, me.selDate) + (chips ? '<div class="tl-who">' + chips + '</div>' : "") + '<div class="tl-frame">' + head + '<div class="tl-scroll" id="tlScroll">' + html + "</div></div></div>";
       showActive(); fitBars(body); if (!me.fitOn) { me.fitOn = 1; window.addEventListener("resize", function () { fitBars(document); }); }
       var sc = document.getElementById("tlScroll"); var go = function () { sc.style.setProperty("--stk", Math.round(sc.clientHeight * 0.30) + "px"); sc.scrollTop = Math.max(0, nowY - sc.clientHeight / 2); }; go(); setTimeout(go, 120); setTimeout(go, 450);
       sc.addEventListener("click", function (e) { var bar = e.target.closest(".tl-bar"); if (!bar) return; var tl = body.querySelector(".tl"), shown = [].filter.call(body.querySelectorAll(".tl-day"), function (x) { return x.style.display !== "none"; }); if (shown.length) me.lastPanel = shown[0]; [].forEach.call(body.querySelectorAll(".tl-day"), function (x) { x.style.display = "none"; }); tl.classList.remove("has-day"); var it = me.items[+bar.dataset.i]; [].forEach.call(sc.querySelectorAll(".tl-bar.sel"), function (x) { x.classList.remove("sel"); }); bar.classList.add("sel"); document.getElementById("tlInfo").innerHTML = '<button type="button" class="tl-chip" id="tlBack">Back to the reading</button><br><span class="tt">' + esc(it.title) + "</span>" + esc(it.text || "").replace(/\n/g, "<br>"); document.getElementById("tlBack").onclick = function () { showReading(); }; });
@@ -593,7 +598,7 @@
       [].forEach.call(host.querySelectorAll(".tl-day"), function (x) { x.remove(); });
       var panel = document.createElement("div"); panel.className = "tl-day cur"; me.lastPanel = null; host.insertBefore(panel, host.querySelector(".tl-info")); host.classList.add("has-day");
       var parts = iso.split("-"), lab = MONTHS[+parts[1] - 1] + " " + +parts[2] + ", " + parts[0], who = q ? p.first + " & " + q.first : p.first;
-      var head = '<div class="dt">' + (q ? esc(lab) : esc(who) + " &middot; " + esc(lab)) + "</div>";
+      var head = '<div class="dt">' + esc(who) + " &middot; " + esc(lab) + "</div>";
       var say = function (msg) { panel.innerHTML = head + "<p>" + esc(msg) + "</p>"; };
       var show = function (r) {
         if (!panel.parentNode) return;
@@ -627,7 +632,7 @@
     function passEmailNow() { try { var f = document.getElementById("pEmail"); return ((f && f.value) || "").trim() || localStorage.getItem("kye_passEmail") || ""; } catch (e) { return ""; } }
     function checkPassNow() { var em = passEmailNow(); if (!em || typeof checkPassStatus !== "function") { me.pass = false; return; } checkPassStatus(em).then(function (r) { me.pass = !!(r && r.active); var d = document.getElementById("tlDate"), l = document.getElementById("tlDateLab"); if (d) d.disabled = !me.pass; if (l) l.textContent = me.pass ? "Type a date" : "Today"; }).catch(function () {}); }
     function loadEvents() {
-      ttl.textContent = people.length > 1 ? people[0].first + " & " + people[1].first + " Dynamics" : person().first + " · Timeline"; if (typeof setChartFrame === "function") setChartFrame("Numerology");
+      ttl.textContent = person().first + " · Timeline"; if (typeof setChartFrame === "function") setChartFrame("Numerology");
       body.innerHTML = '<div class="tl"><div class="tl-info">Loading your timeline&hellip;</div></div>';
       checkPassNow();
       loadTransits().then(function (d) { me.events = computeEvents(person(), d); build(); }).catch(function (e) { body.innerHTML = '<div class="tl"><div class="tl-info">The timeline could not load. Reason: ' + esc(e && e.message ? e.message : String(e)) + "</div></div>"; });
