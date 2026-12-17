@@ -633,11 +633,12 @@ async function waAuthenticate(env, body) {
   return id;
 }
 
-async function waIssueToken(env, id) {
+async function waIssueToken(env, id, longLived) {
   const t = bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
-  // the browser's sign-in lasts as long as the pass does; with no pass it lasts one day (enough for the free reading and its day reading)
-  let ttl = WA_TOKEN_NO_PASS_TTL_S;
-  try {
+  // a phone-unlock sign-in lasts as long as the pass does; with no pass it lasts one day (the phone can sign in again on its own).
+  // A browser key (longLived) is the only thing that identifies that browser, so it is kept for the full length.
+  let ttl = longLived ? WA_TOKEN_MAX_TTL_S : WA_TOKEN_NO_PASS_TTL_S;
+  if (!longLived) try {
     const st = await checkPassRecord(env, id + "@kye.device");
     if (st.active && st.expiresAt) ttl = Math.min(WA_TOKEN_MAX_TTL_S, Math.max(60, Math.ceil((st.expiresAt - Date.now()) / 1e3)));
   } catch (e) {}
@@ -713,6 +714,19 @@ async function verifyTurnstile(env, token, request) {
   }
 }
 
+const MSG_NOT_PERSON = "We couldn't check that you're a real person. Turn off your ad blocker or VPN for this page, then tap Unlock again.";
+const MSG_BUSY = "Our server is busy. Wait one minute and tap Unlock. Your reading is safe.";
+
+// Counts a new key against the visitor's connection (scrambled address, kept two days). Returns a refusal when the connection has made too many today.
+async function newKeyLimit(env, ip) {
+  const day = new Date().toISOString().slice(0, 10);
+  const k = "newcred:" + sha256Hex("kye-ip-v1:" + ip) + ":" + day;
+  const n = parseInt(await env.PASSES.get(k) || "0", 10);
+  if (n >= WA_NEW_PER_IP_PER_DAY) return jsonResponse({ error: "Too many unlocks from this internet connection today. Switch between Wi-Fi and mobile data, or try again tomorrow." }, 429);
+  await env.PASSES.put(k, String(n + 1), { expirationTtl: 2 * 86400 });
+  return null;
+}
+
 async function handleAuth(request, env, url) {
   let body = {};
   try { body = await request.json(); } catch (e) {}
@@ -721,17 +735,23 @@ async function handleAuth(request, env, url) {
       const ip = request.headers.get("CF-Connecting-IP") || "";
       if (body.mode === "create") {
         // bot check (Cloudflare Turnstile): a new unlock is only made for a visitor who passes it. Switched on when the TURNSTILE_SECRET secret is set.
-        if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, body.ts, request))) return jsonResponse({ error: "We could not confirm you are a person. Please try again." }, 403);
-        const day = new Date().toISOString().slice(0, 10);
-        const k = "newcred:" + sha256Hex("kye-ip-v1:" + ip) + ":" + day;
-        const n = parseInt(await env.PASSES.get(k) || "0", 10);
-        if (n >= WA_NEW_PER_IP_PER_DAY) return jsonResponse({ error: "Too many new phones from this connection today. Please try again tomorrow." }, 429);
-        await env.PASSES.put(k, String(n + 1), { expirationTtl: 2 * 86400 });
+        if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, body.ts, request))) return jsonResponse({ error: MSG_NOT_PERSON }, 403);
+        const limited = await newKeyLimit(env, ip);
+        if (limited) return limited;
       }
       const challenge = bytesToB64u(crypto.getRandomValues(new Uint8Array(32)));
       await env.PASSES.put("chal:" + challenge, "1", { expirationTtl: 300 });
       const userId = bytesToB64u(crypto.getRandomValues(new Uint8Array(16)));
       return jsonResponse({ challenge, userId, rpId: WA_RP_ID });
+    }
+    if (url.pathname === "/auth/anon") {
+      // A browser key: a random code made here, kept by the visitor's browser. No phone lock is involved, so it works in every browser.
+      if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, body.ts, request))) return jsonResponse({ error: MSG_NOT_PERSON }, 403);
+      const limited = await newKeyLimit(env, request.headers.get("CF-Connecting-IP") || "");
+      if (limited) return limited;
+      const id = "k" + bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+      const token = await waIssueToken(env, id, true);
+      return jsonResponse({ ok: true, email: token + "@kye.device" });
     }
     if (url.pathname === "/auth/finish") {
       const id = body.mode === "create" ? await waRegister(env, body) : await waAuthenticate(env, body);
@@ -751,7 +771,8 @@ async function handleAuth(request, env, url) {
       return jsonResponse({ ok: true, token, email: token + "@kye.device" });
     }
   } catch (e) {
-    return jsonResponse({ error: "The unlock could not be verified. Please try again." }, 400);
+    if (url.pathname === "/auth/finish") return jsonResponse({ error: "We couldn't find your saved unlock on this phone. Tap Unlock again to start a new one.", code: "unlock_not_found" }, 400);
+    return jsonResponse({ error: MSG_BUSY }, 503);
   }
   return jsonResponse({ error: "Not found." }, 404);
 }
@@ -1585,7 +1606,7 @@ async function handleDayReading(request, env, ctx) {
     return jsonResponse({ error: "Invalid request body." }, 400);
   }
   const email = await resolveIdentity(env, typeof body.passEmail === "string" ? body.passEmail : "");
-  if (!email) return jsonResponse({ error: "Please unlock with your phone first.", code: "unlock_needed" }, 401);
+  if (!email) return jsonResponse({ error: "Tap Unlock first, then try again.", code: "unlock_needed" }, 401);
   const dateISO = typeof body.date === "string" ? body.date : "";
   const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateISO);
   if (!dm || +dm[1] < 1900 || +dm[1] > 2100 || +dm[2] < 1 || +dm[2] > 12 || +dm[3] < 1 || +dm[3] > 31) return jsonResponse({ error: "A valid date is needed." }, 400);
@@ -2070,7 +2091,7 @@ export default {
     const passEmail = await resolveIdentity(env, typeof body.passEmail === "string" ? body.passEmail : "");
     if (!passEmail) {
       return jsonResponse({
-        error: "Please unlock with your phone first.",
+        error: "Tap Unlock first, then try again.",
         code: "unlock_needed"
       }, 401);
     }
@@ -2087,13 +2108,13 @@ export default {
     if (!askerStatus.active) {
       if (askerStatus.freeReadingUsed) {
         return jsonResponse({
-          error: "Your free reading has been used. A pass is needed for another reading, and passes are not available yet.",
+          error: "Your free reading on this browser has been used. A pass is needed for another reading, and passes are not available yet.",
           code: "free_used"
         }, 402);
       }
       if (await env.PASSES.get(claimKeyFor(passEmail))) {
         return jsonResponse({
-          error: "A reading for this phone is already being written. Please wait for it to finish.",
+          error: "Your reading is still being written. Wait for it to finish.",
           code: "reading_in_progress"
         }, 429);
       }

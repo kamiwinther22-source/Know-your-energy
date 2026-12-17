@@ -446,7 +446,7 @@
     var cyclesOf = function (x, evs) { var dob = parseDob(x.dob), birthMs = Date.UTC(dob.y, dob.m - 1, dob.d); return (evs || []).filter(function (e) { return e.a <= when && when < e.b; }).map(function (e) { return eventTitle(e, birthMs); }); };
     var astOf = function (x) { var a = Object.assign({}, x.astro || {}); delete a.acg; return a; };
     var api = typeof W_API !== "undefined" ? W_API : "https://know-your-energy.kwdoanchor.workers.dev";
-    var again = function () { return (typeof kyeUnlock === "function" ? kyeUnlock(true) : Promise.resolve(null)).then(function (e2) { if (!e2) throw new Error("We could not confirm your phone just now. Please try again."); return e2; }); };
+    var again = function () { return (typeof kyeUnlock === "function" ? kyeUnlock(true) : Promise.resolve(null)).then(function (e2) { if (!e2) throw new Error("We could not unlock this browser just now. Tap Show my reading to try again."); return e2; }); };
     var payload = function (em) {
       var b = { passEmail: em, date: iso, person: { first: p.first, mid: p.mid, last: p.last, dob: p.dob }, astrology: astOf(p), humanDesign: p.hd || null, activeCycles: cyclesOf(p, events) };
       if (q) { b.person2 = { first: q.first, mid: q.mid, last: q.last, dob: q.dob }; b.astrology2 = astOf(q); b.humanDesign2 = q.hd || null; b.activeCycles2 = cyclesOf(q, qEvents); b.relLabel = readingRel(); }
@@ -607,7 +607,7 @@
       };
       var have = readSavedDays()[dk]; if (have) { show(have); return; }
       if (auto && !email) {
-        say("Your reading for " + lab + " was not started because this browser has no unlock saved for your phone. Tap Show my reading to unlock your phone and write it.");
+        say("Your reading for " + lab + " was not started because this browser has no saved key. Tap Show my reading to unlock this browser and write it.");
         var go = document.createElement("button"); go.type = "button"; go.className = "tl-chip"; go.id = "tlStart"; go.textContent = "Show my reading";
         go.onclick = function () { readDay(false); };
         panel.appendChild(go); return;
@@ -615,7 +615,7 @@
       say(window.__dayJobs[dk] ? "Your reading for " + lab + " is already being written. It will appear here when it is ready." : "Writing your reading for " + lab + ". This takes up to a minute.");
       loadTransits().then(function (d) { return dayJob(p, iso, computeEvents(p, d), email, q, q ? computeEvents(q, d) : null); }).then(show).catch(function (e) {
         if (!panel.parentNode) return;
-        var why = !e ? "Something went wrong. Please try again." : e.name === "TypeError" ? "Your phone could not reach the server. Reason: " + e.message : e.name === "SyntaxError" ? "The server's answer could not be read. Reason: " + e.message : e.message ? e.message : "Something went wrong. Please try again.";
+        var why = !e ? "Something went wrong. Please try again." : e.name === "TypeError" ? "Your browser could not reach the server. Reason: " + e.message : e.name === "SyntaxError" ? "The server's answer could not be read. Reason: " + e.message : e.message ? e.message : "Something went wrong. Please try again.";
         say(why);
         if (e && e.code) return;
         var again = document.createElement("button"); again.type = "button"; again.className = "tl-chip"; again.id = "tlRetry"; again.textContent = "Try again";
