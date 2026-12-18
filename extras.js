@@ -652,8 +652,8 @@
     addStyles();
     var ps = document.createElement("div"); ps.className = "xpass";
     var P = [["$11", "A week", "7 days"], ["$22", "A month", "30 days"], ["$33", "3 months", "90 days"]];
-    ps.innerHTML = '<div class="h">Know Your Energy Daily!</div><div class="s">Readings to understand relationship dynamics and how underlying cycles flow together or apart</div><div class="cols">' + P.map(function (x, i) { return '<div class="pw"><button type="button" class="p" data-pass="' + i + '"><div class="n">' + x[0] + '</div></button><div class="pl">' + x[2] + '</div></div>'; }).join("") + '</div><div class="note" id="passNote"></div><div class="pol">Never automatically charged. All sales final, no refunds. By choosing a pass you agree to the <a href="/terms.html">Terms</a>.</div>';
-    [].forEach.call(ps.querySelectorAll(".p"), function (b) { b.onclick = function () { var n = ps.querySelector(".note"); n.textContent = "Passes are not on sale yet."; }; });
+    ps.innerHTML = '<div class="h">Know Your Energy Daily!</div><div class="s">Readings to understand relationship dynamics and how underlying cycles flow together or apart</div><div class="cols">' + P.map(function (x, i) { return '<div class="pw"><button type="button" class="p" data-pass="' + i + '"><div class="n">' + x[0] + '</div></button><div class="pl">' + x[2] + '</div></div>'; }).join("") + '</div><div class="note" id="passNote"></div><div class="pol">Never automatically charged. All sales final, no refunds. By choosing a pass you agree to the <a href="/terms.html">Terms</a>. <a href="/pass.html">Have a restore code?</a></div>';
+    [].forEach.call(ps.querySelectorAll(".p"), function (b) { b.onclick = function () { var n = ps.querySelector(".note"), plan = ["week", "monthly", "threemonth"][+b.getAttribute("data-pass")]; if (typeof window.kyeBuyPass === "function") window.kyeBuyPass(plan, n); else n.textContent = "Passes are not on sale yet."; }; });
     return ps;
   };
   window.addExtras = function (p1, p2) {

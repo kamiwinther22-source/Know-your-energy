@@ -1627,7 +1627,7 @@ async function handleDayReading(request, env, ctx) {
   // the free reading includes the reading for the day it is run and nothing else: one date, no other dates, no second reading
   const emailHash = sha256Hex(email.toLowerCase());
   const pinKey = "dayfree:" + emailHash, claimDay = "dayclaim:" + emailHash;
-  const FREE_MSG = "Your free reading includes the reading for the day you run it. Another day needs a pass, and passes are not available yet.";
+  const FREE_MSG = "Your free reading includes the reading for the day you run it. Another day needs a pass.";
   let pinned = null;
   if (!status.active) {
     const now = new Date, todayMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
@@ -1636,7 +1636,7 @@ async function handleDayReading(request, env, ctx) {
     if (pinned && pinned !== dateISO) return jsonResponse({ error: FREE_MSG, code: "pass_needed" }, 402);
   }
   // the reading is not kept, so a free reading that has already been written for its one day is not written again
-  if (!status.active && pinned === dateISO) return jsonResponse({ error: "Your free reading for this day has already been written. Readings are not kept on our server, and another one needs a pass. Passes are not available yet.", code: "pass_needed" }, 402);
+  if (!status.active && pinned === dateISO) return jsonResponse({ error: "Your free reading for this day has already been written. Readings are not kept on our server, and another one needs a pass.", code: "pass_needed" }, 402);
   if (!status.active && await env.PASSES.get(claimDay)) return jsonResponse({ error: "Your reading for this day is already being written. Please wait for it to finish.", code: "reading_in_progress" }, 429);
   let prompt;
   try {
@@ -1897,6 +1897,210 @@ async function purgeBirthData(env) {
   await env.PASSES.put("purged:birthdata:v1", "1");
 }
 
+// ---- Passes and payments (Stripe Checkout). Card details are taken on Stripe's own page; this server never sees them, and never sees an email address. ----
+// Needs two secrets in Cloudflare (Settings -> Variables and Secrets): STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET. Until STRIPE_SECRET_KEY is set,
+// every payment request answers "Passes are not on sale yet." and nothing else changes.
+const PASS_PLANS = {
+  week: { days: 7, cents: 1100, label: "1 Week" },
+  monthly: { days: 30, cents: 2200, label: "1 Month" },
+  threemonth: { days: 90, cents: 3300, label: "3 Months" }
+};
+const SITE_URL = "https://know-your-energy.com";
+const MSG_PAY_OFF = "Passes are not on sale yet.";
+const RESTORE_TRIES_PER_IP_PER_DAY = 20;
+const CHECKOUTS_PER_IP_PER_DAY = 30;
+const NEW_CODES_PER_PASS_PER_DAY = 5;
+const RESTORE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // 31 characters, none that look alike
+
+async function secretOf(v) {
+  return v && typeof v.get === "function" ? await v.get() : v;
+}
+
+// 16 random characters (about 79 bits) written 4-4-4-4. Only a scrambled copy is kept.
+function newRestoreCode() {
+  let out = "";
+  while (out.length < 16) {
+    for (const x of crypto.getRandomValues(new Uint8Array(32))) if (x < 248 && out.length < 16) out += RESTORE_ALPHABET[x % 31];
+  }
+  return out.match(/.{4}/g).join("-");
+}
+
+function restoreHash(code) {
+  return sha256Hex("kye-restore-v1:" + String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""));
+}
+
+async function stripeCall(env, method, path, params) {
+  const init = { method, headers: { Authorization: "Bearer " + (await secretOf(env.STRIPE_SECRET_KEY)) }, signal: AbortSignal.timeout(15000) };
+  if (params) {
+    init.headers["Content-Type"] = "application/x-www-form-urlencoded";
+    init.body = new URLSearchParams(params).toString();
+  }
+  const r = await fetch("https://api.stripe.com/v1" + path, init);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error("Stripe " + r.status + ": " + ((j.error && j.error.message) || "no detail"));
+  return j;
+}
+
+// Stripe signs each webhook: header "t=<time>,v1=<hex>", where v1 is HMAC-SHA256 of "<time>.<raw body>" with the webhook secret.
+async function verifyStripeSignature(secret, raw, header) {
+  if (!secret || !header) return false;
+  let t = null;
+  const v1 = [];
+  for (const part of String(header).split(",")) {
+    const i = part.indexOf("=");
+    const k = part.slice(0, i).trim(), v = part.slice(i + 1).trim();
+    if (k === "t") t = v; else if (k === "v1") v1.push(v);
+  }
+  if (!t || !v1.length || !(Math.abs(Date.now() / 1e3 - Number(t)) <= 300)) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, [ "sign" ]);
+  const mac = bytesToHex(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + raw))));
+  return v1.some(x => sameKey(x, mac));
+}
+
+// Adds a paid checkout's days to the pass of the key that bought it. Safe to run twice for the same checkout (the webhook and the page's own check can both arrive):
+// the checkout's number is written into the pass record, and a number already there adds nothing.
+async function grantPass(env, s) {
+  if (!s || s.payment_status !== "paid") return null;
+  const id = String(s.client_reference_id || "");
+  const planKey = s.metadata && s.metadata.plan;
+  const plan = PASS_PLANS[planKey];
+  if (!/^[a-z0-9]{8,64}$/.test(id) || !plan || !s.id) return null;
+  const key = passKey(id + "@kye.device");
+  const pi = typeof s.payment_intent === "string" ? s.payment_intent : (s.payment_intent && s.payment_intent.id) || "";
+  const raw = await env.PASSES.get(key);
+  const rec = raw ? JSON.parse(raw) : {};
+  const grants = Array.isArray(rec.grants) ? rec.grants : [];
+  if (!grants.some(g => g.s === s.id)) {
+    rec.expiresAt = Math.max(Date.now(), rec.expiresAt || 0) + plan.days * 864e5;
+    rec.plan = planKey;
+    grants.push({ s: s.id, d: plan.days, p: pi });
+    rec.grants = grants.slice(-20);
+    await env.PASSES.put(key, JSON.stringify(rec), { expirationTtl: Math.max(60, Math.ceil((rec.expiresAt - Date.now()) / 1e3)) });
+  }
+  if (pi) await env.PASSES.put("stripe:pi:" + pi, id, { expirationTtl: WA_TOKEN_MAX_TTL_S });
+  const rch = s.metadata && s.metadata.rch;
+  if (typeof rch === "string" && /^[a-f0-9]{64}$/.test(rch)) await env.PASSES.put("rc:" + rch, JSON.stringify({ id, paid: true }), { expirationTtl: WA_TOKEN_MAX_TTL_S });
+  return { plan: rec.plan, expiresAt: rec.expiresAt };
+}
+
+// A refunded or disputed payment takes its days back off the pass (never below today).
+async function revokePayment(env, pi) {
+  if (!pi) return false;
+  const id = await env.PASSES.get("stripe:pi:" + pi);
+  if (!id) return false;
+  const key = passKey(id + "@kye.device");
+  const raw = await env.PASSES.get(key);
+  if (!raw) return false;
+  const rec = JSON.parse(raw);
+  const g = (rec.grants || []).find(x => x.p === pi && !x.r);
+  if (!g) return false;
+  g.r = 1;
+  const left = (rec.expiresAt || 0) - g.d * 864e5;
+  rec.expiresAt = left > Date.now() ? left : Date.now() - 1000;
+  await env.PASSES.put(key, JSON.stringify(rec), { expirationTtl: Math.max(60, Math.ceil((rec.expiresAt - Date.now()) / 1e3)) });
+  return true;
+}
+
+async function payWebhook(request, env) {
+  const raw = await request.text();
+  const secret = await secretOf(env.STRIPE_WEBHOOK_SECRET);
+  if (!(await verifyStripeSignature(secret, raw, request.headers.get("Stripe-Signature")))) return new Response("Bad signature", { status: 400 });
+  let ev;
+  try { ev = JSON.parse(raw); } catch (e) { return new Response("Bad body", { status: 400 }); }
+  try {
+    const o = (ev.data && ev.data.object) || {};
+    if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") await grantPass(env, o);
+    else if (ev.type === "charge.refunded") { if (o.refunded) await revokePayment(env, o.payment_intent); }
+    else if (ev.type === "charge.dispute.created") await revokePayment(env, o.payment_intent);
+  } catch (e) {
+    console.error("[pay] webhook: " + e.message);
+    return new Response("Try again", { status: 500 });
+  }
+  return new Response("ok", { status: 200 });
+}
+
+async function dailyCount(env, name, who, limit) {
+  const k = name + ":" + sha256Hex("kye-ip-v1:" + who) + ":" + new Date().toISOString().slice(0, 10);
+  const n = parseInt(await env.PASSES.get(k) || "0", 10);
+  if (n >= limit) return true;
+  await env.PASSES.put(k, String(n + 1), { expirationTtl: 2 * 86400 });
+  return false;
+}
+
+async function handlePay(request, env, url) {
+  if (url.pathname === "/pay/webhook") return payWebhook(request, env);
+  if (!fromOurSite(request)) return notFromOurSite();
+  let body = {};
+  try { body = await request.json(); } catch (e) {}
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  try {
+    if (!env.STRIPE_SECRET_KEY && url.pathname !== "/pay/restore") return jsonResponse({ error: MSG_PAY_OFF, code: "payments_off" }, 503);
+    if (url.pathname === "/pay/restore") {
+      const tk = "rctry:" + sha256Hex("kye-ip-v1:" + ip) + ":" + new Date().toISOString().slice(0, 10);
+      const tries = parseInt(await env.PASSES.get(tk) || "0", 10);
+      if (tries >= RESTORE_TRIES_PER_IP_PER_DAY) return jsonResponse({ error: "Too many tries from this internet connection today. Try again tomorrow." }, 429);
+      const raw = await env.PASSES.get("rc:" + restoreHash(body.code));
+      const rec = raw ? JSON.parse(raw) : null;
+      if (!rec || !rec.paid) {
+        await env.PASSES.put(tk, String(tries + 1), { expirationTtl: 2 * 86400 });
+        return jsonResponse({ error: "That restore code doesn't match. Check each letter and number and try again." }, 403);
+      }
+      const token = await waIssueToken(env, rec.id, true);
+      return jsonResponse({ ok: true, email: token + "@kye.device" });
+    }
+    const who = await resolveIdentity(env, typeof body.passEmail === "string" ? body.passEmail : "");
+    if (!who) return jsonResponse({ error: "Tap Unlock first, then try again.", code: "unlock_needed" }, 401);
+    const id = who.replace(/@kye\.device$/, "");
+    if (url.pathname === "/pay/checkout") {
+      const plan = PASS_PLANS[body.plan];
+      if (!plan) return jsonResponse({ error: "Choose a pass and try again." }, 400);
+      if (await dailyCount(env, "payco", ip, CHECKOUTS_PER_IP_PER_DAY)) return jsonResponse({ error: "Too many payment pages opened from this internet connection today. Try again tomorrow." }, 429);
+      const code = newRestoreCode();
+      const rch = restoreHash(code);
+      const note = "Restore code " + code + ". Keep it to bring this pass to a new browser or device.";
+      const session = await stripeCall(env, "POST", "/checkout/sessions", {
+        mode: "payment",
+        "line_items[0][quantity]": "1",
+        "line_items[0][price_data][currency]": "usd",
+        "line_items[0][price_data][unit_amount]": String(plan.cents),
+        "line_items[0][price_data][product_data][name]": "Know Your Energy " + plan.label + " Pass (" + plan.days + " days)",
+        "line_items[0][price_data][product_data][description]": note,
+        client_reference_id: id,
+        "metadata[plan]": body.plan,
+        "metadata[rch]": rch,
+        "payment_intent_data[description]": "Know Your Energy " + plan.label + " Pass. " + note,
+        "custom_text[submit][message]": "Never automatically charged. All sales final, no refunds.",
+        success_url: SITE_URL + "/pass.html?s={CHECKOUT_SESSION_ID}",
+        cancel_url: SITE_URL + "/"
+      });
+      await env.PASSES.put("rc:" + rch, JSON.stringify({ id, paid: false }), { expirationTtl: 2 * 86400 });
+      return jsonResponse({ url: session.url, code });
+    }
+    if (url.pathname === "/pay/confirm") {
+      const sid = String(body.session_id || "");
+      if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) return jsonResponse({ error: "That payment link is not valid." }, 400);
+      const s = await stripeCall(env, "GET", "/checkout/sessions/" + sid);
+      if (s.client_reference_id !== id) return jsonResponse({ error: "This payment was made on a different browser. Enter your restore code to bring your pass here.", code: "other_browser" }, 403);
+      if (s.payment_status !== "paid") return jsonResponse({ pending: true });
+      const g = await grantPass(env, s);
+      if (!g) return jsonResponse({ error: MSG_BUSY }, 503);
+      return jsonResponse({ ok: true, plan: g.plan, expiresAt: g.expiresAt });
+    }
+    if (url.pathname === "/pay/newcode") {
+      const st = await checkPassRecord(env, who);
+      if (!st.active) return jsonResponse({ error: "A restore code needs an active pass." }, 403);
+      if (await dailyCount(env, "rcnew", id, NEW_CODES_PER_PASS_PER_DAY)) return jsonResponse({ error: "Too many new codes today. Try again tomorrow." }, 429);
+      const code = newRestoreCode();
+      await env.PASSES.put("rc:" + restoreHash(code), JSON.stringify({ id, paid: true }), { expirationTtl: WA_TOKEN_MAX_TTL_S });
+      return jsonResponse({ code });
+    }
+  } catch (e) {
+    console.error("[pay] " + url.pathname + ": " + e.message);
+    return jsonResponse({ error: MSG_BUSY }, 503);
+  }
+  return jsonResponse({ error: "Not found." }, 404);
+}
+
 export default {
   async fetch(request, env, ctx) {
     if (ctx) ctx.waitUntil(purgeBirthData(env));
@@ -1967,6 +2171,7 @@ export default {
       });
     }
     if (url.pathname.startsWith("/auth/")) return handleAuth(request, env, url);
+    if (url.pathname.startsWith("/pay/")) return handlePay(request, env, url);
     if (url.pathname === "/check-pass") {
       let body;
       try {
@@ -2108,7 +2313,7 @@ export default {
     if (!askerStatus.active) {
       if (askerStatus.freeReadingUsed) {
         return jsonResponse({
-          error: "Your free reading on this browser has been used. A pass is needed for another reading, and passes are not available yet.",
+          error: "Your free reading on this browser has been used. A pass is needed for another reading.",
           code: "free_used"
         }, 402);
       }

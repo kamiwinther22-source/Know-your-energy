@@ -1152,6 +1152,7 @@ html.red:has(#resultsWrap[style*="block"]),html.red:has(#resultsWrap[style*="blo
     <div class="err" id="heroEmailErr" style="display:none;"></div>
     <div id="pricesStep" style="display:none;"></div>
     <div class="rb-wrap"><button type="button" class="rbtn hero-continue-btn" aria-label="Unlock your free reading" onclick="revealForm()"><span class="hero-continue-label eng">Unlock</span></button></div>
+    <p class="unlock-sub"><a href="/pass.html">Have a pass or a restore code?</a></p>
   </div>
 </div>
 <script>
@@ -4134,7 +4135,7 @@ function resetToForm() {
     if (st && st.freeReadingUsed && !st.active) {
       setFormLocked(true);
       const g = document.getElementById("gateErr");
-      g.textContent = "Your free reading has been used. A pass is needed for another reading, and passes are not available yet.";
+      g.textContent = "Your free reading on this browser has been used. A pass is needed for another reading.";
       g.style.display = "block";
     }
   });
@@ -4703,9 +4704,33 @@ async function checkEmailStatus() {
   return result;
 }
 
+// Buying a pass: Stripe's own page takes the payment. The restore code made for this purchase is kept in this browser.
+let kyeBuying = false;
+async function kyeBuyPass(plan, note) {
+  const say = m => { if (note) note.textContent = m; else { const g = document.getElementById("gateErr"); g.textContent = m; g.style.display = "block"; } };
+  if (kyeBuying) return;
+  kyeBuying = true;
+  say("Opening the payment page.");
+  try {
+    let em = getRememberedPassEmail();
+    if (!em || !/@kye\.device$/.test(em)) { em = await kyeUnlock(true); if (!em) { say(KYE_MSG_BUSY); return; } }
+    let out;
+    try { out = await kyePost("/pay/checkout", { passEmail: em, plan }); }
+    catch (e) {
+      if (e && e.code === "unlock_needed") { em = await kyeUnlock(true); if (!em) { say(KYE_MSG_BUSY); return; } out = await kyePost("/pay/checkout", { passEmail: em, plan }); }
+      else throw e;
+    }
+    try { localStorage.setItem("kye_restoreCode", out.code); } catch (e) {}
+    location.href = out.url;
+  } catch (e) {
+    say((e && e.message) || KYE_MSG_BUSY);
+  } finally {
+    kyeBuying = false;
+  }
+}
+
 async function buyPass(plan) {
-  document.getElementById("gateErr").textContent = "Purchasing isn't available yet — payment processing isn't set up.";
-  document.getElementById("gateErr").style.display = "block";
+  return kyeBuyPass(plan, null);
 }
 
 
@@ -5160,6 +5185,6 @@ document.addEventListener("click", e => {
 </script>
 <div class="site-foot">&copy; 2026 Know Your Energy &middot; <a href="/terms.html">Terms</a> &middot; <a href="/privacy.html">Privacy</a></div>
 <style>.site-foot{text-align:center;font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;padding:18px 12px 26px}.site-foot a{color:#fff;font-weight:500}.tiny-contact{font:500 9px/1.4 'Fraunces',Georgia,serif;color:#fff;text-align:center;margin:6px 0 0}.tiny-contact a{color:#fff}</style>
-<script src="extras.js?v=581" defer></script>
+<script src="extras.js?v=582" defer></script>
 </body>
 </html>
