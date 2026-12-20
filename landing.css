@@ -1,6 +1,6 @@
 /* Front page and form. One pearl-white ground with soft mauve bands, one ink colour, silver objects.
    Change the four variables below to recolour the whole page. */
-:root{--k-ground:#E9DCE6;--k-band:#E9DCE6;--k-ink:#1E1A24;--k-field:#FFFFFF}
+:root{--k-ground:#E9DCE6;--k-band:#E9DCE6;--k-ink:#2B1537;--k-field:#FFFFFF}
 html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])),
 html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])) body{background:var(--k-ground) !important;background-image:none !important}
 html.red:not(#a):not(#b) .deco{display:none !important}
@@ -28,7 +28,7 @@ html.red:not(#a):not(#b) #hookStep .r-free .free3d{display:none !important}
 html.red:not(#a):not(#b) #hookStep .r-b22 .ln{font-size:16px !important;font-weight:500 !important;line-height:1.35 !important}
 /* silver bars: dark labels */
 html.red:not(#a):not(#b) #hookStep .rb-wrap,html.red:not(#a):not(#b) #formStep .glow-ring{box-shadow:none !important;filter:none !important}
-html.red:not(#a):not(#b) #hookStep .rbtn,html.red:not(#a):not(#b) #hookStep .rbtn *,html.red:not(#a):not(#b) #formStep .gen-btn,html.red:not(#a):not(#b) #formStep .gen-btn *{color:#14181D !important;-webkit-text-fill-color:#14181D !important}
+html.red:not(#a):not(#b) #hookStep .rbtn,html.red:not(#a):not(#b) #hookStep .rbtn *,html.red:not(#a):not(#b) #formStep .gen-btn,html.red:not(#a):not(#b) #formStep .gen-btn *{color:#2B1537 !important;-webkit-text-fill-color:#2B1537 !important}
 html.red:not(#a):not(#b) #hookStep .hero-email-wrap{margin:14px 0 8px !important}
 /* sections */
 html.red:not(#a):not(#b) #hookStep .kl-band{order:100 !important;margin:0 -20px !important;padding:44px 20px 40px !important;max-width:none !important;width:auto !important;box-sizing:content-box !important}
@@ -63,3 +63,11 @@ html.red:not(#a):not(#b) #hookStep .rbtn,html.red:not(#a):not(#b) #formStep .gen
 html.red:not(#a):not(#b) #hookStep .unlock-sub{text-align:left !important;margin:10px 0 0 !important}
 html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep select{color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important}
 html.red:not(#a):not(#b) #hookStep .kl-band .kl-card{margin:22px 0 0 !important}
+html.red:not(#a):not(#b) #hookStep>.r-free{margin-top:44px !important}
+/* Centred on one axis. */
+html.red:not(#a):not(#b) #hookStep>*:not(.deco):not(.kl-band),html.red:not(#a):not(#b) #hookStep .r-b22,html.red:not(#a):not(#b) #hookStep .r-b22 li,html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .kl-h,html.red:not(#a):not(#b) #hookStep .kl-p,html.red:not(#a):not(#b) #hookStep .unlock-sub{text-align:center !important}
+html.red:not(#a):not(#b) #hookStep>*:not(.deco):not(.kl-band),html.red:not(#a):not(#b) #hookStep .kl-p{margin-left:auto !important;margin-right:auto !important}
+html.red:not(#a):not(#b) #hookStep .hero-email-wrap,html.red:not(#a):not(#b) #hookStep .rb-wrap{justify-content:center !important;margin-left:auto !important;margin-right:auto !important}
+html.red:not(#a):not(#b) #hookStep .unlock-sub{margin:10px auto 0 !important}
+html.red:not(#a):not(#b) #hookStep .r-b22 li{display:block !important}
+html.red:not(#a):not(#b) #hookStep .r-b22 .ln{display:block !important}
