@@ -16,3 +16,16 @@
   #hookStep>.r-free{will-change:transform;transform:translate3d(var(--k-fx,0px),var(--k-fy,0px),0)}
   #hookStep>.r-fcr{will-change:transform;transform:translate3d(var(--k-hx,0px),var(--k-hy,0px),0)}
 }
+
+/* One typeface on the front page and form: Jost, already loaded by the page. Colours, sizes of art and wording stay as they were. */
+html.red:not(#a):not(#b) #hookStep *,html.red:not(#a):not(#b) #formStep *,html.red:not(#a):not(#b) .site-foot,html.red:not(#a):not(#b) .site-foot *{font-family:'Jost','Helvetica Neue',Arial,sans-serif !important;font-style:normal !important}
+html.red:not(#a):not(#b) #hookStep h1.r-h1{font-weight:600 !important;font-size:15px !important;letter-spacing:.32em !important;text-transform:uppercase !important}
+html.red:not(#a):not(#b) #hookStep .r-sys{font-weight:500 !important;letter-spacing:.14em !important;font-size:12.5px !important}
+html.red:not(#a):not(#b) #hookStep .r-fcr{font-weight:700 !important;letter-spacing:-.01em !important}
+html.red:not(#a):not(#b) #hookStep .r-free-lead{font-weight:500 !important}
+html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .unlock-sub,html.red:not(#a):not(#b) #hookStep .unlock-sub a{font-weight:500 !important;font-size:16px !important}
+html.red:not(#a):not(#b) #hookStep .hero-continue-label{font-weight:700 !important}
+/* no halo around the silver bars; a tight contact shadow stays */
+html.red:not(#a):not(#b) #hookStep .rb-wrap,html.red:not(#a):not(#b) #hookStep .rbtn,html.red:not(#a):not(#b) #formStep .glow-ring,html.red:not(#a):not(#b) #formStep .gen-btn{box-shadow:none !important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)) !important}
+html.red:not(#a):not(#b) #hookStep .rb-wrap::before,html.red:not(#a):not(#b) #hookStep .rb-wrap::after,html.red:not(#a):not(#b) #hookStep .rbtn::before,html.red:not(#a):not(#b) #hookStep .rbtn::after,html.red:not(#a):not(#b) #formStep .glow-ring::before,html.red:not(#a):not(#b) #formStep .glow-ring::after{display:none !important}
+html.red:not(#a):not(#b) #hookStep *,html.red:not(#a):not(#b) #formStep *{text-shadow:none !important}
