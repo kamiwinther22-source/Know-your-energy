@@ -2,7 +2,6 @@
 
 ## LOOK ABSOLUTES (owner). Rules, not taste notes.
 - The background of the website is never black and never blue.
-- Marigold, amber and any yellow-orange ground never appear anywhere on the page or in any preview. Hard rule (owner, 20 Dec 2026).
 - No panels go behind words, of any colour. The only boxes are the cards where the charts sit and the cards that hold the reading and the daily timeline.
 - Grey is only for depth on 3D objects and as part of silver. It is never text or fonts, and never a main colour or a background. Grey that is not made into silver and is left flat is never on the page. Silver is metallic, with real light and depth, and is fine.
 - The only shadows are the ones that make an object look 3D, tight up against the object that casts them. No other shadow, and no dark layer, fade or darkened edge, over any part of the page or any word, at any size. The words are always crystal clear.
