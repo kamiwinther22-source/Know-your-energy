@@ -1,6 +1,6 @@
 /* Front page and form. One pearl-white ground with no bands, one ink colour, silver objects.
    Change the four variables below to recolour the whole page. */
-:root{--k-ground:#F8F6F2;--k-band:#F8F6F2;--k-ink:#1E1A24;--k-field:#FFFFFF}
+:root{--k-ground:#E9DCE6;--k-band:#E9DCE6;--k-ink:#2B1537;--k-field:#FFFFFF}
 html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])),
 html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])) body{background:var(--k-ground) !important;background-image:none !important}
 html.red:not(#a):not(#b) .deco{display:none !important}
@@ -71,3 +71,5 @@ html.red:not(#a):not(#b) #hookStep .hero-email-wrap,html.red:not(#a):not(#b) #ho
 html.red:not(#a):not(#b) #hookStep .unlock-sub{margin:10px auto 0 !important}
 html.red:not(#a):not(#b) #hookStep .r-b22 li{display:block !important}
 html.red:not(#a):not(#b) #hookStep .r-b22 .ln{display:block !important}
+html.red:not(#a):not(#b) #hookStep .kl-hero{margin:0 0 6px !important}
+html.red:not(#a):not(#b) #hookStep>.r-free{margin-top:28px !important}
