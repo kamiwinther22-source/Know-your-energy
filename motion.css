@@ -92,3 +92,19 @@ html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep sele
 html.red:not(#a):not(#b) #formStep .line-field,html.red:not(#a):not(#b) #formStep .field,html.red:not(#a):not(#b) #formStep .row-time .ampm-field{background:var(--k-field) !important;background-image:none !important;border:2px solid var(--k-ink) !important;border-radius:12px !important;box-shadow:none !important;outline:0 !important}
 html.red:not(#a):not(#b) #formStep .line-field::before,html.red:not(#a):not(#b) #formStep .field::before{display:none !important}
 html.red:not(#a):not(#b) #formStep .line-field::after,html.red:not(#a):not(#b) #formStep .field::after{filter:brightness(.12) !important;opacity:1 !important}
+/* The picture slot holds the product: the site's own cards (numbers, astrology, Human Design) as the results page renders them. */
+html.red:not(#a):not(#b) #hookStep>.hero-illustration{width:100% !important;margin:6px 0 4px 0 !important;height:auto !important;overflow:visible !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{position:static !important;width:300px !important;max-width:100% !important;height:auto !important;margin:0 0 0 14px !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{width:326px !important;margin:0 0 20px 8px !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{margin:0 0 -6px 8px !important}
+html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{font-size:100px !important}
+html.red:not(#a):not(#b) #hookStep .rb-wrap{margin:8px 0 40px 0 !important}
+/* Use the full width: headline, FREE! and the Unlock bar span the screen; the cards sit to the right. */
+html.red:not(#a):not(#b) #hookStep .r-fcr{font-size:53px !important;max-width:none !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{width:300px !important;margin:0 -6px -6px auto !important;display:block !important}
+html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{font-size:142px !important}
+html.red:not(#a):not(#b) #hookStep .rb-wrap{transform:scale(1.67) !important}
+html.red:not(#a):not(#b) #hookStep .r-fcr{font-size:50px !important;width:100% !important;max-width:none !important;letter-spacing:-.04em !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{width:284px !important;margin:0 -6px 12px auto !important}
+html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{font-size:134px !important}
+html.red:not(#a):not(#b) #hookStep .rb-wrap{transform:scale(1.6) !important}
