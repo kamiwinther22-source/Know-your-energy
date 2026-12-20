@@ -62,3 +62,4 @@ html.red:not(#a):not(#b) #hookStep .hero-email-wrap,html.red:not(#a):not(#b) #ho
 html.red:not(#a):not(#b) #hookStep .rbtn,html.red:not(#a):not(#b) #formStep .gen-btn{filter:drop-shadow(0 1.5px 1px rgba(30,26,36,.6)) !important}
 html.red:not(#a):not(#b) #hookStep .unlock-sub{text-align:left !important;margin:10px 0 0 !important}
 html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep select{color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important}
+html.red:not(#a):not(#b) #hookStep .kl-band .kl-card{margin:22px 0 0 !important}
