@@ -29,3 +29,7 @@ html.red:not(#a):not(#b) #hookStep .hero-continue-label{font-weight:700 !importa
 html.red:not(#a):not(#b) #hookStep .rb-wrap,html.red:not(#a):not(#b) #hookStep .rbtn,html.red:not(#a):not(#b) #formStep .glow-ring,html.red:not(#a):not(#b) #formStep .gen-btn{box-shadow:none !important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)) !important}
 html.red:not(#a):not(#b) #hookStep .rb-wrap::before,html.red:not(#a):not(#b) #hookStep .rb-wrap::after,html.red:not(#a):not(#b) #hookStep .rbtn::before,html.red:not(#a):not(#b) #hookStep .rbtn::after,html.red:not(#a):not(#b) #formStep .glow-ring::before,html.red:not(#a):not(#b) #formStep .glow-ring::after{display:none !important}
 html.red:not(#a):not(#b) #hookStep *,html.red:not(#a):not(#b) #formStep *{text-shadow:none !important}
+
+/* FREE! as large set type in the page's own white. No new colours. */
+html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{display:block !important;font-weight:700 !important;font-size:104px !important;line-height:.95 !important;letter-spacing:-.045em !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-align:center !important;margin:2px 0 0 !important;padding:0 !important;text-indent:0 !important;width:auto !important;height:auto !important;overflow:visible !important}
+html.red:not(#a):not(#b) #hookStep .r-free .r-free-word .free3d{display:none !important}
