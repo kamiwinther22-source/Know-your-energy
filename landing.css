@@ -1,6 +1,6 @@
-/* Front page and form. One pearl-white ground with soft mauve bands, one ink colour, silver objects.
+/* Front page and form. One pearl-white ground with no bands, one ink colour, silver objects.
    Change the four variables below to recolour the whole page. */
-:root{--k-ground:#E9DCE6;--k-band:#E9DCE6;--k-ink:#2B1537;--k-field:#FFFFFF}
+:root{--k-ground:#F8F6F2;--k-band:#F8F6F2;--k-ink:#1E1A24;--k-field:#FFFFFF}
 html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])),
 html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])) body{background:var(--k-ground) !important;background-image:none !important}
 html.red:not(#a):not(#b) .deco{display:none !important}
@@ -28,7 +28,7 @@ html.red:not(#a):not(#b) #hookStep .r-free .free3d{display:none !important}
 html.red:not(#a):not(#b) #hookStep .r-b22 .ln{font-size:16px !important;font-weight:500 !important;line-height:1.35 !important}
 /* silver bars: dark labels */
 html.red:not(#a):not(#b) #hookStep .rb-wrap,html.red:not(#a):not(#b) #formStep .glow-ring{box-shadow:none !important;filter:none !important}
-html.red:not(#a):not(#b) #hookStep .rbtn,html.red:not(#a):not(#b) #hookStep .rbtn *,html.red:not(#a):not(#b) #formStep .gen-btn,html.red:not(#a):not(#b) #formStep .gen-btn *{color:#2B1537 !important;-webkit-text-fill-color:#2B1537 !important}
+html.red:not(#a):not(#b) #hookStep .rbtn,html.red:not(#a):not(#b) #hookStep .rbtn *,html.red:not(#a):not(#b) #formStep .gen-btn,html.red:not(#a):not(#b) #formStep .gen-btn *{color:#1E1A24 !important;-webkit-text-fill-color:#1E1A24 !important}
 html.red:not(#a):not(#b) #hookStep .hero-email-wrap{margin:14px 0 8px !important}
 /* sections */
 html.red:not(#a):not(#b) #hookStep .kl-band{order:100 !important;margin:0 -20px !important;padding:44px 20px 40px !important;max-width:none !important;width:auto !important;box-sizing:content-box !important}
@@ -50,7 +50,7 @@ html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep sele
 html.red:not(#a):not(#b) #formStep .line-field,html.red:not(#a):not(#b) #formStep .field,html.red:not(#a):not(#b) #formStep .row-time .ampm-field{background:var(--k-field) !important;background-image:none !important;border:2px solid var(--k-ink) !important;border-radius:12px !important;box-shadow:none !important;outline:0 !important}
 html.red:not(#a):not(#b) #formStep .line-field::before,html.red:not(#a):not(#b) #formStep .field::before{display:none !important}
 html.red:not(#a):not(#b) #formStep .line-field::after,html.red:not(#a):not(#b) #formStep .field::after{filter:brightness(.12) !important;opacity:1 !important}
-html.red:not(#a):not(#b) #formStep input::placeholder{color:#6B5A74 !important;-webkit-text-fill-color:#6B5A74 !important;opacity:1}
+html.red:not(#a):not(#b) #formStep input::placeholder{color:#5A5560 !important;-webkit-text-fill-color:#5A5560 !important;opacity:1}
 html.red:not(#a):not(#b) #formStep .chk-box{background:var(--k-field) !important;border:2px solid var(--k-ink) !important;box-shadow:none !important}
 /* card: flat, upright, one tight object shadow */
 html.red:not(#a):not(#b) #hookStep .kl-card{transform:none !important;max-width:340px !important;box-shadow:0 3px 3px -1px rgba(30,26,36,.45) !important;border:1.5px solid var(--k-ink)}
