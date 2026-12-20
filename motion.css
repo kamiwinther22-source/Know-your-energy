@@ -54,8 +54,7 @@ html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep
 
 /* ---- Modern pass: one flat ground, ink type, no darkened edges, no streak art, large single action. ----
    Swap the two variables to change the whole palette. */
-:root{--k-ground:#E7A11A;--k-ink:#2A1805}
-html.red:not(#a):not(#b),html.red:not(#a):not(#b) body,html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])),html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])) body{background:var(--k-ground) !important;background-image:none !important}
+:root{--k-ink:#FFFFFF;--k-fieldink:#2A1805}
 html.red:not(#a):not(#b) .deco{display:none !important}
 html.red:not(#a):not(#b) #hookStep h1.r-h1,html.red:not(#a):not(#b) #hookStep .r-sys,html.red:not(#a):not(#b) #hookStep .r-fcr,html.red:not(#a):not(#b) #hookStep .r-free-lead,html.red:not(#a):not(#b) #hookStep .r-free .r-free-word,html.red:not(#a):not(#a) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .unlock-sub,html.red:not(#a):not(#b) #hookStep .unlock-sub a,html.red:not(#a):not(#b) .site-foot,html.red:not(#a):not(#b) .site-foot *{color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important}
 html.red:not(#a):not(#b) #hookStep h1.r-h1{font-size:14px !important}
@@ -84,12 +83,12 @@ html.red:not(#a):not(#b) #hookStep .rb-wrap{margin-bottom:46px !important}
 /* Form step on the new ground: ink text, cream fields. */
 :root{--k-field:#FFF4DC}
 html.red:not(#a):not(#b) #formStep,html.red:not(#a):not(#b) #formStep label,html.red:not(#a):not(#b) #formStep h2,html.red:not(#a):not(#b) #formStep h3,html.red:not(#a):not(#b) #formStep p,html.red:not(#a):not(#b) #formStep span,html.red:not(#a):not(#b) #formStep a,html.red:not(#a):not(#b) #formStep div,html.red:not(#a):not(#b) #formStep .r-note,html.red:not(#a):not(#b) #formStep .toggle-label{color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important}
-html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep select,html.red:not(#a):not(#b) #formStep .ampm-field,html.red:not(#a):not(#b) #formStep .field{background:var(--k-field) !important;background-image:none !important;color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important;border:2px solid var(--k-ink) !important;box-shadow:none !important}
+html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep select,html.red:not(#a):not(#b) #formStep .ampm-field,html.red:not(#a):not(#b) #formStep .field{background:var(--k-field) !important;background-image:none !important;color:var(--k-fieldink) !important;-webkit-text-fill-color:var(--k-fieldink) !important;border:2px solid var(--k-fieldink) !important;box-shadow:none !important}
 html.red:not(#a):not(#b) #formStep input::placeholder{color:#7A5A2A !important;-webkit-text-fill-color:#7A5A2A !important;opacity:1}
-html.red:not(#a):not(#b) #formStep .chk-box{background:var(--k-field) !important;border:2px solid var(--k-ink) !important;box-shadow:none !important}
+html.red:not(#a):not(#b) #formStep .chk-box{background:var(--k-field) !important;border:2px solid var(--k-fieldink) !important;box-shadow:none !important}
 /* One border per field, on the wrapper only. */
 html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep select{background:transparent !important;border:0 !important;box-shadow:none !important}
-html.red:not(#a):not(#b) #formStep .line-field,html.red:not(#a):not(#b) #formStep .field,html.red:not(#a):not(#b) #formStep .row-time .ampm-field{background:var(--k-field) !important;background-image:none !important;border:2px solid var(--k-ink) !important;border-radius:12px !important;box-shadow:none !important;outline:0 !important}
+html.red:not(#a):not(#b) #formStep .line-field,html.red:not(#a):not(#b) #formStep .field,html.red:not(#a):not(#b) #formStep .row-time .ampm-field{background:var(--k-field) !important;background-image:none !important;border:2px solid var(--k-fieldink) !important;border-radius:12px !important;box-shadow:none !important;outline:0 !important}
 html.red:not(#a):not(#b) #formStep .line-field::before,html.red:not(#a):not(#b) #formStep .field::before{display:none !important}
 html.red:not(#a):not(#b) #formStep .line-field::after,html.red:not(#a):not(#b) #formStep .field::after{filter:brightness(.12) !important;opacity:1 !important}
 /* The picture slot holds the product: the site's own cards (numbers, astrology, Human Design) as the results page renders them. */
