@@ -1,6 +1,6 @@
 /* Front page and form. One pearl-white ground with soft mauve bands, one ink colour, silver objects.
    Change the four variables below to recolour the whole page. */
-:root{--k-ground:#F4EFE6;--k-band:#E9DCE6;--k-ink:#1E1A24;--k-field:#FFFFFF}
+:root{--k-ground:#E9DCE6;--k-band:#E9DCE6;--k-ink:#1E1A24;--k-field:#FFFFFF}
 html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])),
 html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])) body{background:var(--k-ground) !important;background-image:none !important}
 html.red:not(#a):not(#b) .deco{display:none !important}
@@ -32,8 +32,8 @@ html.red:not(#a):not(#b) #hookStep .rbtn,html.red:not(#a):not(#b) #hookStep .rbt
 html.red:not(#a):not(#b) #hookStep .hero-email-wrap{margin:14px 0 8px !important}
 /* sections */
 html.red:not(#a):not(#b) #hookStep .kl-band{order:100 !important;margin:0 -20px !important;padding:44px 20px 40px !important;max-width:none !important;width:auto !important;box-sizing:content-box !important}
-html.red:not(#a):not(#b) #hookStep .kl-a{background:var(--k-ground)}
-html.red:not(#a):not(#b) #hookStep .kl-b{background:var(--k-band)}
+html.red:not(#a):not(#b) #hookStep .kl-a{background:transparent}
+html.red:not(#a):not(#b) #hookStep .kl-b{background:transparent}
 html.red:not(#a):not(#b) #hookStep>.kl-a:first-of-type{margin-top:36px !important}
 html.red:not(#a):not(#b) #hookStep .kl-h{font:700 30px/1.08 'Fraunces',Georgia,serif !important;letter-spacing:-.02em;color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important;margin:0 0 14px !important;text-align:left !important}
 html.red:not(#a):not(#b) #hookStep .kl-p{font:500 17px/1.5 'Jost',sans-serif !important;color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important;margin:0 0 14px !important;max-width:350px;text-align:left !important}
