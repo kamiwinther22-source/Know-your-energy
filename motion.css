@@ -51,3 +51,44 @@ html.red:not(#a):not(#b) #hookStep>*:not(.hero-illustration):not(.deco),html.red
 html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{margin-left:-5px !important}
 html.red:not(#a):not(#b) #hookStep .rbtn{margin-left:0 !important}
 html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .r-b22 li{width:auto !important;max-width:350px !important;white-space:normal !important}
+
+/* ---- Modern pass: one flat ground, ink type, no darkened edges, no streak art, large single action. ----
+   Swap the two variables to change the whole palette. */
+:root{--k-ground:#E7A11A;--k-ink:#2A1805}
+html.red:not(#a):not(#b),html.red:not(#a):not(#b) body,html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])),html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])) body{background:var(--k-ground) !important;background-image:none !important}
+html.red:not(#a):not(#b) .deco{display:none !important}
+html.red:not(#a):not(#b) #hookStep h1.r-h1,html.red:not(#a):not(#b) #hookStep .r-sys,html.red:not(#a):not(#b) #hookStep .r-fcr,html.red:not(#a):not(#b) #hookStep .r-free-lead,html.red:not(#a):not(#b) #hookStep .r-free .r-free-word,html.red:not(#a):not(#a) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .unlock-sub,html.red:not(#a):not(#b) #hookStep .unlock-sub a,html.red:not(#a):not(#b) .site-foot,html.red:not(#a):not(#b) .site-foot *{color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important}
+html.red:not(#a):not(#b) #hookStep h1.r-h1{font-size:14px !important}
+html.red:not(#a):not(#b) #hookStep .r-fcr{font-size:52px !important;line-height:.98 !important;letter-spacing:-.035em !important;margin:0 0 20px !important}
+html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{font-size:132px !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{position:static !important;width:100% !important;max-width:100% !important;height:auto !important;margin:0 !important}
+html.red:not(#a):not(#b) #hookStep>.hero-illustration{height:auto !important;margin:0 0 6px !important}
+html.red:not(#a):not(#b) #hookStep .rb-wrap{transform:scale(1.55);transform-origin:left center;margin:14px 0 40px 0 !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{width:128% !important;max-width:none !important;margin:-48px 0 0 -8% !important}
+html.red:not(#a):not(#b) #hookStep>.hero-illustration{overflow:visible !important;margin:0 0 -4px !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{width:132vw !important;margin:-6vw 0 0 calc(-20px - 6vw) !important;-webkit-mask-image:none !important;mask-image:none !important}
+html.red:not(#a):not(#b) #hookStep>.hero-illustration{width:100% !important;height:auto !important}
+/* The first screen is no longer shrunk by the fit script. Sizes below are set to fit a phone screen. */
+html.red:not(#a):not(#b) #hookStep>.hero-illustration,html.red:not(#a):not(#b) #hookStep>.r-free,html.red:not(#a):not(#b) #hookStep>.hero-email-wrap{zoom:1 !important}
+html.red:not(#a):not(#b) #hookStep h1.r-h1{margin:0 0 10px !important}
+html.red:not(#a):not(#b) #hookStep .r-sys{margin:0 0 14px !important;font-size:11.5px !important}
+html.red:not(#a):not(#b) #hookStep .r-fcr{font-size:46px !important;max-width:340px !important;margin:0 0 6px !important}
+html.red:not(#a):not(#b) #hookStep>.hero-illustration{width:100vw !important;margin:0 0 0 -20px !important;height:176px !important;overflow:hidden !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{width:132vw !important;margin:-64px 0 0 -6vw !important}
+html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{font-size:112px !important}
+html.red:not(#a):not(#b) #hookStep .r-free{margin:2px 0 0 !important}
+html.red:not(#a):not(#b) #hookStep .rb-wrap{margin:12px 0 54px 0 !important}
+html.red:not(#a):not(#b) #hookStep>.hero-illustration{height:214px !important;margin-bottom:10px !important}
+html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{margin-top:-56px !important}
+html.red:not(#a):not(#b) #hookStep .rb-wrap{margin-bottom:46px !important}
+/* Form step on the new ground: ink text, cream fields. */
+:root{--k-field:#FFF4DC}
+html.red:not(#a):not(#b) #formStep,html.red:not(#a):not(#b) #formStep label,html.red:not(#a):not(#b) #formStep h2,html.red:not(#a):not(#b) #formStep h3,html.red:not(#a):not(#b) #formStep p,html.red:not(#a):not(#b) #formStep span,html.red:not(#a):not(#b) #formStep a,html.red:not(#a):not(#b) #formStep div,html.red:not(#a):not(#b) #formStep .r-note,html.red:not(#a):not(#b) #formStep .toggle-label{color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important}
+html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep select,html.red:not(#a):not(#b) #formStep .ampm-field,html.red:not(#a):not(#b) #formStep .field{background:var(--k-field) !important;background-image:none !important;color:var(--k-ink) !important;-webkit-text-fill-color:var(--k-ink) !important;border:2px solid var(--k-ink) !important;box-shadow:none !important}
+html.red:not(#a):not(#b) #formStep input::placeholder{color:#7A5A2A !important;-webkit-text-fill-color:#7A5A2A !important;opacity:1}
+html.red:not(#a):not(#b) #formStep .chk-box{background:var(--k-field) !important;border:2px solid var(--k-ink) !important;box-shadow:none !important}
+/* One border per field, on the wrapper only. */
+html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep select{background:transparent !important;border:0 !important;box-shadow:none !important}
+html.red:not(#a):not(#b) #formStep .line-field,html.red:not(#a):not(#b) #formStep .field,html.red:not(#a):not(#b) #formStep .row-time .ampm-field{background:var(--k-field) !important;background-image:none !important;border:2px solid var(--k-ink) !important;border-radius:12px !important;box-shadow:none !important;outline:0 !important}
+html.red:not(#a):not(#b) #formStep .line-field::before,html.red:not(#a):not(#b) #formStep .field::before{display:none !important}
+html.red:not(#a):not(#b) #formStep .line-field::after,html.red:not(#a):not(#b) #formStep .field::after{filter:brightness(.12) !important;opacity:1 !important}
