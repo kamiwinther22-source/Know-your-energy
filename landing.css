@@ -1,8 +1,8 @@
 /* Front page and form. One pearl-white ground with no bands, one ink colour, silver objects.
    Change the four variables below to recolour the whole page. */
-:root{--k-ground:#E9DCE6;--k-band:#E9DCE6;--k-ink:#2B1537;--k-field:#FFFFFF}
+:root{--k-ground:#F4F0EA;--k-band:#F4F0EA;--k-ink:#1E1A24;--k-field:#FFFFFF}
 html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])),
-html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])) body{background:var(--k-ground) !important;background-image:none !important}
+html.red:not(#a):not(#b):not(:has(#resultsWrap[style*="block"])) body{background:var(--k-ground) url(img/m/nacre-ground.webp?v=2) top center/100% auto repeat-y !important}
 html.red:not(#a):not(#b) .deco{display:none !important}
 html.red:not(#a):not(#b) #hookStep>.hero-illustration,html.red:not(#a):not(#b) #hookStep>.r-free,html.red:not(#a):not(#b) #hookStep>.hero-email-wrap{zoom:1 !important}
 html.red:not(#a):not(#b) #hookStep{position:relative;z-index:2;padding-bottom:0 !important}
@@ -73,3 +73,4 @@ html.red:not(#a):not(#b) #hookStep .r-b22 li{display:block !important}
 html.red:not(#a):not(#b) #hookStep .r-b22 .ln{display:block !important}
 html.red:not(#a):not(#b) #hookStep .kl-hero{margin:0 0 6px !important}
 html.red:not(#a):not(#b) #hookStep>.r-free{margin-top:28px !important}
+html.red:not(#a):not(#b) #hookStep .kl-band .rb-wrap{justify-content:center !important;margin-left:auto !important;margin-right:auto !important;display:flex !important}
