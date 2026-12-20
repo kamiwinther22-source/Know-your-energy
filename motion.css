@@ -33,3 +33,21 @@ html.red:not(#a):not(#b) #hookStep *,html.red:not(#a):not(#b) #formStep *{text-s
 /* FREE! as large set type in the page's own white. No new colours. */
 html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{display:block !important;font-weight:700 !important;font-size:104px !important;line-height:.95 !important;letter-spacing:-.045em !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-align:center !important;margin:2px 0 0 !important;padding:0 !important;text-indent:0 !important;width:auto !important;height:auto !important;overflow:visible !important}
 html.red:not(#a):not(#b) #hookStep .r-free .r-free-word .free3d{display:none !important}
+
+/* Composition: one left edge, strong size contrast, content above the background streaks, room around the art. */
+html.red:not(#a):not(#b) .deco{z-index:0 !important}
+html.red:not(#a):not(#b) #hookStep{position:relative;z-index:2}
+html.red:not(#a):not(#b) #hookStep>.r-h1,html.red:not(#a):not(#b) #hookStep>.r-sys,html.red:not(#a):not(#b) #hookStep>.r-fcr,html.red:not(#a):not(#b) #hookStep>.r-free,html.red:not(#a):not(#a) #hookStep>.r-b22,
+html.red:not(#a):not(#b) #hookStep .r-free *,html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .unlock-sub{text-align:left !important}
+html.red:not(#a):not(#b) #hookStep>.r-h1{margin:0 0 22px !important}
+html.red:not(#a):not(#b) #hookStep>.r-sys{margin:0 0 10px !important}
+html.red:not(#a):not(#b) #hookStep>.r-fcr{font-size:44px !important;line-height:1 !important;letter-spacing:-.03em !important;margin:0 0 28px !important}
+html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{font-size:116px !important;text-align:left !important;margin-left:-4px !important}
+html.red:not(#a):not(#b) #hookStep .r-free-lead{letter-spacing:.2em !important}
+html.red:not(#a):not(#b) #hookStep .rb-wrap{margin-left:0 !important;text-align:left !important}
+html.red:not(#a):not(#b) #hookStep .hero-email-wrap{text-align:left !important}
+/* one left edge for every line */
+html.red:not(#a):not(#b) #hookStep>*:not(.hero-illustration):not(.deco),html.red:not(#a):not(#b) #hookStep .r-free,html.red:not(#a):not(#b) #hookStep .r-free>*,html.red:not(#a):not(#b) #hookStep .r-b22,html.red:not(#a):not(#b) #hookStep .r-b22 li,html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .hero-email-wrap,html.red:not(#a):not(#b) #hookStep .rb-wrap,html.red:not(#a):not(#b) #hookStep .unlock-sub{margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;text-indent:0 !important;left:0 !important;transform:none}
+html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{margin-left:-5px !important}
+html.red:not(#a):not(#b) #hookStep .rbtn{margin-left:0 !important}
+html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .r-b22 li{width:auto !important;max-width:350px !important;white-space:normal !important}
