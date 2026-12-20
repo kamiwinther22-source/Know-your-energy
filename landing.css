@@ -74,3 +74,6 @@ html.red:not(#a):not(#b) #hookStep .r-b22 .ln{display:block !important}
 html.red:not(#a):not(#b) #hookStep .kl-hero{margin:0 0 6px !important}
 html.red:not(#a):not(#b) #hookStep>.r-free{margin-top:28px !important}
 html.red:not(#a):not(#b) #hookStep .kl-band .rb-wrap{justify-content:center !important;margin-left:auto !important;margin-right:auto !important;display:flex !important}
+html.red:not(#a):not(#b) #hookStep .kl-hero{margin:6px 0 0 !important}
+html.red:not(#a):not(#b) #hookStep>.r-free{margin-top:30px !important}
+html.red:not(#a):not(#b) #hookStep .kl-card{margin-left:auto !important;margin-right:auto !important;text-align:left}
