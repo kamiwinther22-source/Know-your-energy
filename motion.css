@@ -1,0 +1,18 @@
+/* Motion and depth for the front page. Adds movement only; every colour, font and image stays as it was. */
+@media (prefers-reduced-motion:no-preference){
+  #hookStep>.r-h1,#hookStep>.r-sys,#hookStep>.r-fcr,#hookStep>.hero-illustration,#hookStep>.r-free,#hookStep>.r-b22,#hookStep>.hero-email-wrap{
+    opacity:0;translate:0 22px;animation:kIn 1s cubic-bezier(.16,.84,.24,1) forwards}
+  #hookStep>.r-h1{animation-delay:.05s}
+  #hookStep>.r-sys{animation-delay:.15s}
+  #hookStep>.r-fcr{animation-delay:.25s}
+  #hookStep>.hero-illustration{animation-delay:.4s;animation-duration:1.3s}
+  #hookStep>.r-free{animation-delay:.75s}
+  #hookStep>.r-b22{animation-delay:.95s}
+  #hookStep>.hero-email-wrap{animation-delay:1.1s}
+  @keyframes kIn{to{opacity:1;translate:0 0}}
+  /* layers that move against each other */
+  #hookStep .jewel{will-change:transform;transform:translate3d(var(--k-jx,0px),var(--k-jy,0px),0) rotateY(var(--k-jry,0deg)) rotateX(var(--k-jrx,0deg))}
+  #hookStep>.hero-illustration{perspective:900px}
+  #hookStep>.r-free{will-change:transform;transform:translate3d(var(--k-fx,0px),var(--k-fy,0px),0)}
+  #hookStep>.r-fcr{will-change:transform;transform:translate3d(var(--k-hx,0px),var(--k-hy,0px),0)}
+}
