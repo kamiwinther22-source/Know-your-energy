@@ -51,7 +51,3 @@ html.red:not(#a):not(#b) #hookStep>*:not(.hero-illustration):not(.deco),html.red
 html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{margin-left:-5px !important}
 html.red:not(#a):not(#b) #hookStep .rbtn{margin-left:0 !important}
 html.red:not(#a):not(#b) #hookStep .r-b22 .ln,html.red:not(#a):not(#b) #hookStep .r-b22 li{width:auto !important;max-width:350px !important;white-space:normal !important}
-
-/* New hero art: pearl and three silver bands, lit from the right. Larger, no fade. */
-html.red:not(#a):not(#b) #hookStep>.hero-illustration{height:196px !important;margin:4px 0 14px !important}
-html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{position:absolute !important;left:-22px !important;top:0 !important;width:434px !important;height:auto !important;max-width:none !important;-webkit-mask-image:none !important;mask-image:none !important}
