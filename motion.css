@@ -108,3 +108,5 @@ html.red:not(#a):not(#b) #hookStep .r-fcr{font-size:50px !important;width:100% !
 html.red:not(#a):not(#b) #hookStep .hero-illustration .jewel{width:284px !important;margin:0 -6px 12px auto !important}
 html.red:not(#a):not(#b) #hookStep .r-free .r-free-word{font-size:134px !important}
 html.red:not(#a):not(#b) #hookStep .rb-wrap{transform:scale(1.6) !important}
+/* Unlock bar at its original size. */
+html.red:not(#a):not(#b) #hookStep .rb-wrap{transform:none !important;margin:14px 0 30px 0 !important}
