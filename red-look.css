@@ -711,3 +711,12 @@ html.red .xacts .fan-reading .report-preview{font-size:25px !important;line-heig
 html.red #resultsWrap .xacts .xtlwrap .xcard.xtl{height:168px !important;min-height:0 !important}
 html.red #resultsWrap .xacts .xtlwrap .xcard.xtl>b{height:144px !important;min-height:0 !important;box-sizing:border-box}
 #cardExpand .dpr:has(.term){cursor:pointer}
+
+/* First page only (title, headline, offer, form, footer): one typeface, Libre Baskerville. The results page keeps its own fonts. */
+html.red:not(#a):not(#b) #hookStep,html.red:not(#a):not(#b) #hookStep *,html.red:not(#a):not(#b) #formStep,html.red:not(#a):not(#b) #formStep *,html.red:not(#a):not(#b) .site-foot,html.red:not(#a):not(#b) .site-foot *{font-family:'Libre Baskerville',Georgia,serif !important}
+html.red:not(#a):not(#b) #hookStep .r-h1{font-size:clamp(18px,8.4vw,40px) !important;width:100% !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important;text-align:center !important}
+html.red:not(#a):not(#b) #formStep .ampm-field input,html.red:not(#a):not(#b) #formStep .ampm-field select{font-size:14px !important;letter-spacing:-.02em !important}
+html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep select,html.red:not(#a):not(#b) #formStep textarea,html.red:not(#a):not(#b) #formStep input::placeholder,html.red:not(#a):not(#b) #formStep textarea::placeholder{font-family:'Libre Baskerville',Georgia,serif !important}
+html.red:not(#a):not(#b) #formStep input::placeholder{font-size:14px !important;letter-spacing:-.02em !important}
+html.red:not(#a):not(#b) #formStep .ampm-field input,html.red:not(#a):not(#b) #formStep .ampm-field select{font-size:14px !important}
+html.red:not(#a):not(#b) #formStep .ampm-field input,html.red:not(#a):not(#b) #formStep .ampm-field select,html.red:not(#a):not(#b) #formStep .ampm-field input::placeholder{font-size:12.5px !important}
