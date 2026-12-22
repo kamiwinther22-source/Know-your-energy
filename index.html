@@ -4466,12 +4466,22 @@ const KYE_MSG_STORAGE = "Your browser is blocking saved keys. Turn off private b
 let kyeTs = null;       // a ready answer from the bot check: { token, t }. An answer lasts about 5 minutes and works once.
 let kyeTsRun = null;    // a bot check that is running now
 let kyeTsScript = null;
+// On the first screen the check sits in the page under Unlock, so it pushes the words down and never covers them.
+function kyeTsHost() {
+  const wrap = document.querySelector("#hookStep .hero-email-wrap");
+  if (!wrap || !wrap.offsetParent) return null;
+  let h = document.getElementById("kyeTsHold");
+  if (!h) { h = document.createElement("div"); h.id = "kyeTsHold"; h.style.order = getComputedStyle(wrap).order; wrap.after(h); }
+  return h;
+}
 function kyeTsLabel(show) {
   let el = document.getElementById("kyeTsLabel");
   if (show && !el) {
     el = document.createElement("div"); el.id = "kyeTsLabel"; el.textContent = "Tap the box below so we know you are a person.";
-    el.style.cssText = "position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:100000;width:90%;text-align:center;color:#fff;font:500 15px/1.3 Jost,sans-serif";
-    document.body.appendChild(el);
+    const host = kyeTsHost(), text = "color:#fff;font:500 15px/1.3 Jost,sans-serif;text-align:center;";
+    el.style.cssText = text + (host ? "margin:12px auto 0" : "position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:100000;width:90%");
+    if (host) host.insertBefore(el, document.getElementById("kyeTs"));
+    else document.body.appendChild(el);
   } else if (!show && el) el.remove();
 }
 function kyeTsLoad() {
@@ -4496,7 +4506,9 @@ function kyeTurnstileRun() {
       resolve(t || null);
     };
     const go = () => {
-      const box = document.createElement("div"); box.id = "kyeTs"; box.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100000"; document.body.appendChild(box);
+      const box = document.createElement("div"); box.id = "kyeTs"; const host = kyeTsHost();
+      box.style.cssText = host ? "width:300px;min-height:65px;margin:8px auto 0" : "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100000;width:300px";
+      (host || document.body).appendChild(box);
       try {
         wid = window.turnstile.render(box, { sitekey: KYE_TURNSTILE_SITEKEY, appearance: "interaction-only", action: "unlock",
           callback: t => done(t), "error-callback": () => done(null), "timeout-callback": () => done(null), "expired-callback": () => { kyeTs = null; },
