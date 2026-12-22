@@ -25,7 +25,6 @@
 - Everything the owner says is information. Apply it to exactly what they said, in the context they said it. A "no" is about the specific thing it was said about. When they interrupt, stop and read: it is about what is happening right then.
 - When the owner says "do it", "make it live", "push it" or "go", do it and put it live immediately. Do not ask again. When they have not said that on a design, show it first and keep it off the live site.
 - Say when a deploy has finished. Never call something live until the deploy has finished and the live site has been checked.
-- Show 2 or 3 options at most, truly different from each other, each with its own background and colour combination. Never show 9, and never show one as the whole range. Do not show several near-identical examples.
 - Do not ask obvious questions. When the owner has said what they want and it could only mean one thing, do it.
 - Answer a question exactly as asked, with the pros and cons.
 - The owner cannot name what is wrong with a design. Name the problems yourself and fix them before showing.
