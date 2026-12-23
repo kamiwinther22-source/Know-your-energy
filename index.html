@@ -4529,14 +4529,7 @@ async function kyeTurnstileToken() {
   kyeTs = null;
   return t;
 }
-// Start the bot check once the page has loaded, unless this browser already holds a key.
-(function () {
-  const warm = () => setTimeout(() => {
-    try { const s = getRememberedPassEmail(); if (s && /@kye\.device$/.test(s)) return; } catch (e) {}
-    kyeTurnstileRun();
-  }, 600);
-  if (document.readyState === "complete") warm(); else window.addEventListener("load", warm);
-})();
+// The bot check runs only after someone taps Unlock (owner).
 
 async function kyePost(path, body) {
   let res;
