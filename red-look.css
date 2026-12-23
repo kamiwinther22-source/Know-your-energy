@@ -720,3 +720,20 @@ html.red:not(#a):not(#b) #formStep input,html.red:not(#a):not(#b) #formStep sele
 html.red:not(#a):not(#b) #formStep input::placeholder{font-size:14px !important;letter-spacing:-.02em !important}
 html.red:not(#a):not(#b) #formStep .ampm-field input,html.red:not(#a):not(#b) #formStep .ampm-field select{font-size:14px !important}
 html.red:not(#a):not(#b) #formStep .ampm-field input,html.red:not(#a):not(#b) #formStep .ampm-field select,html.red:not(#a):not(#b) #formStep .ampm-field input::placeholder{font-size:12.5px !important}
+
+/* ---- first screen, four fixes the owner asked for (2026-12-23): silver lettering, a smooth silver Unlock with no glow, a second typeface for the small lines, no streaks behind ---- */
+html.red #hookStep .deco{display:none !important}
+html.red:not(#a):not(#b):not(#c) #hookStep .r-sys,html.red:not(#a):not(#b):not(#c) #hookStep .r-free-lead,html.red:not(#a):not(#b):not(#c) #hookStep .r-b22 li,html.red:not(#a):not(#b):not(#c) #hookStep .r-b22 li .ln{font-family:'Jost',sans-serif !important;font-weight:500 !important}
+html.red body:not(#a):not(#b) #hookStep .rb-wrap{width:196px !important;max-width:196px !important;margin:18px auto 22px !important;filter:none !important}
+html.red body:not(#a):not(#b) #hookStep .rb-wrap::before,html.red body:not(#a):not(#b) #hookStep .rb-wrap::after,html.red body:not(#a):not(#b) #hookStep .rb-wrap .rbtn::before,html.red body:not(#a):not(#b) #hookStep .rb-wrap .rbtn::after{display:none !important}
+html.red body:not(#a):not(#b) #hookStep .rb-wrap .rbtn.hero-continue-btn{display:flex !important;align-items:center;justify-content:center;width:196px !important;height:62px !important;min-height:0 !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:999px !important;background:url(img/green/unlock-silver.webp?v=1) center/100% 100% no-repeat !important;box-shadow:none !important;filter:none !important;clip-path:none !important}
+html.red body:not(#a):not(#b) #hookStep .rb-wrap .rbtn:active{transform:translateY(1px) !important}
+html.red body:not(#a):not(#b) #hookStep .rb-wrap .rbtn .hero-continue-label{position:static !important;background:none !important;font-family:'Jost',sans-serif !important;font-weight:600 !important;font-size:23px !important;letter-spacing:.02em !important;color:#06201f !important;-webkit-text-fill-color:#06201f !important;text-shadow:none !important}
+@media (max-width:600px){
+html.red body:not(#a):not(#b) #hookStep .r-free .r-free-word .free3d{width:252px !important}
+}
+/* wide screens: the three systems stay on one line, and each sentence line sits on its own line (words were running together) */
+@media (min-width:601px){
+html.red body #hookStep .r-sys{white-space:nowrap !important;width:max-content !important;max-width:none !important;margin-left:50% !important;transform:translateX(-50%)}
+html.red body #hookStep .r-b22 li .ln{display:block !important}
+}
