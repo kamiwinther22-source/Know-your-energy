@@ -737,3 +737,6 @@ html.red body:not(#a):not(#b) #hookStep .r-free .r-free-word .free3d{width:252px
 html.red body #hookStep .r-sys{white-space:nowrap !important;width:max-content !important;max-width:none !important;margin-left:50% !important;transform:translateX(-50%)}
 html.red body #hookStep .r-b22 li .ln{display:block !important}
 }
+/* owner: no stripes on FREE!, and it does not have to be silver. */
+html.red body:not(#a):not(#b) #hookStep .r-free .r-free-word{display:block !important;font-family:'Jost',sans-serif !important;font-weight:700 !important;font-size:96px !important;line-height:1 !important;letter-spacing:-.01em !important;color:#fff !important;-webkit-text-fill-color:#fff !important;margin-top:8px !important;text-align:center}
+html.red body:not(#a):not(#b) #hookStep .r-free .r-free-word .free3d{display:none !important}
