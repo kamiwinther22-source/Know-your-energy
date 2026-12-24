@@ -5169,9 +5169,11 @@ document.addEventListener("click", e => {
 <script>
 /* owner: Calculate is the same size as Unlock. The first screen is scaled to fit each phone, so the size is measured. */
 (function(){
-  function match(){var u=document.querySelector('#hookStep .hero-continue-btn'),g=document.getElementById('genBtn');if(!u||!g)return;var w=u.getBoundingClientRect().width;if(w)g.parentElement.style.zoom=w/196}
+  function match(){var u=document.querySelector('#hookStep .hero-continue-btn'),g=document.getElementById('genBtn');if(!u||!g)return;var z=1,e=u;while(e&&e.id!=='hookStep'){z*=parseFloat(e.style.zoom)||1;e=e.parentElement}g.parentElement.style.zoom=z<1?z:''}
   window.addEventListener('load',function(){match();setTimeout(match,600);setTimeout(match,2000)});
   window.addEventListener('resize',function(){setTimeout(match,300)});
+  window.addEventListener('pageshow',function(){setTimeout(match,300)});
+  document.addEventListener('click',function(){setTimeout(match,300)},true);
 })();
 </script>
 </body>
