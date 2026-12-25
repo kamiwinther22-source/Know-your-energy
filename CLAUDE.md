@@ -1,5 +1,36 @@
 # Read this first
 
+## BEFORE CREATING OR PROPOSING ANYTHING VISUAL (owner, 24 and 25 December 2026)
+Do these in order, every time, before any sketch, render, color, layout or description of one:
+1. Read this whole section.
+2. Open every `feedback` and `project` memory note about design and color, and read it, not just its index line.
+3. Check the idea against all of them at once, and against the rest of this file.
+
+**Job of the first page:** to sell the visitor so they go on to their own reading. It is not about their own data. It belongs to astrology, numerology and Human Design together, under the name Know Your Energy. It must be captivating to look at. The phone screen comes first.
+
+**Color**
+- Garnet and purple are not the look of the page. No color is settled.
+- Light, rich background, pearl white, rich through proper lighting. Never black or blue. No flat single color, patches or pools of color.
+- No orange, no yellow (never call yellow gold), no teal. Blue and purple are never main colors; no blue words. No dark green material.
+- Blue, green, magenta and purple are not banned outright: the owner rejects the cheap way they were applied.
+- Cool colors and metallics are wanted in imagery. No Christmas look.
+
+**Showing options**
+- Never more than 3 at once. Fewer is right when only one or two have a real reason.
+- Each states its reason: identifiable research, or the owner's own words. No filler options.
+- Offer color as choices, never as the settled answer. Make them well informed and unusually striking.
+
+**Layout the owner has rejected**
+- A top-to-bottom stack, even shifted left and right; a full-width bottom button; anything that looks like a sales funnel or familiar.
+- Title in the upper left, or the free offer and button in the lower right.
+- A face; fabric, satin or a sky look; bands around shapes; garnet stones; random, busy or off-screen pieces; light from the upper left.
+
+**Material floor:** the polished platinum 3D render of 24 December. Nothing lower.
+
+**Words:** the page's existing words, none added or removed without approval. The owner writes the selling line. Words are always crystal clear.
+
+**Working:** think the whole thing through before making it. After a correction, keep the original goal at full effort. Never suggest a human designer. The two-person reading is one option and is not the focus of the page (this replaces the two-person line below for page design).
+
 ## LOOK ABSOLUTES (owner). Rules, not taste notes.
 - The background of the website is never black and never blue.
 - No panels go behind words, of any colour. The only boxes are the cards where the charts sit and the cards that hold the reading and the daily timeline.
