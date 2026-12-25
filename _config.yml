@@ -1,6 +1,10 @@
-# Files that are in the project but must not be published on the public site
+# Only the files the live pages load are published. Everything else in the project is listed here
 # (the Worker deploys from the repository, not from the site).
 exclude:
+  - CLAUDE.md
+  - astro-engine.js
+  - cities.js
+  - cities-data.js
   - worker.js
   - wrangler.toml
   - package.json
