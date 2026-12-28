@@ -6,13 +6,15 @@ Do these in order, every time, before any sketch, render, color, layout or descr
 2. Open every `feedback` and `project` memory note about design and color, and read it, not just its index line.
 3. Check the idea against all of them at once, and against the rest of this file.
 
-**Job of the first page:** to sell the visitor so they go on to their own reading. It is not about their own data. It belongs to astrology, numerology and Human Design together, under the name Know Your Energy. It must be captivating to look at. The phone screen comes first.
+**Job of the first page:** it is for people scrolling on their phone who did not go looking for this. It has to stop them, make them try it, and make them willing to pay. It must be far beyond a bare minimum, not minimalism, and worthy of a page someone pays for. It is not about their own data. It belongs to astrology, numerology and Human Design together, under the name Know Your Energy. It must be captivating to look at. The phone screen comes first.
 
 **Color**
 - Garnet and purple are not the look of the page. No color is settled.
 - Light, rich background, pearl white, rich through proper lighting. Never black or blue. No flat single color, patches or pools of color.
 - No orange, no yellow (never call yellow gold), no teal. Blue and purple are never main colors; no blue words. No dark green material.
-- Blue, green, magenta and purple are not banned outright: the owner rejects the cheap way they were applied.
+- A variety of metals, never one. No red, green and blue. No red or blue page. No gemstones.
+- A pearl stays rich and creamy, with no colored light over it.
+- Show the owner color choices before putting new color on the page.
 - Cool colors and metallics are wanted in imagery. No Christmas look.
 
 **Showing options**
@@ -27,7 +29,37 @@ Do these in order, every time, before any sketch, render, color, layout or descr
 
 **Material floor:** the polished platinum 3D render of 24 December. Nothing lower.
 
-**Words:** the page's existing words, none added or removed without approval. The owner writes the selling line. Words are always crystal clear.
+**Words on the first page** (none added or removed without approval; always crystal clear)
+- Know Your Energy
+- Astrology · Numerology · Human Design
+- 1st reading is FREE!
+- No Credit Card
+- Full charts and the combined reading are part of the same point as the three systems. The wording for that part is not settled: ask.
+- Do not write words for the owner. The job is where they go and how big they are.
+- Do not stack words in neat little areas.
+- When the free reading is the first thing the owner sees, they scroll past.
+
+**The large statement:** one short statement goes large, on one line, across the screen. It is separate from the main point. Only this line goes across. Its words are not chosen: ask.
+
+**Layout wanted:** no top-to-bottom stack, no pill button, nothing that is standard procedure everyone else uses. Look at the whole page and give every placement a real reason.
+
+**Depth**
+- Measure and place things nearer and farther, with significant space between them. The page must not look like stickers on a flat surface.
+- Do not fake depth with blur, fading or angling.
+- The space may read like a room, with no visible lines for walls, floor or ceiling.
+- The farthest thing can also be the largest.
+
+**The pieces**
+- Numerology chart (1 to 9 with letters): keep it together as one chart.
+- Astrology piece: elegant, expensive, advanced, 10 out of 10. A huge circle does not grab attention. Making it tiny is wrong too. Rejected: versions that looked like an ashtray and like a dreamcatcher.
+- A mobile idea had potential. If used, it must clearly look like things hanging. If not, remove the strings. Wires may cross words.
+
+**How to work on it**
+- When something has potential, see it through. Change only what the feedback is about, then judge the whole page.
+- Never rebuild the whole scene for one change. Lock what the owner liked.
+- When a picture is attached, hold the result beside it before showing.
+- Do not show anything that visibly looks bad. Do not tell the owner what isn't working; fix it.
+- When the owner comments while work is running, stop and read it.
 
 **Working:** think the whole thing through before making it. After a correction, keep the original goal at full effort. Never suggest a human designer. The two-person reading is one option and is not the focus of the page (this replaces the two-person line below for page design).
 
@@ -37,7 +69,7 @@ Do these in order, every time, before any sketch, render, color, layout or descr
 - Grey is only for depth on 3D objects and as part of silver. It is never text or fonts, and never a main colour or a background. Grey that is not made into silver and is left flat is never on the page. Silver is metallic, with real light and depth, and is fine.
 - The only shadows are the ones that make an object look 3D, tight up against the object that casts them. No other shadow, and no dark layer, fade or darkened edge, over any part of the page or any word, at any size. The words are always crystal clear.
 - The owner judges grey by eye. Do not run, use or quote any automatic grey score; the owner never asked for one.
-- Quality floor: the home page as it stood on 11 December 2026 (the white satin pearl sun with silver and gem orbit rings, the 3D "FREE!" lettering, the silver "Unlock" bar). Nowhere on the website is lower quality than that page. It is the minimum, and the work is to improve on it drastically.
+- Quality floor (a level of quality only; its gemstones, button and wording are not to be copied): the home page as it stood on 11 December 2026 (the white satin pearl sun with silver and gem orbit rings, the 3D "FREE!" lettering, the silver "Unlock" bar). Nowhere on the website is lower quality than that page. It is the minimum, and the work is to improve on it drastically.
 
 ## HOW TO WORK (owner). Rules, not taste notes.
 - Never use credits doing anything the owner has not specifically told you to do. The one case where "specifically" does not apply is when they ask for possibilities or things they have not been shown before. Even then, tell them what you are about to do first: for example how many previews you will make, and whether it is on the live page or only a sketch.
