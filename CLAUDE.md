@@ -12,7 +12,7 @@ Do these in order, every time, before any sketch, render, color, layout or descr
 - Garnet and purple are not the look of the page. No color is settled.
 - Light, rich background, pearl white, rich through proper lighting. Never black or blue. No flat single color, patches or pools of color.
 - No orange, no yellow (never call yellow gold), no teal. Blue and purple are never main colors; no blue words. No dark green material.
-- A variety of metals, never one. No red, green and blue. No red or blue page. No gemstones.
+- A variety of metals, never one. Red, green and blue are not banned. The owner does not want the standard, regular shades or hues of them, or the way they were applied. No red or blue page. No gemstones.
 - A pearl stays rich and creamy, with no colored light over it.
 - Show the owner color choices before putting new color on the page.
 - Cool colors and metallics are wanted in imagery. No Christmas look.
