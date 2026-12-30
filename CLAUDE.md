@@ -31,6 +31,9 @@ Do these in order, every time, before any sketch, render, color, layout or descr
 
 **Working:** think the whole thing through before making it. After a correction, keep the original goal at full effort. Never suggest a human designer. The two-person reading is one option and is not the focus of the page (this replaces the two-person line below for page design).
 
+## LOGIN DIRECTIONS (owner)
+The owner's directions for login and password recovery are in the private Claude Doc "Know Your Energy login directions": https://claude.ai/artifact/CDrXcLMiYtyGYz7fJKpq1C (read it with the Claude Docs tools before changing either). This repository is public, so the directions stay in the doc.
+
 ## LOOK ABSOLUTES (owner). Rules, not taste notes.
 - The background of the website is never black and never blue.
 - No panels go behind words, of any colour. The only boxes are the cards where the charts sit and the cards that hold the reading and the daily timeline.

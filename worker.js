@@ -669,10 +669,10 @@ async function passwordHash(password, salt) {
   return bytesToHex(new Uint8Array(bits));
 }
 
-// Forgotten password: the owner's own three questions. Right answers log the device in. No codes and no second step.
-// The questions are stored as written; the answers only as one salted fingerprint of all three together.
+// Forgotten password: the owner's own question. The right answer logs the device in and offers a new password, on the same
+// screen. No codes and no second step. The question is stored as written; the answer only as a salted fingerprint.
 // Wrong answers are capped per connection and for everyone together, so they cannot be guessed at speed.
-const OWNER_QUESTIONS = 3;
+const OWNER_QUESTIONS = 1;
 const OWNER_RECOVERY_TRIES_PER_DAY = 50;
 const ownerQaKey = () => "ownerqa:" + OWNER_LOGIN_VERSION;
 // capitals, spaces and punctuation in an answer do not matter
@@ -682,7 +682,7 @@ async function saveOwnerQuestions(env, list) {
   const items = Array.isArray(list) ? list.slice(0, OWNER_QUESTIONS) : [];
   const q = items.map(x => String((x && x.q) || "").trim().slice(0, 200));
   const a = items.map(x => plainAnswer(x && x.a));
-  if (items.length < OWNER_QUESTIONS || q.some(v => !v) || a.some(v => !v)) return "Fill in all three questions and answers.";
+  if (items.length < OWNER_QUESTIONS || q.some(v => !v) || a.some(v => !v)) return "Fill in the question and the answer.";
   const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
   await env.PASSES.put(ownerQaKey(), JSON.stringify({ q, salt, hash: await passwordHash(JSON.stringify(a), salt) }));
   return "";
@@ -693,6 +693,18 @@ async function checkOwnerAnswers(env, answers) {
   if (!raw || !Array.isArray(answers)) return false;
   const rec = JSON.parse(raw);
   return sameKey(await passwordHash(JSON.stringify(answers.slice(0, OWNER_QUESTIONS).map(plainAnswer)), rec.salt), rec.hash);
+}
+
+// The email stays the one that set the first password.
+async function setOwnerPassword(env, password) {
+  const pw = String(password || "");
+  if (pw.length < OWNER_PASSWORD_MIN) return "Choose a password of at least " + OWNER_PASSWORD_MIN + " characters.";
+  const key = "ownerlogin:" + OWNER_LOGIN_VERSION;
+  const raw = await env.PASSES.get(key);
+  if (!raw) return "No password has been set yet. Log in with your email to set one.";
+  const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+  await env.PASSES.put(key, JSON.stringify({ ...JSON.parse(raw), salt, hash: await passwordHash(pw, salt) }));
+  return "";
 }
 
 // Returns "" when the email and password are accepted, otherwise the message to show.
@@ -850,8 +862,15 @@ async function handleAuth(request, env, url) {
         await env.PASSES.put(all, String(total + 1), { expirationTtl: 2 * 86400 });
         return jsonResponse({ error: "Those answers are not right." }, 403);
       }
-      const token = await issueOwnerToken(env, { loginV: OWNER_LOGIN_VERSION });
+      const token = await issueOwnerToken(env, { loginV: OWNER_LOGIN_VERSION, canReset: true });
       return jsonResponse({ ok: true, token, email: token + "@kye.device" });
+    }
+    if (url.pathname === "/auth/password") {
+      // only a device that got in through the recovery question can set a new password
+      const t = await readToken(env, body.token);
+      if (!(t && t.owner && t.canReset)) return jsonResponse({ error: "Answer your recovery question first." }, 401);
+      const refused = await setOwnerPassword(env, body.password);
+      return refused ? jsonResponse({ error: refused }, 400) : jsonResponse({ ok: true });
     }
     if (url.pathname === "/auth/key") {
       const day = new Date().toISOString().slice(0, 10);
@@ -1852,12 +1871,16 @@ const OWNER_GATE = `<div id="gate" style="display:none">
 </div>
 <form id="recover" style="display:none"></form>
 <form id="setup" style="display:none">
-<h2>Your recovery questions</h2>
-<p class="sub">Write three questions and their answers. If you forget your password, the right answers log you in. Capitals, spaces and punctuation do not matter.</p>
-<input class="q" placeholder="Question 1" maxlength="200" autocomplete="off" required><input class="a" placeholder="Answer 1" autocomplete="off" autocapitalize="none" required>
-<input class="q" placeholder="Question 2" maxlength="200" autocomplete="off" required><input class="a" placeholder="Answer 2" autocomplete="off" autocapitalize="none" required>
-<input class="q" placeholder="Question 3" maxlength="200" autocomplete="off" required><input class="a" placeholder="Answer 3" autocomplete="off" autocapitalize="none" required>
+<h2>Your recovery question</h2>
+<p class="sub">Write one question and its answer. If you forget your password, the right answer logs you in. Capitals, spaces and punctuation do not matter.</p>
+<input class="q" placeholder="Question" maxlength="200" autocomplete="off" required><input class="a" placeholder="Answer" autocomplete="off" autocapitalize="none" required>
 <button type="submit">Save</button>
+</form>
+<form id="reset" style="display:none">
+<h2>Set a new password</h2>
+<input id="newpw" type="password" autocomplete="new-password" placeholder="New password" required>
+<button type="submit">Save password</button>
+<button class="quiet" id="skip" type="button">Skip</button>
 </form>
 <div id="msg"></div>`;
 
@@ -1898,8 +1921,8 @@ async function forgot() {
   var r;
   try { r = await post("/auth/questions", {}); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
   var q = r.j.questions || [];
-  if (!q.length) { $("msg").textContent = "No recovery questions have been saved yet."; return; }
-  $("recover").innerHTML = "<h2>Answer your questions</h2>" + q.map(function (t, i) {
+  if (!q.length) { $("msg").textContent = "No recovery question has been saved yet."; return; }
+  $("recover").innerHTML = "<h2>Answer your question</h2>" + q.map(function (t, i) {
     return '<p style="margin:16px 0 0">' + esc(t) + '</p><input class="ans" aria-label="Answer ' + (i + 1) + '" autocomplete="off" autocapitalize="none" required>';
   }).join("") + '<button type="submit">Log in</button><button class="quiet" type="button" onclick="location.reload()">Back</button>';
   show("gate", false); show("recover", true);
@@ -1915,12 +1938,21 @@ $("recover").addEventListener("submit", async function (e) {
   try { localStorage.setItem(LS, r.j.token); } catch (e) { $("msg").textContent = "This browser would not save your login. Turn off private browsing and try again."; return; }
   $("msg").textContent = "";
   show("recover", false);
-  after(r.j.token);
+  show("reset", true); window.scrollTo(0, 0);
+});
+function resetDone() { $("newpw").value = ""; $("msg").textContent = ""; show("reset", false); after(getTok()); }
+$("skip").onclick = resetDone;
+$("reset").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  var r;
+  try { r = await post("/auth/password", { token: getTok(), password: $("newpw").value }); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
+  if (!r.ok) { $("msg").textContent = r.j.error || "That did not work."; return; }
+  resetDone();
 });
 $("setup").addEventListener("submit", async function (e) {
   e.preventDefault();
   var q = document.querySelectorAll("#setup .q"), a = document.querySelectorAll("#setup .a");
-  var list = [0, 1, 2].map(function (i) { return { q: q[i].value, a: a[i].value }; });
+  var list = [{ q: q[0].value, a: a[0].value }];
   var r;
   try { r = await post("/auth/questions/set", { token: getTok(), list: list }); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
   if (!r.ok) { $("msg").textContent = r.j.error || "That did not work."; return; }
@@ -1961,7 +1993,7 @@ function ownerPage() {
 <div id="home" style="display:none">
 <a class="btn" id="open" href="https://know-your-energy.com/">Open the site</a>
 <a class="btn" href="/usage">Usage and costs</a>
-<button class="quiet" id="questions" type="button">Recovery questions</button>
+<button class="quiet" id="questions" type="button">Recovery question</button>
 <button class="quiet" id="forget" type="button">Forget this device</button>
 </div>`, `
 async function start() {
