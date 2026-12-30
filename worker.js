@@ -1857,13 +1857,19 @@ button.quiet{background:transparent;color:#fff;border:1px solid #fff;height:44px
 .row b{white-space:nowrap}
 .sub{font-size:15px}
 #msg{min-height:1.4em;margin-top:10px}
+.pw{position:relative}
+.pw input{padding-right:62px}
+.pw button.eye{position:absolute;right:0;bottom:0;width:58px;height:50px;margin:0;padding:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center}
+.eye svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.eye .off{display:none}
+.eye[aria-pressed="true"] .off{display:inline}
 `;
 
 const OWNER_GATE = `<div id="gate" style="display:none">
 <h2>Log in</h2>
 <form id="login">
 <input id="email" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Email" required>
-<input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+<div class="pw"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required><button class="eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="off" d="M4 20L20 4"/></svg></button></div>
 <button id="go" type="submit">Log in</button>
 <button class="quiet" id="forgot" type="button">Forgot password</button>
 </form>
@@ -1878,7 +1884,7 @@ const OWNER_GATE = `<div id="gate" style="display:none">
 </form>
 <form id="reset" style="display:none">
 <h2>Set a new password</h2>
-<input id="newpw" type="password" autocomplete="new-password" placeholder="New password" required>
+<div class="pw"><input id="newpw" type="password" autocomplete="new-password" placeholder="New password" required><button class="eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="off" d="M4 20L20 4"/></svg></button></div>
 <button type="submit">Save password</button>
 <button class="quiet" id="skip" type="button">Skip</button>
 </form>
@@ -1959,6 +1965,15 @@ $("setup").addEventListener("submit", async function (e) {
   $("msg").textContent = "";
   show("setup", false);
   after(getTok());
+});
+// the eye shows what is being typed, and hides it again
+Array.prototype.forEach.call(document.querySelectorAll(".eye"), function (b) {
+  b.onclick = function () {
+    var i = b.previousElementSibling, on = i.type === "password";
+    i.type = on ? "text" : "password";
+    i.setAttribute("autocapitalize", "none"); i.setAttribute("autocorrect", "off"); i.spellcheck = false;
+    b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Hide password" : "Show password");
+  };
 });
 $("login").addEventListener("submit", function (e) { e.preventDefault(); enter(); });
 `;
