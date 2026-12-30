@@ -691,9 +691,10 @@
       g.appendChild(links);
       ps.style.display = "none"; links.style.display = "none";
       (function () {
-        var shown = false;
-        /* active pass: no pass options, New reading shown. No pass: pass options shown, no New reading (they cannot run another reading). */
-        function reveal(active) { if (shown) return; shown = true; if (active) { if (ps.parentNode) ps.parentNode.removeChild(ps); links.style.display = ""; } else { ps.style.display = ""; if (links.parentNode) links.parentNode.removeChild(links); } }
+        var unlocked = false;
+        /* active pass: no pass options, New reading shown. No pass: pass options shown, no New reading (they cannot run another reading).
+           A "yes, this device has a pass" that arrives late still takes the prices away. */
+        function reveal(active) { if (unlocked) return; if (active) { unlocked = true; if (ps.parentNode) ps.parentNode.removeChild(ps); if (!links.parentNode) g.appendChild(links); links.style.display = ""; } else { ps.style.display = ""; if (links.parentNode) links.parentNode.removeChild(links); } }
         var em = ""; try { em = localStorage.getItem("kye_passEmail") || ""; } catch (e) {}
         if (!em || typeof window.checkPassStatus !== "function") { reveal(false); return; }
         setTimeout(function () { reveal(false); }, 6000);
