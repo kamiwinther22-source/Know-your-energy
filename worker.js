@@ -657,15 +657,46 @@ function ownerKeyEpoch(env) {
 }
 const OWNER_KEY_TRIES_PER_IP_PER_DAY = 20;
 
+// The owner's login: an email and a password on /owner. The first login made with an address on the unlimited list sets the
+// password; from then on only that email and password are accepted. Only a salted fingerprint of the password is stored.
+// Forgotten password: raise OWNER_LOGIN_VERSION by one. The next login sets a new one, and devices signed in this way sign out.
+const OWNER_LOGIN_VERSION = 1;
+const OWNER_PASSWORD_MIN = 10;
+
+async function passwordHash(password, salt) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(salt), iterations: 100000 }, k, 256);
+  return bytesToHex(new Uint8Array(bits));
+}
+
+// Returns "" when the email and password are accepted, otherwise the message to show.
+async function checkOwnerLogin(env, email, password) {
+  const address = String(email || "").trim().toLowerCase();
+  const pw = String(password || "");
+  if (!isUnlimitedEmail(address)) return "That email or password is not right.";
+  const key = "ownerlogin:" + OWNER_LOGIN_VERSION;
+  const who = sha256Hex("kye-login-v1:" + address);
+  const raw = await env.PASSES.get(key);
+  if (!raw) {
+    if (pw.length < OWNER_PASSWORD_MIN) return "Choose a password of at least " + OWNER_PASSWORD_MIN + " characters.";
+    const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+    await env.PASSES.put(key, JSON.stringify({ who, salt, hash: await passwordHash(pw, salt), t: Date.now() }));
+    return "";
+  }
+  const rec = JSON.parse(raw);
+  const ok = sameKey(await passwordHash(pw, rec.salt), rec.hash) && sameKey(who, rec.who);
+  return ok ? "" : "That email or password is not right.";
+}
+
 function ownerKeyHash(key) {
   return sha256Hex("kye-owner-v1:" + String(key || "").toUpperCase().replace(/[^A-Z0-9]/g, ""));
 }
 
 // Creates a new remembered device for the owner or family: a token that never expires, and unlimited use for that device.
-async function issueOwnerToken(env) {
+async function issueOwnerToken(env, extra) {
   const id = "own" + bytesToHex(crypto.getRandomValues(new Uint8Array(12)));
   const t = bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
-  await env.PASSES.put("tok:" + sha256Hex(t), JSON.stringify({ id, t: Date.now(), owner: true, epoch: ownerKeyEpoch(env) }));
+  await env.PASSES.put("tok:" + sha256Hex(t), JSON.stringify({ id, t: Date.now(), owner: true, epoch: ownerKeyEpoch(env), ...extra }));
   await env.PASSES.put("fam:" + id + "@kye.device", "1");
   return t;
 }
@@ -677,6 +708,7 @@ async function readToken(env, value) {
   if (!raw) return null;
   const rec = JSON.parse(raw);
   if (rec.owner && rec.epoch !== ownerKeyEpoch(env)) return null;
+  if (rec.loginV && rec.loginV !== OWNER_LOGIN_VERSION) return null;
   return rec;
 }
 
@@ -757,6 +789,19 @@ async function handleAuth(request, env, url) {
       const id = body.mode === "create" ? await waRegister(env, body) : await waAuthenticate(env, body);
       const token = await waIssueToken(env, id);
       return jsonResponse({ ok: true, email: token + "@kye.device" });
+    }
+    if (url.pathname === "/auth/login") {
+      const day = new Date().toISOString().slice(0, 10);
+      const tk = "logintry:" + sha256Hex("kye-ip-v1:" + (request.headers.get("CF-Connecting-IP") || "")) + ":" + day;
+      const tries = parseInt(await env.PASSES.get(tk) || "0", 10);
+      if (tries >= OWNER_KEY_TRIES_PER_IP_PER_DAY) return jsonResponse({ error: "Too many tries from this connection today. Please try again tomorrow." }, 429);
+      const refused = await checkOwnerLogin(env, body.email, body.password);
+      if (refused) {
+        await env.PASSES.put(tk, String(tries + 1), { expirationTtl: 2 * 86400 });
+        return jsonResponse({ error: refused }, 403);
+      }
+      const token = await issueOwnerToken(env, { loginV: OWNER_LOGIN_VERSION });
+      return jsonResponse({ ok: true, token, email: token + "@kye.device" });
     }
     if (url.pathname === "/auth/key") {
       const day = new Date().toISOString().slice(0, 10);
@@ -1693,7 +1738,7 @@ async function handleDayReading(request, env, ctx) {
 }
 
 // ---- The private owner page (/owner). Nothing on it is public: the page itself holds no data, and the numbers are only
-// sent to a device that has entered the owner key. ----
+// sent to a device that has logged in. ----
 async function usageReport(env) {
   const raw = await env.PASSES.get(USAGE_KV_KEY);
   const t = raw ? JSON.parse(raw) : { requests: 0, inputTokens: 0, outputTokens: 0, cacheCreationTokens: 0, cacheReadTokens: 0, byType: {} };
@@ -1727,7 +1772,7 @@ async function ownerData(env) {
   return { usage, people };
 }
 
-// Two private pages share one key and one remembered device: /owner (open the site) and /usage (the numbers).
+// Two private pages share one login and one remembered device: /owner (open the site) and /usage (the numbers).
 const OWNER_CSS = `
 *{box-sizing:border-box}
 body{margin:0;padding:22px 18px 48px;background:radial-gradient(ellipse 120% 60% at 20% 0%,#8c1034 0,#560a21 55%,#2a0510 100%) fixed;color:#fff;font:18px/1.45 Georgia,'Times New Roman',serif;min-height:100vh}
@@ -1735,7 +1780,7 @@ body{margin:0;padding:22px 18px 48px;background:radial-gradient(ellipse 120% 60%
 h1{font-size:30px;margin:0 0 6px;font-weight:700}
 h2{font-size:21px;margin:30px 0 8px;font-weight:700}
 p{margin:0 0 12px}
-input{width:100%;height:50px;border:0;border-radius:8px;padding:0 14px;font:inherit;font-size:20px;letter-spacing:.08em;color:#fff;background:#2a0612;box-shadow:inset 0 3px 8px rgba(0,0,0,.7)}
+input{display:block;width:100%;margin-top:10px;height:50px;border:0;border-radius:8px;padding:0 14px;font:inherit;font-size:20px;color:#fff;background:#2a0612;box-shadow:inset 0 3px 8px rgba(0,0,0,.7)}
 input::placeholder{color:#fff;opacity:1}
 button,a.btn{display:block;width:100%;height:52px;margin-top:12px;border:0;border-radius:8px;background:#fff;color:#2a0510;font:inherit;font-weight:700;line-height:52px;text-align:center;text-decoration:none;cursor:pointer}
 button.quiet{background:transparent;color:#fff;border:1px solid #fff;height:44px;line-height:42px;margin-top:26px;font-weight:400}
@@ -1746,10 +1791,13 @@ button.quiet{background:transparent;color:#fff;border:1px solid #fff;height:44px
 `;
 
 const OWNER_GATE = `<div id="gate" style="display:none">
-<h2>Enter the key</h2>
-<input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
-<button id="go" type="button">Enter</button>
-<p class="sub" style="margin-top:14px">You enter it once. This device is then remembered.</p>
+<h2>Log in</h2>
+<form id="login">
+<input id="email" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Email" required>
+<input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+<button id="go" type="submit">Log in</button>
+</form>
+<p class="sub" style="margin-top:14px">You log in once. This device is then remembered. The first login sets your password.</p>
 </div>
 <div id="msg"></div>`;
 
@@ -1777,15 +1825,14 @@ function lock(msg) {
 async function enter() {
   $("msg").textContent = "Checking…";
   var r;
-  try { r = await post("/auth/key", { key: $("key").value }); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
+  try { r = await post("/auth/login", { email: $("email").value, password: $("password").value }); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
   if (!r.ok) { $("msg").textContent = r.j.error || "That did not work."; return; }
-  try { localStorage.setItem(LS, r.j.token); } catch (e) { $("msg").textContent = "This browser would not save the key. Turn off private browsing and try again."; return; }
-  $("key").value = "";
+  try { localStorage.setItem(LS, r.j.token); } catch (e) { $("msg").textContent = "This browser would not save your login. Turn off private browsing and try again."; return; }
+  $("password").value = "";
   $("msg").textContent = "";
-  start();
+  after(r.j.token);
 }
-$("go").onclick = enter;
-$("key").addEventListener("keydown", function (e) { if (e.key === "Enter") enter(); });
+$("login").addEventListener("submit", function (e) { e.preventDefault(); enter(); });
 `;
 
 function ownerShell(title, body, script) {
@@ -1825,10 +1872,12 @@ async function start() {
   if (!t) { show("gate", true); show("home", false); return; }
   var r;
   try { r = await post("/owner/check", { token: t }); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
-  if (!r.ok) { lock(r.status === 401 ? "This device was signed out. Enter the key again." : "Could not check this device."); return; }
+  if (!r.ok) { lock(r.status === 401 ? "This device was signed out. Log in again." : "Could not check this device."); return; }
   $("open").href = SITE + "#unlock=" + t;
   show("gate", false); show("home", true);
 }
+// A fresh login goes straight to the site, unlocked.
+function after(t) { location.href = SITE + "#unlock=" + t; }
 $("forget").onclick = function () { try { localStorage.removeItem(LS); } catch (e) {} location.reload(); };
 start();`);
 }
@@ -1875,11 +1924,12 @@ async function start() {
   $("msg").textContent = "Loading…";
   var r;
   try { r = await post("/owner/data", { token: t }); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
-  if (!r.ok) { lock(r.status === 401 ? "This device was signed out. Enter the key again." : "Could not load the numbers."); return; }
+  if (!r.ok) { lock(r.status === 401 ? "This device was signed out. Log in again." : "Could not load the numbers."); return; }
   $("msg").textContent = "";
   render(r.j);
   show("gate", false); show("home", true);
 }
+function after() { start(); }
 start();`);
 }
 
