@@ -35,7 +35,8 @@ Do these in order, every time, before any sketch, render, color, layout or descr
 The owner's directions for login and password recovery are in the private Claude Doc "Know Your Energy login directions": https://claude.ai/artifact/CDrXcLMiYtyGYz7fJKpq1C (read it with the Claude Docs tools before changing either). This repository is public, so the directions stay in the doc.
 
 ## READINGS ARE WRITTEN ONCE (owner)
-A reading is never written a second time. No automatic retry, no second pass, and no line in any prompt that asks the model to check and rewrite its answer. The prompt has to be clear and concise enough to get it right the first time.
+A reading is never written a second time. No second pass, no automatic rewrite of a reading that was written, and no line in any prompt that asks the model to check and rewrite its answer. The prompt has to be clear and concise enough to get it right the first time.
+The person must still get their reading: the service is held to the reading's shape (`output_config.format`), and a request turned away before anything is written is sent again.
 
 ## LOOK ABSOLUTES (owner). Rules, not taste notes.
 - The background of the website is never black and never blue.

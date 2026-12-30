@@ -1301,6 +1301,39 @@ function extractJSON(text) {
   return trimmed;
 }
 
+// The exact shape each reading has to come back in. The service holds the model to it,
+// so the reading is readable the first time.
+const textField = { type: "string" };
+const objectOf = properties => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false });
+const textList = { type: "array", items: textField };
+const READING_SCHEMA = objectOf({
+  headline: textField,
+  sections: { type: "array", items: objectOf({ eyebrow: textField, title: textField, body: textField }) },
+  references: textList
+});
+const DAY_SCHEMA = objectOf({ references: textList, body: textField });
+
+// A request the service turns away before writing anything (busy, down, or unreachable)
+// is sent again. Nothing has been written at that point, so no reading is written twice.
+const BUSY_WAITS_MS = [2e3, 5e3, 1e4, 2e4];
+async function askUntilAccepted(send) {
+  for (let i = 0; ; i++) {
+    let res, failure;
+    try {
+      res = await send();
+    } catch (error) {
+      failure = error;
+    }
+    if (res && res.status !== 429 && res.status < 500) return res;
+    if (i >= BUSY_WAITS_MS.length) {
+      if (res) return res;
+      throw failure;
+    }
+    console.error(`Claude API turned the request away (${res ? res.status : failure.message}); sending it again.`);
+    await new Promise(r => setTimeout(r, BUSY_WAITS_MS[i]));
+  }
+}
+
 async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PROMPT, modelOpts = {}) {
   const messages = [ {
     role: "user",
@@ -1308,7 +1341,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
   } ];
   const {max_tokens: max_tokens = 72e3, thinking: thinking = {
     type: "adaptive"
-  }, effort: effort = "medium", model: model = "claude-sonnet-5"} = modelOpts;
+  }, effort: effort = "medium", model: model = "claude-sonnet-5", schema: schema = READING_SCHEMA} = modelOpts;
   const controller = new AbortController;
   const STALL_MS = 9e4;
   let stallTimer;
@@ -1316,8 +1349,9 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
     clearTimeout(stallTimer);
     stallTimer = setTimeout(() => controller.abort(), STALL_MS);
   };
-  armStallTimer();
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+  const send = withShape => askUntilAccepted(() => {
+    armStallTimer();
+    return fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     signal: controller.signal,
     headers: {
@@ -1329,7 +1363,10 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
       model: model,
       max_tokens: max_tokens,
       thinking: thinking,
-      output_config: {
+      output_config: withShape ? {
+        effort: effort,
+        format: { type: "json_schema", schema: schema }
+      } : {
         effort: effort
       },
       stream: true,
@@ -1343,6 +1380,13 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
       messages: messages
     })
   });
+  });
+  let res = await send(true);
+  // If the service ever rejects the shape itself, readings still go out without it.
+  if (res.status === 400) {
+    console.error(`Claude API rejected the reading shape: ${await res.text()}`);
+    res = await send(false);
+  }
   armStallTimer();
   if (!res.ok) {
     clearTimeout(stallTimer);
@@ -1759,7 +1803,7 @@ async function handleDayReading(request, env, ctx) {
       // Every reading is written once (owner).
       let result, lastError;
       try {
-        result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, { effort: "high", model: "claude-sonnet-5-5" });
+        result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, { effort: "high", model: "claude-sonnet-5-5", schema: DAY_SCHEMA });
         if (!result.parsed || typeof result.parsed.body !== "string") {
           const err = new Error("The reading came back in an unexpected form.");
           err.usage = result.usage;
