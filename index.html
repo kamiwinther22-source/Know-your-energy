@@ -4154,7 +4154,9 @@ function resetToForm() {
   if (remembered) document.getElementById("pEmail").value = remembered;
   track("run_another");
   checkEmailStatus().then(st => {
-    if (st && st.freeReadingUsed && !st.active) {
+    // a pass holder gets an open form, including after a reload that left the page locked
+    if (st && st.active) setFormLocked(false);
+    else if (st && st.freeReadingUsed) {
       setFormLocked(true);
       const g = document.getElementById("gateErr");
       g.textContent = "Your free reading has been used. A pass is needed for another reading, and passes are not available yet.";
