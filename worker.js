@@ -1327,12 +1327,26 @@ async function askUntilAccepted(send) {
     if (res && res.status !== 429 && res.status < 500) return res;
     if (i >= BUSY_WAITS_MS.length) {
       if (res) return res;
-      throw failure;
+      throw problem("busy", `Claude API unreachable: ${failure.message}`);
     }
     console.error(`Claude API turned the request away (${res ? res.status : failure.message}); sending it again.`);
     await new Promise(r => setTimeout(r, BUSY_WAITS_MS[i]));
   }
 }
+
+// What the person is told when no reading comes: why, and what to do (owner).
+const HELP_EMAIL = "Know-your-energy@proton.me";
+const READING_PROBLEMS = {
+  busy: again => `The service that writes readings is busy or down right now. Wait a few minutes, then ${again}.`,
+  broken: again => `The connection kept breaking while your reading was being written. Wait a few minutes, then ${again}.`,
+  account: () => `Readings are stopped because of a problem on our end, and trying again will not work until it is fixed. Please email ${HELP_EMAIL} so we can fix it.`,
+  declined: () => `The service that writes readings declined to write this one. Please email ${HELP_EMAIL} with the date and time you tried.`,
+  tooLong: again => `Your reading ran past its length limit before it finished. Please ${again}. If it happens a second time, email ${HELP_EMAIL}.`,
+  damaged: again => `Your reading arrived damaged and could not be opened. Please ${again}.`,
+  other: again => `Something went wrong while your reading was being written. Please ${again}. If it happens a second time, email ${HELP_EMAIL}.`
+};
+const problem = (kind, detail) => Object.assign(new Error(detail), { kind });
+const serviceKind = status => status === 429 || status >= 500 ? "busy" : "account";
 
 async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PROMPT, modelOpts = {}) {
   const messages = [ {
@@ -1391,7 +1405,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
   armStallTimer();
   if (!res.ok) {
     clearTimeout(stallTimer);
-    throw new Error(`Claude API error: ${await res.text()}`);
+    throw problem(serviceKind(res.status), `Claude API error ${res.status}: ${await res.text()}`);
   }
   const reader = res.body.getReader();
   const decoder = new TextDecoder;
@@ -1404,6 +1418,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
     const err = new Error(`The connection broke before the reading finished (${why}).`);
     err.usage = usage;
     err.brokenOff = true;
+    err.kind = "broken";
     return err;
   };
   try {
@@ -1448,13 +1463,14 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
     clearTimeout(stallTimer);
   }
   if (!stopReason) throw brokenOff("the answer stopped early");
+  if (stopReason === "refusal") throw Object.assign(problem("declined", "Claude API declined to write the reading."), { usage });
   if (stopReason === "max_tokens") {
-    const err = new Error("Reading was cut off before it finished (hit the max_tokens limit).");
+    const err = problem("tooLong", "Reading was cut off before it finished (hit the max_tokens limit).");
     err.usage = usage;
     throw err;
   }
   if (!textOut) {
-    const err = new Error("Claude API response had no text content.");
+    const err = problem("damaged", "Claude API response had no text content.");
     err.usage = usage;
     throw err;
   }
@@ -1516,7 +1532,7 @@ async function generateSingleCallReading(env, userPrompt, systemPrompt, modelOpt
   try {
     parsed = parseModelJson(extractJSON(text));
   } catch (e) {
-    const err = new Error("Claude API response was not valid JSON.");
+    const err = problem("damaged", "Claude API response was not valid JSON.");
     err.usage = usage;
     throw err;
   }
@@ -1539,7 +1555,7 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
   } catch (error) {
     if (ctx && error.usage) ctx.waitUntil(recordUsage(env, error.usage, usageType));
     console.error(`Report generation received nothing: ${error.message}`);
-    throw error;
+    throw new Error(READING_PROBLEMS[error.kind || "other"]('tap "New Reading" to try again'));
   }
   if (ctx) ctx.waitUntil(recordUsage(env, result.usage, usageType));
   const reading = !hdOnly && result.parsed && relationalTimeLeftOut(rtype, p1, p2) ? {
@@ -1842,7 +1858,7 @@ async function handleDayReading(request, env, ctx) {
       try {
         result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, { effort: "high", model: "claude-sonnet-5-5", schema: DAY_SCHEMA });
         if (!result.parsed || typeof result.parsed.body !== "string") {
-          const err = new Error("The reading came back in an unexpected form.");
+          const err = problem("damaged", "The reading came back in an unexpected form.");
           err.usage = result.usage;
           throw err;
         }
@@ -1852,7 +1868,7 @@ async function handleDayReading(request, env, ctx) {
       }
       if (lastError) {
         if (lastError.usage) await recordUsage(env, lastError.usage, "day");
-        record = { status: "error", error: "The reading could not be written just now. Please try again in a moment.", detail: String(lastError.message || "unknown").slice(0, 400) };
+        record = { status: "error", error: READING_PROBLEMS[lastError.kind || "other"]("tap Try again") };
       } else {
         await recordUsage(env, result.usage, "day");
         const report = { headline: hardStopContrast(String(result.parsed.headline || "")), body: hardStopContrast(result.parsed.body), references: Array.isArray(result.parsed.references) ? result.parsed.references.map(String) : [] };
@@ -1861,7 +1877,8 @@ async function handleDayReading(request, env, ctx) {
       }
     } catch (e) {
       console.error(`Day reading job threw: ${e.message}`);
-      record = { status: "error", error: "The reading could not be written just now. Please try again in a moment.", detail: String(e.message || "unknown").slice(0, 400) };
+      console.error(`Day reading job failed: ${e.message}`);
+      record = { status: "error", error: READING_PROBLEMS.other("tap Try again") };
     }
     try { if (!status.active) await env.PASSES.delete(claimDay); } catch (e) {}
     await env.PASSES.put(jobKey(jobId), JSON.stringify(record), { expirationTtl: 3600 });

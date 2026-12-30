@@ -4859,12 +4859,12 @@ async function generate() {
     if (jobId) saveJobId(jobId);
     result = await Promise.race([ res.json(), timeoutAfter(36e4) ]);
     if (!res.ok || result.error) {
-      fillReading(p1, p2, null, result.error || "Something went wrong. Please try again.", false);
+      fillReading(p1, p2, null, result.error || 'Something went wrong. Tap "New Reading" to try again.', false);
       return;
     }
   } catch (e) {
     if (!jobId) {
-      fillReading(p1, p2, null, "Connection error: " + e.message, false);
+      fillReading(p1, p2, null, 'We could not reach the server, so your reading was not started. Check your internet connection, then tap "New Reading" to try again.', false);
       return;
     }
     primaryFailed = true;
@@ -4872,7 +4872,7 @@ async function generate() {
   if (primaryFailed) {
     const pollResult = await pollReportStatus(jobId);
     if (pollResult.timedOut) {
-      fillReading(p1, p2, null, "This is taking longer than expected. Please try again.", false);
+      fillReading(p1, p2, null, 'Your reading did not reach this page. Check your internet connection, then tap "New Reading" to try again.', false);
       return;
     }
     result = {
