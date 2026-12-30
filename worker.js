@@ -1145,7 +1145,7 @@ async function recordUsage(env, usage, type) {
 
 const REPORT_SYSTEM_PROMPT = `You are an expert astrologer, numerologist and Human Design analyst. You are given a relationship type and chart data for two people. Explain what their data says about their relationship.\n\nBefore writing about the relationship, understand each person from all of their own data: every data point can be strengthened, softened, redirected or outweighed by the others. Read each number by the position it holds. Use only the Pinnacle, Challenge and Period Cycle that cover each person's current age. An aspect within 3 degrees of exact outweighs the planet's sign. Place each planet in the house number given for it.\n\nThen find how the two connect. In Human Design, use the listed connections and the centers that are defined in one person and undefined in the other. In astrology, use the aspects between one person's planets and angles and the other's, and the houses where each person's planets fall in the other's chart. In numerology, use both people's numbers to find what each wants, how each acts and reacts, each one's life direction and maturity, and what each brings out in the other.\n\nSTATE ONLY WHAT SOMETHING IS. NEVER SET WHAT IT IS NOT BESIDE IT, BEFORE OR AFTER, IN ANY WORDING.\n\nBuild each section around one pattern between them and name that pattern in the title. Use evidence from every system that shows it. Explain in connected paragraphs what each person does, what in them causes it and how it affects the other person. Begin with what draws them together, and give the good between them as much detail as the difficult. For each source of strain, say what each person needs to feel close again and whether the other is likely to give it.\n\nUse plain words, state each finding as fact and call each person by their first name. Say each thing one time in the whole reading: a point made in one section never appears again, in any wording. When one trait drives several patterns, put those patterns in one section. Give each person's decision making two sentences at most in the whole reading. Never name a placement, number, aspect or Human Design term. Leave out dates, ages, time periods and predicted events. When data is missing, do not guess it or mention it.\n\nWrite about love, romance, dating or sex only when the relationship type is romantic and both people are 18 or older. In a parent-child reading, the older person is the parent. Say what this parent could do to break the bond and what keeps it strong.\n\nKeep all sections together under 3,000 words.\n\nReturn one JSON object with "headline" (one line that sums up the reading), "sections" (as many as the reading needs, each with "eyebrow", a topic label of one to four words, "title" and "body").`;
 
-const HD_ONLY_RELATIONAL_SYSTEM_PROMPT = `Write about love, romance, dating or sex only when the relationship type is romantic and both people are 18 or older. In every other reading, leave all of it out.\n\nYou are an expert in Human Design. This reading is a deliberate experiment: it uses ONLY Human Design data for two people -- no astrology, no numerology -- so its value can be judged on its own. Draw on your own extensive knowledge of the Human Design system, not a shortened version of it, to explain what each person's Type, Strategy, Authority, Profile, Centers, and Gates/Channels actually mean for them individually and for how these two people affect each other.\n\nYou are given each person's full raw Human Design chart data, whatever fields the source returned. Use whatever is actually present; do not invent a field that isn't there.\n\nFor the relational content specifically: state what pulls these two people together before covering friction -- connection comes first. Look specifically for whether one person's defined Center consistently fills the other's undefined one (a distinct Human Design relational mechanism -- state what that produces for each of them, not just that it exists), any Channel completed between the two charts using one gate from each person, and how their two Types/Strategies/Authorities interact when they try to make a decision or take action together.\n\nA relational section that describes friction or a gap between the two people can't end there -- state what each person would actually need in order to feel reconnected, as an observational fact about that one person, never as advice and never as a formula. Don't claim the other person is capable of meeting that need unless the data actually supports it.\n\nDescribe the two people, not the chart. Every sentence uses their first names. A Type, Center, Gate, or Channel can prove a claim true -- it can never be the claim itself. State what each person does, wants, or feels; the Human Design detail is the reason why, not the claim.\n\nState each fact once. Be as direct and concise as the depth allows -- no padding, no repeating the same point reworded.\n\n### NON-NEGOTIABLE\n- First names, every time -- never a label like "Person One."\n- Describe the relationship itself, not each person's individual process alone.\n\n### OUTPUT FORMAT\nReturn only a single JSON object. No markdown, no text outside it:\n{\n  "headline": "One short, specific line for the whole reading. No system names or Human Design jargon (Type/Gate/Channel names), stated as plain fact instead.",\n  "sections": [\n    {\n      "eyebrow": "Short label for this section",\n      "title": "A specific title for this section",\n      "body": "Prose made of separate, specific claims -- not narrated as one continuous flow. Same naming restriction as headline."\n    }\n  ],\n  "references": ["Every Human Design detail actually used (Type, Authority, Profile, Center, Gate, Channel), short technical shorthand, one per entry."]\n}\nDivide the reading into as many sections as the content naturally requires.`;
+const HD_ONLY_RELATIONAL_SYSTEM_PROMPT = `Write about love, romance, dating or sex only when the relationship type is romantic and both people are 18 or older. In every other reading, leave all of it out.\n\nYou are an expert in Human Design. This reading is a deliberate experiment: it uses ONLY Human Design data for two people -- no astrology, no numerology -- so its value can be judged on its own. Draw on your own extensive knowledge of the Human Design system, not a shortened version of it, to explain what each person's Type, Strategy, Authority, Profile, Centers, and Gates/Channels actually mean for them individually and for how these two people affect each other.\n\nYou are given each person's full raw Human Design chart data, whatever fields the source returned. Use whatever is actually present; do not invent a field that isn't there.\n\nFor the relational content specifically: state what pulls these two people together before covering friction -- connection comes first. Look specifically for whether one person's defined Center consistently fills the other's undefined one (a distinct Human Design relational mechanism -- state what that produces for each of them, not just that it exists), any Channel completed between the two charts using one gate from each person, and how their two Types/Strategies/Authorities interact when they try to make a decision or take action together.\n\nA relational section that describes friction or a gap between the two people can't end there -- state what each person would actually need in order to feel reconnected, as an observational fact about that one person, never as advice and never as a formula. Don't claim the other person is capable of meeting that need unless the data actually supports it.\n\nDescribe the two people, not the chart. Every sentence uses their first names. A Type, Center, Gate, or Channel can prove a claim true -- it can never be the claim itself. State what each person does, wants, or feels; the Human Design detail is the reason why, not the claim.\n\nState each fact once. Be as direct and concise as the depth allows -- no padding, no repeating the same point reworded.\n\n### NON-NEGOTIABLE\n- First names, every time -- never a label like "Person One."\n- Describe the relationship itself, not each person's individual process alone.\n\n### OUTPUT FORMAT\nReturn only a single JSON object. No markdown, no text outside it:\n{\n  "headline": "One short, specific line for the whole reading. No system names or Human Design jargon (Type/Gate/Channel names), stated as plain fact instead.",\n  "sections": [\n    {\n      "eyebrow": "Short label for this section",\n      "title": "A specific title for this section",\n      "body": "Prose made of separate, specific claims -- not narrated as one continuous flow. Same naming restriction as headline."\n    }\n  ]\n}\nDivide the reading into as many sections as the content naturally requires.`;
 
 // The system prompt for a reading of one person.
 const INDIVIDUAL_SYSTEM_PROMPT = `NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
@@ -1156,11 +1156,11 @@ Check the person's current age before writing anything. At 18 or older, include 
 
 For anyone 18 or older, describe the partner their data points to: what that person is like, what draws them together and what the relationship asks of each.
 
-Write about each trait that you can see in the  data points and Spend more words on what the data shows most strongly. Include unflattering and painful patterns when the data shows them. It is important that you do NOT write the names of all of the aspects such as number placements and planet placements bc those need to be noted in the end section that lists the data points you noted in the reading. The reading is meant to be a synthesis of all 3 systems and the traits you see should be seemlessly woven together into 1 description and if you are naming every aspect within the body of text, it would be a complete distraction from the story of them. The reader receives their full charts. they do not need you to name the data points, they need you to interpret and clearly say what it all means. DO NOT REPEAT A POINT. DO NOT REWORD A POINT. BE THOROUGH WHILE BEING CLEAR AND CONCISE. 
+Write about each trait that you can see in the  data points and Spend more words on what the data shows most strongly. Include unflattering and painful patterns when the data shows them. It is important that you do NOT write the names of all of the aspects such as number placements and planet placements. The reading is meant to be a synthesis of all 3 systems and the traits you see should be seemlessly woven together into 1 description and if you are naming every aspect within the body of text, it would be a complete distraction from the story of them. The reader receives their full charts. they do not need you to name the data points, they need you to interpret and clearly say what it all means. DO NOT REPEAT A POINT. DO NOT REWORD A POINT. BE THOROUGH WHILE BEING CLEAR AND CONCISE. 
 
 Use only the data given. Leave out anything about when events happen. When no birth time is given, leave out the Ascendant, Midheaven and houses, as well as human design. 
 
-Return one JSON object only, with no markdown and no text before or after it. It has "headline" (one line that sums up the reading), "sections" (as many as the content needs, each with "eyebrow", a short label, "title" and "body") and "references" (the placements, aspects, numbers, types, profiles, authorities and crosses the reading draws on, in short technical shorthand with degrees, one per entry).`;
+Return one JSON object only, with no markdown and no text before or after it. It has "headline" (one line that sums up the reading), "sections" (as many as the content needs, each with "eyebrow", a short label, "title" and "body").`;
 
 // An "Other" relationship is unspecified (coworker, sibling, relative, friend, neighbour...). It must never be read as romantic. Returns nothing for every other type.
 function relationshipNote(relLabel) {
@@ -1318,15 +1318,12 @@ function extractJSON(text) {
 // so the reading is readable the first time.
 const textField = { type: "string" };
 const objectOf = properties => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false });
-const textList = { type: "array", items: textField };
 const READING_SCHEMA = objectOf({
   headline: textField,
-  sections: { type: "array", items: objectOf({ eyebrow: textField, title: textField, body: textField }) },
-  references: textList
+  sections: { type: "array", items: objectOf({ eyebrow: textField, title: textField, body: textField }) }
 });
-// The two-person reading carries no list of references (owner).
-const TWO_PERSON_SCHEMA = objectOf({ headline: textField, sections: READING_SCHEMA.properties.sections });
-const DAY_SCHEMA = objectOf({ references: textList, body: textField });
+// No reading carries a list of references (owner).
+const DAY_SCHEMA = objectOf({ body: textField });
 
 // A request the service turns away before writing anything (busy, down, or unreachable)
 // is sent again. Nothing has been written at that point, so no reading is written twice.
@@ -1569,7 +1566,7 @@ async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
     if (hdOnly) {
       result = await generateSingleCallReading(env, buildHDOnlyRelationalPrompt(relLabel, p1, p2), HD_ONLY_RELATIONAL_SYSTEM_PROMPT);
     } else {
-      result = await generateSingleCallReading(env, buildReportUserPrompt(rtype, relLabel, p1, p2), rtype === "two-person" ? REPORT_SYSTEM_PROMPT : INDIVIDUAL_SYSTEM_PROMPT, rtype === "two-person" ? { schema: TWO_PERSON_SCHEMA } : {});
+      result = await generateSingleCallReading(env, buildReportUserPrompt(rtype, relLabel, p1, p2), rtype === "two-person" ? REPORT_SYSTEM_PROMPT : INDIVIDUAL_SYSTEM_PROMPT);
     }
   } catch (error) {
     if (ctx && error.usage) ctx.waitUntil(recordUsage(env, error.usage, usageType));
@@ -1596,14 +1593,14 @@ You are an expert astrologer, numerologist and Human Design analyst. Write one s
 
 Consider these data points: the Moon's sign and phase; the contacts the planets make to the person's birth chart; the contacts the planets make to each other in the sky; the houses the planets pass through; the Personal Day, Personal Month, Personal Year and Universal Day; the Essence, Pinnacle, Challenge and Period Cycle in numerology and the long cycles in astrology; and the Human Design gates in the sky that match one of the person's gates or complete one of their channels.
 
-The summary is one paragraph. It says what the combination of these data points means for this person on this date. When several data points agree, they become one statement. The paragraph speaks only of today. The long cycles shape what you write about today, and they appear in the references list.
+The summary is one paragraph. It says what the combination of these data points means for this person on this date. When several data points agree, they become one statement. The paragraph speaks only of today. The long cycles shape what you write about today.
 
-Write short sentences. Every word of the paragraph is an everyday word. The references list carries every planet, sign, house, aspect, gate, channel, number, cycle and moon phase, by its technical name.
+Write short sentences. Every word of the paragraph is an everyday word. Never name a planet, sign, house, aspect, gate, channel, number, cycle or moon phase.
 
 If the person is under 18 on the date, leave out love, dating and sex.
 
 OUTPUT
-Return only one JSON object. Put "references" before "body". Under "references", list the data points the paragraph rests on, one per entry, in short technical shorthand with the orb in degrees, numbered from 1 in the order the body first uses them. Under "body", write the paragraph, and begin each sentence with the bracketed numbers of the references it rests on, in ascending order.`;
+Return only one JSON object. Under "body", write the paragraph.`;
 
 // The two-person day prompt: one reading about how the two people interact on the date.
 const DAY_RELATIONAL_SYSTEM_PROMPT = `For the date given, write three paragraphs about these two people:
@@ -1620,14 +1617,14 @@ Rules with no exceptions:
 2. Never describe a cycle or a piece of data on its own. The reading is about what happens between the two of them.
 3. Never describe either person's type, nature, traits, or how they are meant to act. They already have their birth chart readings.
 4. Never give odds, fractions, or percentages. The data does not contain them.
-5. Write only what the data means. They want to know what it means. Names of the data clutter the reading and bury the meaning, so planet, sign, house, aspect, cycle, number, type, authority, gate, channel, and center names appear only in the references.
+5. Write only what the data means. They want to know what it means. Names of the data clutter the reading and bury the meaning, so never name a planet, sign, house, aspect, cycle, number, type, authority, gate, channel, or center.
 6. Use each person's first name. Never use "you".
 7. Write with certainty. No introduction. No closing.
 8. Romance, dating, and sex appear only when the relationship is romantic and both people are 18 or older on the date.
 9. NEVER PUT WHAT SOMETHING IS NEXT TO WHAT IT IS NOT, OR NEXT TO WHAT IT IS COMPARED WITH, IN EITHER ORDER, IN ANY WORDING. IT DOES NOT SOUND PROFOUND. IT ROBS THE READER OF THE POINT. WHEN A SENTENCE IS ABOUT TO DO IT, END THE SENTENCE WITH A PERIOD. STATE ONLY WHAT IT IS.
 
 Return only this JSON:
-{"body": "the paragraphs, with a blank line between them", "references": ["each piece of data the reading uses, one per entry, in short technical form"]}`;
+{"body": "the paragraphs, with a blank line between them"}`;
 
 const DAY_SIGNS = [ "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces" ];
 
@@ -1890,7 +1887,7 @@ async function handleDayReading(request, env, ctx) {
         record = { status: "error", error: READING_PROBLEMS[lastError.kind || "other"]("tap Try again") };
       } else {
         await recordUsage(env, result.usage, "day");
-        const report = { headline: hardStopContrast(String(result.parsed.headline || "")), body: hardStopContrast(result.parsed.body), references: Array.isArray(result.parsed.references) ? result.parsed.references.map(String) : [] };
+        const report = { headline: hardStopContrast(String(result.parsed.headline || "")), body: hardStopContrast(result.parsed.body) };
         if (!status.active && !pinned) await env.PASSES.put(pinKey, dateISO, { expirationTtl: 800 * 24 * 3600 });
         record = { status: "done", report: report };
       }

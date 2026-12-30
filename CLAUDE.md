@@ -38,6 +38,9 @@ The owner's directions for login and password recovery are in the private Claude
 A reading that arrived in full is never written a second time. No second pass, no automatic rewrite of a reading that was written, and no line in any prompt that asks the model to check and rewrite its answer. The prompt has to be clear and concise enough to get it right the first time.
 The person must still get their reading: the service is held to the reading's shape (`output_config.format`), a request turned away before anything is written is sent again, and a reading that broke off before it arrived in full is asked for again.
 
+## NO REFERENCES ON ANY READING (owner)
+No reading shows or asks for a list of references or data points.
+
 ## LOOK ABSOLUTES (owner). Rules, not taste notes.
 - The background of the website is never black and never blue.
 - No panels go behind words, of any colour. The only boxes are the cards where the charts sit and the cards that hold the reading and the daily timeline.

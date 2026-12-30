@@ -3551,8 +3551,7 @@ function reportSlot(names, cardNames, report, reportError, rowNum, usedFallback,
     return `${dpsec(head)}<div class="dprow"><p class="report-body">${escapeHtml(s.body)}</p></div>`;
   }).join("");
   const sigHtml = report.signature ? `<div class="dprow"><p class="report-sig">${escapeHtml(report.signature)}</p></div>` : "";
-  const refsHtml = report.references && report.references.length ? dpsec("References") + `<div class="dprow"><p class="report-body" style="color:var(--card-mid);font-style:italic;">${report.references.map(escapeHtml).join(" &middot; ")}</p></div>` : "";
-  const fullRows = fallbackNoticeHtml + timeNoteHtml + sectionsHtml + sigHtml + refsHtml;
+  const fullRows = fallbackNoticeHtml + timeNoteHtml + sectionsHtml + sigHtml;
   const idx = cardRegistry.push({
     title: names,
     rows: fullRows,
@@ -4987,10 +4986,11 @@ function rlShowCurrent() {
 // Day readings: the model puts [n] at the start of a sentence for the numbered reference behind it. Each valid [n] becomes a tiny raised number; tapping it opens the references list at that entry.
 function kyeDayHtml(r) {
   const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const refs = (r.references || []).map(String), n = refs.length;
+  // readings carry no references (owner); any [n] left in a saved reading is taken out
+  const n = 0;
   const paras = String(r.body || "").split(/\n\s*\n/).filter(x => x.trim()).map(x =>
     "<p>" + e(x.trim()).replace(/(\s?)((?:\[\d+\]\s*)+)/g, (m, sp, marks) => sp + (marks.match(/\d+/g) || []).filter(k => +k >= 1 && +k <= n).map(k => `<sup class="rf" data-r="${k}">${k}</sup>`).join("")) + "</p>").join("");
-  const list = n ? '<details class="rfd"><summary>What this draws on</summary>' + refs.map((x, i) => `<div class="rfl" data-n="${i + 1}"><span class="rfn">${i + 1}</span> ${e(x)}</div>`).join("") + "</details>" : "";
+  const list = "";
   return { paras, list };
 }
 document.addEventListener("click", ev => {
