@@ -1136,7 +1136,9 @@ async function recordUsage(env, usage, type) {
       inputTokens: usage.input_tokens || 0,
       outputTokens: usage.output_tokens || 0,
       cacheCreationTokens: usage.cache_creation_input_tokens || 0,
-      cacheReadTokens: usage.cache_read_input_tokens || 0
+      cacheReadTokens: usage.cache_read_input_tokens || 0,
+      thinkingMs: usage.thinking_ms,
+      writingMs: usage.writing_ms
     }
   });
 }
@@ -1357,6 +1359,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
     type: "adaptive"
   }, effort: effort = "medium", model: model = "claude-sonnet-5", schema: schema = READING_SCHEMA} = modelOpts;
   let controller;
+  let sentAt = 0, firstWordAt = 0;
   const STALL_MS = 9e4;
   let stallTimer;
   const armStallTimer = () => {
@@ -1365,6 +1368,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
   };
   const send = withShape => askUntilAccepted(() => {
     controller = new AbortController;
+    sentAt = Date.now();
     armStallTimer();
     return fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -1446,6 +1450,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
         blockTypes[evt.index] = evt.content_block?.type;
       } else if (evt.type === "content_block_delta") {
         if (blockTypes[evt.index] === "text" && evt.delta?.type === "text_delta") {
+          if (!firstWordAt) firstWordAt = Date.now();
           textOut += evt.delta.text;
         }
       } else if (evt.type === "message_delta") {
@@ -1474,9 +1479,10 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
     err.usage = usage;
     throw err;
   }
+  // thinking: from the request until the first word arrives. writing: from then until the last.
   return {
     text: textOut,
-    usage: usage
+    usage: usage && { ...usage, thinking_ms: firstWordAt - sentAt, writing_ms: Date.now() - firstWordAt }
   };
 }
 
@@ -1911,7 +1917,7 @@ async function usageReport(env) {
     byType: Object.entries(t.byType).map(([type, b]) => ({ label: typeLabel[type] || type, readings: b.requests || 0, cost: costOf(b), perReading: b.requests ? costOf(b) / b.requests : 0 })),
     recent: recentList.keys.map(k => {
       const m = k.metadata || {};
-      return { time: (m.time || "").replace("T", " ").slice(0, 16), type: typeLabel[m.type] || m.type || "unknown", input: m.inputTokens || 0, output: m.outputTokens || 0, cost: costOf(m) };
+      return { time: (m.time || "").replace("T", " ").slice(0, 16), type: typeLabel[m.type] || m.type || "unknown", input: m.inputTokens || 0, output: m.outputTokens || 0, cost: costOf(m), thinkingMs: m.thinkingMs, writingMs: m.writingMs };
     }),
     note: "Cost is an estimate at Claude Sonnet 5 prices ($2 and $10 per million input and output tokens). Output tokens include thinking."
   };
@@ -2133,6 +2139,7 @@ function render(d) {
   Object.keys(L).forEach(function (k) { var e = ev[k] || { d7: 0, total: 0 }; h += row(L[k] + ", last 7 days", num(e.d7) + " (" + num(e.total) + " ever)"); });
   var rv = (ev.real_visit || {}).d7 || 0;
   h += row("Real visitors who finished a free reading, last 7 days", rv ? (Math.round((t.readings7d || 0) / rv * 1000) / 10) + "%" : "0%");
+  var secs = function (ms) { return Math.round(ms / 1000) + " sec"; };
   h += "<h2>What it costs (Claude)</h2>";
   h += row("Readings generated", num(u.readings));
   h += row("Total cost", money(u.cost));
@@ -2142,7 +2149,7 @@ function render(d) {
   h += "<h2>By reading type</h2>";
   h += (u.byType || []).map(function (b) { return row(b.label, num(b.readings) + " readings, " + money(b.cost) + ", $" + Number(b.perReading).toFixed(4) + " each"); }).join("") || "<p>No readings recorded yet.</p>";
   h += "<h2>Last 20 requests</h2>";
-  h += (u.recent || []).map(function (r) { return row(r.time + ", " + r.type, num(r.input) + " in / " + num(r.output) + " out, $" + Number(r.cost).toFixed(4)); }).join("") || "<p>None logged yet.</p>";
+  h += (u.recent || []).map(function (r) { return row(r.time + ", " + r.type, num(r.input) + " in / " + num(r.output) + " out, $" + Number(r.cost).toFixed(4) + (r.thinkingMs == null ? "" : ", thinking " + secs(r.thinkingMs) + ", writing " + secs(r.writingMs))); }).join("") || "<p>None logged yet.</p>";
   h += '<p class="sub" style="margin-top:14px">' + esc(u.note || "") + "</p>";
   $("nums").innerHTML = h;
 }
