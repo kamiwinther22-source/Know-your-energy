@@ -669,6 +669,32 @@ async function passwordHash(password, salt) {
   return bytesToHex(new Uint8Array(bits));
 }
 
+// Forgotten password: the owner's own three questions. Right answers log the device in. No codes and no second step.
+// The questions are stored as written; the answers only as one salted fingerprint of all three together.
+// Wrong answers are capped per connection and for everyone together, so they cannot be guessed at speed.
+const OWNER_QUESTIONS = 3;
+const OWNER_RECOVERY_TRIES_PER_DAY = 50;
+const ownerQaKey = () => "ownerqa:" + OWNER_LOGIN_VERSION;
+// capitals, spaces and punctuation in an answer do not matter
+const plainAnswer = a => String(a || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+async function saveOwnerQuestions(env, list) {
+  const items = Array.isArray(list) ? list.slice(0, OWNER_QUESTIONS) : [];
+  const q = items.map(x => String((x && x.q) || "").trim().slice(0, 200));
+  const a = items.map(x => plainAnswer(x && x.a));
+  if (items.length < OWNER_QUESTIONS || q.some(v => !v) || a.some(v => !v)) return "Fill in all three questions and answers.";
+  const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+  await env.PASSES.put(ownerQaKey(), JSON.stringify({ q, salt, hash: await passwordHash(JSON.stringify(a), salt) }));
+  return "";
+}
+
+async function checkOwnerAnswers(env, answers) {
+  const raw = await env.PASSES.get(ownerQaKey());
+  if (!raw || !Array.isArray(answers)) return false;
+  const rec = JSON.parse(raw);
+  return sameKey(await passwordHash(JSON.stringify(answers.slice(0, OWNER_QUESTIONS).map(plainAnswer)), rec.salt), rec.hash);
+}
+
 // Returns "" when the email and password are accepted, otherwise the message to show.
 async function checkOwnerLogin(env, email, password) {
   const address = String(email || "").trim().toLowerCase();
@@ -799,6 +825,30 @@ async function handleAuth(request, env, url) {
       if (refused) {
         await env.PASSES.put(tk, String(tries + 1), { expirationTtl: 2 * 86400 });
         return jsonResponse({ error: refused }, 403);
+      }
+      const token = await issueOwnerToken(env, { loginV: OWNER_LOGIN_VERSION });
+      return jsonResponse({ ok: true, token, email: token + "@kye.device", hasQuestions: !!(await env.PASSES.get(ownerQaKey())) });
+    }
+    if (url.pathname === "/auth/questions") {
+      const raw = await env.PASSES.get(ownerQaKey());
+      return jsonResponse({ questions: raw ? JSON.parse(raw).q : [] });
+    }
+    if (url.pathname === "/auth/questions/set") {
+      if (!(await resolveOwner(env, body.token))) return jsonResponse({ error: "Log in first.", code: "key_needed" }, 401);
+      const refused = await saveOwnerQuestions(env, body.list);
+      return refused ? jsonResponse({ error: refused }, 400) : jsonResponse({ ok: true });
+    }
+    if (url.pathname === "/auth/recover") {
+      const day = new Date().toISOString().slice(0, 10);
+      const mine = "qatry:" + sha256Hex("kye-ip-v1:" + (request.headers.get("CF-Connecting-IP") || "")) + ":" + day;
+      const all = "qatry:all:" + day;
+      const n = parseInt(await env.PASSES.get(mine) || "0", 10);
+      const total = parseInt(await env.PASSES.get(all) || "0", 10);
+      if (n >= OWNER_KEY_TRIES_PER_IP_PER_DAY || total >= OWNER_RECOVERY_TRIES_PER_DAY) return jsonResponse({ error: "Too many wrong answers today. Please try again tomorrow." }, 429);
+      if (!(await checkOwnerAnswers(env, body.answers))) {
+        await env.PASSES.put(mine, String(n + 1), { expirationTtl: 2 * 86400 });
+        await env.PASSES.put(all, String(total + 1), { expirationTtl: 2 * 86400 });
+        return jsonResponse({ error: "Those answers are not right." }, 403);
       }
       const token = await issueOwnerToken(env, { loginV: OWNER_LOGIN_VERSION });
       return jsonResponse({ ok: true, token, email: token + "@kye.device" });
@@ -1796,9 +1846,19 @@ const OWNER_GATE = `<div id="gate" style="display:none">
 <input id="email" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Email" required>
 <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
 <button id="go" type="submit">Log in</button>
+<button class="quiet" id="forgot" type="button">Forgot password</button>
 </form>
 <p class="sub" style="margin-top:14px">You log in once. This device is then remembered. The first login sets your password.</p>
 </div>
+<form id="recover" style="display:none"></form>
+<form id="setup" style="display:none">
+<h2>Your recovery questions</h2>
+<p class="sub">Write three questions and their answers. If you forget your password, the right answers log you in. Capitals, spaces and punctuation do not matter.</p>
+<input class="q" placeholder="Question 1" maxlength="200" autocomplete="off" required><input class="a" placeholder="Answer 1" autocomplete="off" autocapitalize="none" required>
+<input class="q" placeholder="Question 2" maxlength="200" autocomplete="off" required><input class="a" placeholder="Answer 2" autocomplete="off" autocapitalize="none" required>
+<input class="q" placeholder="Question 3" maxlength="200" autocomplete="off" required><input class="a" placeholder="Answer 3" autocomplete="off" autocapitalize="none" required>
+<button type="submit">Save</button>
+</form>
 <div id="msg"></div>`;
 
 const OWNER_JS = `
@@ -1830,8 +1890,44 @@ async function enter() {
   try { localStorage.setItem(LS, r.j.token); } catch (e) { $("msg").textContent = "This browser would not save your login. Turn off private browsing and try again."; return; }
   $("password").value = "";
   $("msg").textContent = "";
-  after(r.j.token);
+  if (r.j.hasQuestions) after(r.j.token); else askSetup();
 }
+function askSetup() { show("gate", false); show("home", false); show("recover", false); show("setup", true); window.scrollTo(0, 0); }
+async function forgot() {
+  $("msg").textContent = "";
+  var r;
+  try { r = await post("/auth/questions", {}); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
+  var q = r.j.questions || [];
+  if (!q.length) { $("msg").textContent = "No recovery questions have been saved yet."; return; }
+  $("recover").innerHTML = "<h2>Answer your questions</h2>" + q.map(function (t, i) {
+    return '<p style="margin:16px 0 0">' + esc(t) + '</p><input class="ans" aria-label="Answer ' + (i + 1) + '" autocomplete="off" autocapitalize="none" required>';
+  }).join("") + '<button type="submit">Log in</button><button class="quiet" type="button" onclick="location.reload()">Back</button>';
+  show("gate", false); show("recover", true);
+}
+$("forgot").onclick = forgot;
+$("recover").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  $("msg").textContent = "Checking…";
+  var answers = Array.prototype.map.call(document.querySelectorAll("#recover .ans"), function (i) { return i.value; });
+  var r;
+  try { r = await post("/auth/recover", { answers: answers }); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
+  if (!r.ok) { $("msg").textContent = r.j.error || "That did not work."; return; }
+  try { localStorage.setItem(LS, r.j.token); } catch (e) { $("msg").textContent = "This browser would not save your login. Turn off private browsing and try again."; return; }
+  $("msg").textContent = "";
+  show("recover", false);
+  after(r.j.token);
+});
+$("setup").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  var q = document.querySelectorAll("#setup .q"), a = document.querySelectorAll("#setup .a");
+  var list = [0, 1, 2].map(function (i) { return { q: q[i].value, a: a[i].value }; });
+  var r;
+  try { r = await post("/auth/questions/set", { token: getTok(), list: list }); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
+  if (!r.ok) { $("msg").textContent = r.j.error || "That did not work."; return; }
+  $("msg").textContent = "";
+  show("setup", false);
+  after(getTok());
+});
 $("login").addEventListener("submit", function (e) { e.preventDefault(); enter(); });
 `;
 
@@ -1865,6 +1961,7 @@ function ownerPage() {
 <div id="home" style="display:none">
 <a class="btn" id="open" href="https://know-your-energy.com/">Open the site</a>
 <a class="btn" href="/usage">Usage and costs</a>
+<button class="quiet" id="questions" type="button">Recovery questions</button>
 <button class="quiet" id="forget" type="button">Forget this device</button>
 </div>`, `
 async function start() {
@@ -1874,8 +1971,10 @@ async function start() {
   try { r = await post("/owner/check", { token: t }); } catch (e) { $("msg").textContent = "Could not reach the server."; return; }
   if (!r.ok) { lock(r.status === 401 ? "This device was signed out. Log in again." : "Could not check this device."); return; }
   $("open").href = SITE + "#unlock=" + t;
+  if (!r.j.hasQuestions) { askSetup(); return; }
   show("gate", false); show("home", true);
 }
+$("questions").onclick = askSetup;
 // A fresh login goes straight to the site, unlocked.
 function after(t) { location.href = SITE + "#unlock=" + t; }
 $("forget").onclick = function () { try { localStorage.removeItem(LS); } catch (e) {} location.reload(); };
@@ -2070,7 +2169,7 @@ export default {
         body = await request.json();
       } catch (e) {}
       if (!(await resolveOwner(env, body.token))) return jsonResponse({ error: "Key needed.", code: "key_needed" }, 401);
-      return jsonResponse({ ok: true });
+      return jsonResponse({ ok: true, hasQuestions: !!(await env.PASSES.get(ownerQaKey())) });
     }
     if (url.pathname === "/owner/data") {
       let body = {};
