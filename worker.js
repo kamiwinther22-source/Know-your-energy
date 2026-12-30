@@ -1342,7 +1342,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
   const {max_tokens: max_tokens = 72e3, thinking: thinking = {
     type: "adaptive"
   }, effort: effort = "medium", model: model = "claude-sonnet-5", schema: schema = READING_SCHEMA} = modelOpts;
-  const controller = new AbortController;
+  let controller;
   const STALL_MS = 9e4;
   let stallTimer;
   const armStallTimer = () => {
@@ -1350,6 +1350,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
     stallTimer = setTimeout(() => controller.abort(), STALL_MS);
   };
   const send = withShape => askUntilAccepted(() => {
+    controller = new AbortController;
     armStallTimer();
     return fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -1399,6 +1400,13 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
   const blockTypes = {};
   let usage = null;
   let stopReason = null;
+  const brokenOff = why => {
+    const err = new Error(`The connection broke before the reading finished (${why}).`);
+    err.usage = usage;
+    err.brokenOff = true;
+    return err;
+  };
+  try {
   while (true) {
     const {done: done, value: value} = await reader.read();
     if (done) break;
@@ -1416,6 +1424,7 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
       } catch (_) {
         continue;
       }
+      if (evt.type === "error") throw brokenOff(evt.error?.type || "service error");
       if (evt.type === "message_start") {
         usage = evt.message?.usage || null;
       } else if (evt.type === "content_block_start") {
@@ -1433,7 +1442,12 @@ async function callReportModel(env, userPrompt, systemPrompt = REPORT_SYSTEM_PRO
       }
     }
   }
-  clearTimeout(stallTimer);
+  } catch (error) {
+    throw error.brokenOff ? error : brokenOff(error.message);
+  } finally {
+    clearTimeout(stallTimer);
+  }
+  if (!stopReason) throw brokenOff("the answer stopped early");
   if (stopReason === "max_tokens") {
     const err = new Error("Reading was cut off before it finished (hit the max_tokens limit).");
     err.usage = usage;
@@ -1473,8 +1487,31 @@ function parseModelJson(str) {
   return JSON.parse(out);
 }
 
+// A reading that did not arrive in full is asked for again (owner). One that arrived
+// in full is never written again.
+const BROKEN_OFF_TRIES = 3;
+const addUsage = (a, b) => {
+  if (!a || !b) return a || b || null;
+  const total = { ...b };
+  for (const k of ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"]) total[k] = (a[k] || 0) + (b[k] || 0);
+  return total;
+};
 async function generateSingleCallReading(env, userPrompt, systemPrompt, modelOpts = {}) {
-  const {text: text, usage: usage} = await callReportModel(env, userPrompt, systemPrompt, modelOpts);
+  let text, usage, spent = null;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      ({ text, usage } = await callReportModel(env, userPrompt, systemPrompt, modelOpts));
+      usage = addUsage(spent, usage);
+      break;
+    } catch (error) {
+      spent = addUsage(spent, error.usage);
+      if (!error.brokenOff || attempt >= BROKEN_OFF_TRIES) {
+        error.usage = spent;
+        throw error;
+      }
+      console.error(`${error.message} Asking for it again.`);
+    }
+  }
   let parsed;
   try {
     parsed = parseModelJson(extractJSON(text));
@@ -1491,7 +1528,7 @@ async function generateSingleCallReading(env, userPrompt, systemPrompt, modelOpt
 
 async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
   const usageType = hdOnly ? "hd-only" : rtype === "two-person" ? "two-person" : "individual";
-  // Every reading is written once (owner). Nothing here may ask the model to write it again.
+  // A reading that arrived is never written again (owner).
   let result;
   try {
     if (hdOnly) {
@@ -1800,7 +1837,7 @@ async function handleDayReading(request, env, ctx) {
   ctx.waitUntil((async () => {
     let record;
     try {
-      // Every reading is written once (owner).
+      // A reading that arrived is never written again (owner).
       let result, lastError;
       try {
         result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, { effort: "high", model: "claude-sonnet-5-5", schema: DAY_SCHEMA });
