@@ -34,6 +34,9 @@ Do these in order, every time, before any sketch, render, color, layout or descr
 ## LOGIN DIRECTIONS (owner)
 The owner's directions for login and password recovery are in the private Claude Doc "Know Your Energy login directions": https://claude.ai/artifact/CDrXcLMiYtyGYz7fJKpq1C (read it with the Claude Docs tools before changing either). This repository is public, so the directions stay in the doc.
 
+## READINGS ARE WRITTEN ONCE (owner)
+A reading is never written a second time. No automatic retry, no second pass, and no line in any prompt that asks the model to check and rewrite its answer. The prompt has to be clear and concise enough to get it right the first time.
+
 ## LOOK ABSOLUTES (owner). Rules, not taste notes.
 - The background of the website is never black and never blue.
 - No panels go behind words, of any colour. The only boxes are the cards where the charts sit and the cards that hold the reading and the daily timeline.

@@ -1447,34 +1447,18 @@ async function generateSingleCallReading(env, userPrompt, systemPrompt, modelOpt
 
 async function generateReport(env, rtype, relLabel, p1, p2, ctx, hdOnly) {
   const usageType = hdOnly ? "hd-only" : rtype === "two-person" ? "two-person" : "individual";
-  let result, lastError;
-  const failedUsages = [];
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      if (hdOnly) {
-        result = await generateSingleCallReading(env, buildHDOnlyRelationalPrompt(relLabel, p1, p2), HD_ONLY_RELATIONAL_SYSTEM_PROMPT);
-      } else {
-        result = await generateSingleCallReading(env, buildReportUserPrompt(rtype, relLabel, p1, p2), rtype === "two-person" ? REPORT_SYSTEM_PROMPT : INDIVIDUAL_SYSTEM_PROMPT);
-      }
-      lastError = null;
-      break;
-    } catch (error) {
-      lastError = error;
-      if (error.usage) failedUsages.push(error.usage);
-      console.error(`Report generation attempt ${attempt + 1} received nothing: ${error.message}`);
+  // Every reading is written once (owner). Nothing here may ask the model to write it again.
+  let result;
+  try {
+    if (hdOnly) {
+      result = await generateSingleCallReading(env, buildHDOnlyRelationalPrompt(relLabel, p1, p2), HD_ONLY_RELATIONAL_SYSTEM_PROMPT);
+    } else {
+      result = await generateSingleCallReading(env, buildReportUserPrompt(rtype, relLabel, p1, p2), rtype === "two-person" ? REPORT_SYSTEM_PROMPT : INDIVIDUAL_SYSTEM_PROMPT);
     }
-  }
-  if (lastError) {
-    if (ctx && failedUsages.length) {
-      const usage = failedUsages.reduce((total, u) => ({
-        input_tokens: (total.input_tokens || 0) + (u.input_tokens || 0),
-        output_tokens: (total.output_tokens || 0) + (u.output_tokens || 0),
-        cache_creation_input_tokens: (total.cache_creation_input_tokens || 0) + (u.cache_creation_input_tokens || 0),
-        cache_read_input_tokens: (total.cache_read_input_tokens || 0) + (u.cache_read_input_tokens || 0)
-      }), {});
-      ctx.waitUntil(recordUsage(env, usage, usageType));
-    }
-    throw lastError;
+  } catch (error) {
+    if (ctx && error.usage) ctx.waitUntil(recordUsage(env, error.usage, usageType));
+    console.error(`Report generation received nothing: ${error.message}`);
+    throw error;
   }
   if (ctx) ctx.waitUntil(recordUsage(env, result.usage, usageType));
   const reading = !hdOnly && result.parsed && relationalTimeLeftOut(rtype, p1, p2) ? {
@@ -1772,23 +1756,21 @@ async function handleDayReading(request, env, ctx) {
   ctx.waitUntil((async () => {
     let record;
     try {
+      // Every reading is written once (owner).
       let result, lastError;
-      const failed = [];
-      for (let attempt = 0; attempt < 2; attempt++) {
-        try {
-          result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, { effort: "high", model: "claude-sonnet-5-5" });
-          if (!result.parsed || typeof result.parsed.body !== "string") throw new Error("The reading came back in an unexpected form.");
-          lastError = null;
-          break;
-        } catch (error) {
-          lastError = error;
-          if (error.usage) failed.push(error.usage);
-          console.error(`Day reading attempt ${attempt + 1} received nothing: ${error.message}`);
+      try {
+        result = await generateSingleCallReading(env, prompt, person2 ? DAY_RELATIONAL_SYSTEM_PROMPT : DAY_SYSTEM_PROMPT, { effort: "high", model: "claude-sonnet-5-5" });
+        if (!result.parsed || typeof result.parsed.body !== "string") {
+          const err = new Error("The reading came back in an unexpected form.");
+          err.usage = result.usage;
+          throw err;
         }
+      } catch (error) {
+        lastError = error;
+        console.error(`Day reading received nothing: ${error.message}`);
       }
-      const sumUsage = list => list.reduce((t, u) => ({ input_tokens: (t.input_tokens || 0) + (u.input_tokens || 0), output_tokens: (t.output_tokens || 0) + (u.output_tokens || 0), cache_creation_input_tokens: (t.cache_creation_input_tokens || 0) + (u.cache_creation_input_tokens || 0), cache_read_input_tokens: (t.cache_read_input_tokens || 0) + (u.cache_read_input_tokens || 0) }), {});
       if (lastError) {
-        if (failed.length) await recordUsage(env, sumUsage(failed), "day");
+        if (lastError.usage) await recordUsage(env, lastError.usage, "day");
         record = { status: "error", error: "The reading could not be written just now. Please try again in a moment.", detail: String(lastError.message || "unknown").slice(0, 400) };
       } else {
         await recordUsage(env, result.usage, "day");
